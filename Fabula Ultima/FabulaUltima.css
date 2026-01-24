@@ -142,7 +142,7 @@ option.fake-optgroup{
 	margin: 0 0 3px 10px !important;
 }
 
-.charBonds div.tab:first-child select{ margin: 0 10px 3px !important; }
+.charBonds div.tab:first-child select{ margin: 0 5px 3px !important; }
 
 .charBonds div.tab:first-child .textarea-wrapper{ padding-right: 10px; }
 
@@ -318,6 +318,27 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 	gap: 1px #2d4c45;
 }
 
+select[name="attr_firstBondEmotion1"],
+select[name="attr_firstBondEmotion2"],
+select[name="attr_firstBondEmotion3"],
+select[name="attr_secondBondEmotion1"],
+select[name="attr_secondBondEmotion2"],
+select[name="attr_secondBondEmotion3"],
+select[name="attr_thirdBondEmotion1"],
+select[name="attr_thirdBondEmotion2"],
+select[name="attr_thirdBondEmotion3"],
+select[name="attr_fourthBondEmotion1"],
+select[name="attr_fourthBondEmotion2"],
+select[name="attr_fourthBondEmotion3"],
+select[name="attr_fifthBondEmotion1"],
+select[name="attr_fifthBondEmotion2"],
+select[name="attr_fifthBondEmotion3"],
+select[name="attr_sixthBondEmotion1"],
+select[name="attr_sixthBondEmotion2"],
+select[name="attr_sixthBondEmotion3"] {
+	width: 95px;
+}
+
 /**** FABULA POINT *****/
 .charFabula label { grid-area: label; }
 .charFabula .circle-container { grid-area: fabula-points; }
@@ -401,7 +422,7 @@ select[name="attr_dexterity"],
 select[name="attr_insight"],
 select[name="attr_might"],
 select[name="attr_willpower"] {
-	width: 65px;
+	width: 50px;
 }
 
 /**** GAUGES *****/
@@ -411,10 +432,10 @@ select[name="attr_willpower"] {
 	display: grid;
 	align-items: center;
 	grid-template-areas:
-	'grid-current-hp grid-add-hp grid-crisis grid-hp'
-	'grid-current-mp grid-add-mp empty grid-mp'
-	'grid-current-ip grid-add-ip empty grid-ip';
-	grid-template-columns: 1.2fr 1.15fr 1.1fr 0.7fr;
+		'grid-hp grid-crisis empty grid-current-hp'
+		'grid-current-mp grid-add-mp empty grid-mp'
+		'grid-current-ip grid-add-ip empty grid-ip';
+	grid-template-columns: 1.2fr 1.15fr 1.1fr 1.5fr;
 }
 
 .grid-hp { grid-area: grid-hp; }
@@ -599,7 +620,9 @@ select[name="attr_willpower"] {
 
 /*** Multi-use Classes ***/
 .small-width { width: 45px !important; }
-.medium-width { width: 100px !important; }
+.medium-width { width: 50px !important; }
+.quarter-width { width: 25% !important; }
+.threequarter-width { width: 75% !important; }
 .full-width { width: 100% !important; }
 .w9p{ width: 9% !important; }
 .w23p{ width: 23% !important; }
@@ -613,6 +636,7 @@ select[name="attr_willpower"] {
 .top-m10{ margin-top: 10px !important; }
 .bottom-m10{ margin-bottom: 10px !important; }
 .indent-left{ padding-left: 30px !important; }
+.triple-left { padding-left: 90px !important; }
 .indent-right{ padding-right: 35px !important; }
 .leftfloat{ float: left; }
 .rightfloat{ float: right; }
