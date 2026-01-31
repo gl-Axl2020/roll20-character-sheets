@@ -145,13 +145,16 @@
 		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus'], function(cq) {
 			getSectionIDs("charClasses", function(idArray) {
 				var attributesToGet = [];
-				idArray.forEach(id => attributesToGet.push(`repeating_charClasses_${id}_classBonus`));
+				idArray.forEach(id => {
+					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+				});
 				getAttrs(attributesToGet, function(values) {
 					var hpoints = 0;
 					var mpoints = 0;
 					var ipoints = 0;
 
-				`	// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
+					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 					for (let value of Object.values(values)) {
 						if (value == "HP")
 							hpoints++;
@@ -1833,6 +1836,16 @@
 					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_heroicSkillHide" checked /><span class="rightfloat"></span>
 					<div class="inline-display">
 						Name <input type="text" name="attr_heroicSkillName" />
+						<div>
+							Stat Bonus <select name="attr_heroicSkillBonus">
+								<option value="" selected="selected">---Select---</option>
+								<option value="HP+">+10 HP</option>
+								<option value="HP++">+20 HP</option>
+								<option value="MP+">+10 MP</option>
+								<option value="MP++">+20 MP</option>
+								<option value="IP+">+4 IP</option>
+							</select>
+						</div>
 						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Heroic Skill}} {{genericType=@{className}}} {{name=@{heroicSkillName}}} {{desc=@{heroicSkillDescription}}}"></button>
 					</div>
 					<div class="sheet-hidden-content">
