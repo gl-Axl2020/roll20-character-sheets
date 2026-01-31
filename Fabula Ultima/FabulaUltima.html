@@ -121,6 +121,7 @@
 		});
 	});
 
+	// Trigger 1: Updating class page recalculates all checks for total level and bonus stat points.
 	on('change:repeating_charclasses remove:repeating_charclasses ', function() {
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
@@ -144,6 +145,7 @@
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
 			idArray.forEach(id => attributesToGet.push(`repeating_charClasses_${id}_classBonus`));
+			idArray.forEach(id => attributesToGet.push(`quirk_quirkHPBonus`, 'quirk_quirkMPBonus', 'quirk_quirkIPBonus'));
 			getAttrs(attributesToGet, function(values) {
 				var hpoints = 0;
 				var mpoints = 0;
@@ -151,10 +153,20 @@
 				for (let value of Object.values(values)) {
 					if (value == "HP")
 						hpoints++;
+					else if (value == "HP+")
+						hpoints += 2;
+					else if (value == "HP++")
+						hpoints += 4;
 					else if (value == "MP")
 						mpoints++;
+					else if (value == "MP+")
+						mpoints += 2;
+					else if (value == "MP++")
+						mpoints += 4;
 					else if (value == "IP")
 						ipoints++;
+					else if (value == "IP+")
+						ipoints += 2;
 				}
 				setAttrs({
 					hiddenBonusHitPoints: hpoints,
