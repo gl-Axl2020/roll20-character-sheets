@@ -878,6 +878,38 @@
 						</div>
 					</div>
 				</div>
+				<div class="quirk frame">
+					<label>Quirk (Optional Content)</label>
+					<input type="checkbox" class="sheet-arrow rightfloat" name="quirkHide" checked /><span class="rightfloat"></span>
+					<div class="inline-display">
+						Name: <input type="text" name="attr_quirkName" />
+						<div>
+							HP Bonus <select name="attr_quirkHPBonus">
+								<option value="" selected="selected">---Select---</option>
+								<option value="HP">+5 HP</option>
+								<option value="HP+">+10 HP</option>
+								<option value="HP++">+20 HP</option>
+							</select>
+							MP Bonus <select name="attr_quirkMPBonus">
+								<option value="" selected="selected">---Select---</option>
+								<option value="MP">+5 MP</option>
+								<option value="MP+">+10 MP</option>
+								<option value="MP++">+20 MP</option>
+							</select>
+							IP Bonus <select name="attr_quirkIPBonus">
+								<option value="" selected="selected">---Select---</option>
+								<option value="IP">+2 IP</option>
+								<option value="IP+">+4 IP</option>
+							</select>
+						</div>
+						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Quirk}} {{genericType=Bonuses: @{quirkHPBonus} @{quirkMPBonus} @{quirkIPBonus} }} {{name=@{quirkName}}} {{desc=@{quirkText}}} {{effect=@{quirkEffect}}}"></button>
+					</div>
+					<div class="sheet-hidden-content">
+						<br />Description: <textarea name="attr_quirkText" placeholder="Describe your particular quirk, not the mechanical effect."></textarea>
+						<br />Effects: <textarea name="attr_quirkEffect" placeholder="Describe the mechanical effects for the quirk."></textarea>
+					</div>
+				</div>
+				<div class="separation-line"></div>
 				<div class="charFabula no-frame">
 					<div class="grid">
 						<label>Fabula Points</label>
@@ -2018,20 +2050,6 @@
 	<div class="sheet-ahf">
 		<h1 class="tabs-title">Atlas High Fantasy</h1>
 		<h4 class="text-center">(Optional Content)</h4>
-		<div class="quirk frame">
-			<label>Quirk</label>
-			<input type="checkbox" class="sheet-arrow rightfloat" name="quirkHide" checked /><span class="rightfloat"></span>
-			<div class="inline-display">
-				Name: <input type="text" name="attr_quirkName" />
-				Type: <input type="text" name="attr_quirkType" />
-				<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Quirk}} {{genericType=Type: @{quirkType}}} {{name=@{quirkName}}} {{desc=@{quirkText}}} {{effect=@{quirkEffect}}}"></button>
-			</div>
-			<div class="sheet-hidden-content">
-				<br/>Description: <textarea name="attr_quirkText" placeholder="Describe your particular quirk, not the mechanical effect."></textarea>
-				<br/>Effects: <textarea name="attr_quirkEffect" placeholder="Describe the mechanical effects for the quirk."></textarea>
-			</div>
-		</div>
-		<br/>
 		<div class="zero-power frame">
 			<label>Zero Trigger</label>
 			<div class="inline-display">
