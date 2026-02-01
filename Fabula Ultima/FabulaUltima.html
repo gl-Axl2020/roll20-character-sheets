@@ -124,6 +124,49 @@
 	// Update stats when class levels or bonuses change
 	// Class Updates
 	on('change:repeating_charclasses remove:repeating_charclasses', function() {
+		// Skill Description Update
+		getSectionIDs("charClasses", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				attributesToGet.push(`repeating_charClasses_${id}_className`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				// Temporary variable for skill names, descriptions, and bonuses
+				const attrs = {};
+
+				// We have to reiterate over the IDs to set the correct fields.
+				idArray.forEach(id => {
+					let classRow = 'repeating_charClasses_' + id;
+					let className = values[`${classRow}_className`];
+
+					if (className == "Arcanist") {
+						attrs[`${classRow}_hiddenClassBonus`] = '+5 MP';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Emergency Arcanum';
+						attrs[`${classRow}_fourthSkillDescription`] = 'As long as you are in Crisis, the cost for summoning your Arcana is reduced by (SL × 5) Mind Points.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+					}
+					else if (className == "Guardian"){
+						attrs[`${classRow}_hiddenClassBonus`] = '+5 HP';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Fortress';
+						attrs[`${classRow}_fourthSkillDescription`] = 'Permanently increase your maximum Hit Points by (SL × 3).';
+						attrs[`${classRow}_fourthSkillBonus`] = 'HP-';
+					}
+					else if (className == "Loremaster"){
+						attrs[`${classRow}_hiddenClassBonus`] = '+5 MP';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Quick Assessment';
+						attrs[`${classRow}_fourthSkillDescription`] = 'At the start of a conflict, you may spend up to (SL × 5) Mind Points. For every 5 Mind Points you spend this way, choose one option: choose a creature you can see and the GM reveals one of their Traits; or name a damage type and choose a creature you can see, and the GM reveals that creature’s Affinity towards that damage type.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+					}
+				});
+
+				//console.log(values,attrs)
+				setAttrs(attrs);
+			});
+		});
+		// Level Update
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
 			idArray.forEach(id => {
@@ -143,6 +186,7 @@
 				});
 			});
 		});
+		// HP-MP-IP Bonus Update
 		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus'], function(cq) {
 			getSectionIDs("charClasses", function(idArray) {
 				var attributesToGet = [];
@@ -157,39 +201,39 @@
 
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 					for (let value of Object.values(values)) {
-						if (value == "HP")
+						if (value == "+5 HP")
 							hpoints += 5;
-						else if (value == "HP+")
+						else if (value == "+10 HP")
 							hpoints += 10;
-						else if (value == "HP++")
+						else if (value == "+20 HP")
 							hpoints += 20;
-						else if (value == "MP")
+						else if (value == "+5 MP")
 							mpoints += 5;
-						else if (value == "MP+")
+						else if (value == "+10 MP")
 							mpoints += 10;
-						else if (value == "MP++")
+						else if (value == "+20 MP")
 							mpoints += 20;
-						else if (value == "IP")
+						else if (value == "+2 IP")
 							ipoints += 2;
-						else if (value == "IP+")
+						else if (value == "+4 IP")
 							ipoints += 4;
 					}
 					for (let value of Object.values(cq)) {
-						if (value == "HP")
+						if (value == "+5 HP")
 							hpoints += 5;
-						else if (value == "HP+")
+						else if (value == "+10 HP")
 							hpoints += 10;
-						else if (value == "HP++")
+						else if (value == "+20 HP")
 							hpoints += 20;
-						else if (value == "MP")
+						else if (value == "+5 MP")
 							mpoints += 5;
-						else if (value == "MP+")
+						else if (value == "+10 MP")
 							mpoints += 10;
-						else if (value == "MP++")
+						else if (value == "+20 MP")
 							mpoints += 20;
-						else if (value == "IP")
+						else if (value == "+2 IP")
 							ipoints += 2;
-						else if (value == "IP+")
+						else if (value == "+4 IP")
 							ipoints += 4;
 					}
 					setAttrs({
@@ -218,39 +262,39 @@
 
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 					for (let value of Object.values(values)) {
-						if (value == "HP")
+						if (value == "+5 HP")
 							hpoints += 5;
-						else if (value == "HP+")
+						else if (value == "+10 HP")
 							hpoints += 10;
-						else if (value == "HP++")
+						else if (value == "+20 HP")
 							hpoints += 20;
-						else if (value == "MP")
+						else if (value == "+5 MP")
 							mpoints += 5;
-						else if (value == "MP+")
+						else if (value == "+10 MP")
 							mpoints += 10;
-						else if (value == "MP++")
+						else if (value == "+20 MP")
 							mpoints += 20;
-						else if (value == "IP")
+						else if (value == "+2 IP")
 							ipoints += 2;
-						else if (value == "IP+")
+						else if (value == "+4 IP")
 							ipoints += 4;
 					}
 					for (let value of Object.values(cq)) {
-						if (value == "HP")
+						if (value == "+5 HP")
 							hpoints += 5;
-						else if (value == "HP+")
+						else if (value == "+10 HP")
 							hpoints += 10;
-						else if (value == "HP++")
+						else if (value == "+20 HP")
 							hpoints += 20;
-						else if (value == "MP")
+						else if (value == "+5 MP")
 							mpoints += 5;
-						else if (value == "MP+")
+						else if (value == "+10 MP")
 							mpoints += 10;
-						else if (value == "MP++")
+						else if (value == "+20 MP")
 							mpoints += 20;
-						else if (value == "IP")
+						else if (value == "+2 IP")
 							ipoints += 2;
-						else if (value == "IP+")
+						else if (value == "+4 IP")
 							ipoints += 4;
 					}
 					setAttrs({
@@ -984,20 +1028,20 @@
 						<div>
 							HP Bonus <select name="attr_quirkHPBonus">
 								<option value="" selected="selected">---Select---</option>
-								<option value="HP">+5 HP</option>
-								<option value="HP+">+10 HP</option>
-								<option value="HP++">+20 HP</option>
+								<option value="+5 HP">+5 HP</option>
+								<option value="+10 HP">+10 HP</option>
+								<option value="+20 HP">+20 HP</option>
 							</select>
 							MP Bonus <select name="attr_quirkMPBonus">
 								<option value="" selected="selected">---Select---</option>
-								<option value="MP">+5 MP</option>
-								<option value="MP+">+10 MP</option>
-								<option value="MP++">+20 MP</option>
+								<option value="+5 MP">+5 MP</option>
+								<option value="+10 MP">+10 MP</option>
+								<option value="+20 MP">+20 MP</option>
 							</select>
 							IP Bonus <select name="attr_quirkIPBonus">
 								<option value="" selected="selected">---Select---</option>
-								<option value="IP">+2 IP</option>
-								<option value="IP+">+4 IP</option>
+								<option value="+2 IP">+2 IP</option>
+								<option value="+4 IP">+4 IP</option>
 							</select>
 						</div>
 						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Quirk}} {{genericType=Bonuses: @{quirkHPBonus} @{quirkMPBonus} @{quirkIPBonus} }} {{name=@{quirkName}}} {{desc=@{quirkText}}} {{effect=@{quirkEffect}}}"></button>
@@ -1819,16 +1863,53 @@
 			<div class="frame">
 				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
 				<div class="inline-display">
-					Name <input type="text" name="attr_className" value="" />
+					Name <select name="attr_className">
+							<option value="" selected="selected">---Select---</option>
+							<!--Batch 1: Core-->
+							<option class="fake-optgroup" disabled>Core Rulebook</option>
+							<option value="Arcanist">&nbsp;Arcanist</option>
+							<option value="Chimerist">&nbsp;Chimerist</option>
+							<option value="Darkblade">&nbsp;Darkblade</option>
+							<option value="Elementalist">&nbsp;Elementalist</option>
+							<option value="Entropist">&nbsp;Entropist</option>
+							<option value="Fury">&nbsp;Fury</option>
+							<option value="Guardian">&nbsp;Guardian</option>
+							<option value="Loremaster">&nbsp;Loremaster</option>
+							<option value="Orator">&nbsp;Orator</option>
+							<option value="Rogue">&nbsp;Rogue</option>
+							<option value="Sharpshooter">&nbsp;Sharpshooter</option>
+							<option value="Spiritist">&nbsp;Spiritist</option>
+							<option value="Tinkerer">&nbsp;Tinkerer</option>
+							<option value="Wayferer">&nbsp;Wayferer</option>
+							<option value="Weaponmaster">&nbsp;Weaponmaster</option>
+							<!--Batch 2: High-->
+							<option class="fake-optgroup" disabled>High Fantasy Atlas</option>
+							<option value="Chanter">&nbsp;Chanter</option>
+							<option value="Commander">&nbsp;Commander</option>
+							<option value="Dancer">&nbsp;Dancer</option>
+							<option value="Symbolist">&nbsp;Symbolist</option>
+							<!--Batch 3: Techno-->
+							<option class="fake-optgroup" disabled>Techno Fantasy Atlas</option>
+							<option value="Esper">&nbsp;Esper</option>
+							<option value="Mutant">&nbsp;Mutant</option>
+							<option value="Pilot">&nbsp;Pilot</option>
+							<!--Batch 4: Nature-->
+							<option class="fake-optgroup" disabled>Natural Fantasy Atlas</option>
+							<option value="Floralist">&nbsp;Floralist</option>
+							<option value="Gourmet">&nbsp;Gourmet</option>
+							<option value="Invoker">&nbsp;Invoker</option>
+							<option value="Merchant">&nbsp;Merchant</option>
+							<!--Batch 5: Bonus Content-->
+							<option class="fake-optgroup" disabled>Bonus Content</option>
+							<option value="Ace-of-Cards">&nbsp;Ace of Cards</option>
+							<option value="Necromancer">&nbsp;Necromancer</option>
+					</select>
 					Level <input type="hidden" name="attr_hiddenClassLevel" />
 					<input type="number" name="attr_classLevel" value="@{firstSkillLevel} +@{secondSkillLevel} +@{thirdSkillLevel} +@{fourthSkillLevel} +@{fifthSkillLevel}" disabled />
 				</div>
 				<div>
-					Bonus <select name="attr_classBonus">
-						<option value="HP" selected="selected">+5 HP</option>
-						<option value="MP">+5 MP</option>
-						<option value="IP">+2 IP</option>
-					</select>
+					<input type="hidden" name="attr_hiddenClassBonus" value="" />
+					Class Bonus <input type="text" name="attr_classBonus" value="@{hiddenClassBonus}" disabled title="Stat modifiers provided by a class, as decided by RAW." />
 				</div>
 				<div class="sheet-hidden-content">
 					Description <textarea name="attr_classDescription"></textarea>
@@ -1841,6 +1922,7 @@
 						<div class="inline-display">
 							Name <input type="text" name="attr_firstSkillName" />
 							Level <input type="number" name="attr_firstSkillLevel" value="0" />
+							<input type="hidden" name="attr_firstSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{firstSkillName}}} {{level=@{firstSkillLevel}}} {{desc=@{firstSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
@@ -1852,6 +1934,7 @@
 						<div class="inline-display">
 							Name <input type="text" name="attr_secondSkillName" />
 							Level <input type="number" name="attr_secondSkillLevel" value="0" />
+							<input type="hidden" name="attr_secondSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{secondSkillName}}} {{level=@{secondSkillLevel}}} {{desc=@{secondSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
@@ -1863,6 +1946,7 @@
 						<div class="inline-display">
 							Name <input type="text" name="attr_thirdSkillName" />
 							Level <input type="number" name="attr_thirdSkillLevel" value="0" />
+							<input type="hidden" name="attr_thirdSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{thirdSkillName}}} {{level=@{thirdSkillLevel}}} {{desc=@{thirdSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
@@ -1874,6 +1958,7 @@
 						<div class="inline-display">
 							Name <input type="text" name="attr_fourthSkillName" />
 							Level <input type="number" name="attr_fourthSkillLevel" value="0" />
+							<input type="hidden" name="attr_fourthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fourthSkillName}}} {{level=@{fourthSkillLevel}}} {{desc=@{fourthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
@@ -1885,6 +1970,7 @@
 						<div class="inline-display">
 							Name <input type="text" name="attr_fifthSkillName" />
 							Level <input type="number" name="attr_fifthSkillLevel" value="0" />
+							<input type="hidden" name="attr_fifthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fifthSkillName}}} {{level=@{fifthSkillLevel}}} {{desc=@{fifthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
@@ -1901,11 +1987,11 @@
 						<div>
 							Stat Bonus <select name="attr_heroicSkillBonus">
 								<option value="" selected="selected">---Select---</option>
-								<option value="HP+">+10 HP</option>
-								<option value="HP++">+20 HP</option>
-								<option value="MP+">+10 MP</option>
-								<option value="MP++">+20 MP</option>
-								<option value="IP+">+4 IP</option>
+								<option value="+10 HP">+10 HP</option>
+								<option value="+20 HP">+20 HP</option>
+								<option value="+10 MP">+10 MP</option>
+								<option value="+20 MP">+20 MP</option>
+								<option value="+4 IP">+4 IP</option>
 							</select>
 						</div>
 						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Heroic Skill}} {{genericType=@{className}}} {{name=@{heroicSkillName}}} {{desc=@{heroicSkillDescription}}}"></button>
