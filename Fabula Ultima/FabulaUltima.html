@@ -140,21 +140,21 @@
 					let className = values[`${classRow}_className`];
 
 					if (className == "Arcanist") {
-						attrs[`${classRow}_hiddenClassBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonus`] = '+5 MP';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Emergency Arcanum';
 						attrs[`${classRow}_fourthSkillDescription`] = 'As long as you are in Crisis, the cost for summoning your Arcana is reduced by (SL × 5) Mind Points.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 					}
 					else if (className == "Guardian"){
-						attrs[`${classRow}_hiddenClassBonus`] = '+5 HP';
+						attrs[`${classRow}_classBonus`] = '+5 HP';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Fortress';
 						attrs[`${classRow}_fourthSkillDescription`] = 'Permanently increase your maximum Hit Points by (SL × 3).';
 						attrs[`${classRow}_fourthSkillBonus`] = 'HP-';
 					}
 					else if (className == "Loremaster"){
-						attrs[`${classRow}_hiddenClassBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonus`] = '+5 MP';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Quick Assessment';
 						attrs[`${classRow}_fourthSkillDescription`] = 'At the start of a conflict, you may spend up to (SL × 5) Mind Points. For every 5 Mind Points you spend this way, choose one option: choose a creature you can see and the GM reveals one of their Traits; or name a damage type and choose a creature you can see, and the GM reveals that creature’s Affinity towards that damage type.';
@@ -1908,8 +1908,7 @@
 					<input type="number" name="attr_classLevel" value="@{firstSkillLevel} +@{secondSkillLevel} +@{thirdSkillLevel} +@{fourthSkillLevel} +@{fifthSkillLevel}" disabled />
 				</div>
 				<div>
-					<input type="hidden" name="attr_hiddenClassBonus" value="" />
-					Class Bonus <input type="text" name="attr_classBonus" value="@{hiddenClassBonus}" disabled title="Stat modifiers provided by a class, as decided by RAW." />
+					Class Bonus <input type="text" name="attr_classBonus" value="" readonly />
 				</div>
 				<div class="sheet-hidden-content">
 					Description <textarea name="attr_classDescription"></textarea>
