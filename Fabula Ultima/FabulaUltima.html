@@ -397,7 +397,7 @@
     });
 
 	//Tabs Handler
-	const buttonlist = ["character","stats","equipment","backpack","classes","magic","journal","ahf","rolls"];
+	const buttonlist = ["character","classes", "stats","equipment","magic","backpack","journal","ahf","rolls"];
 	buttonlist.forEach(button => {
 		on(`clicked:${button}`, function() {
 			setAttrs({
@@ -726,11 +726,11 @@
 	<img class="rightfloat header-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/fabula-ultima-transparent-logo.png">
 	<div class="sheet-tab-buttons">
 		<button type="action" class="toggle-button" name="act_character">Character</button>
+		<button type="action" class="toggle-button" name="act_classes">Classes</button>
 		<button type="action" class="toggle-button" name="act_stats">Stats</button>
 		<button type="action" class="toggle-button" name="act_equipment">Equipment</button>
-		<button type="action" class="toggle-button" name="act_backpack">Backpack</button>
-		<button type="action" class="toggle-button" name="act_classes">Classes</button>
 		<button type="action" class="toggle-button" name="act_magic">Magic</button>
+		<button type="action" class="toggle-button" name="act_backpack">Backpack</button>
 		<button type="action" class="toggle-button" name="act_journal">Journal</button>
 		<button type="action" class="toggle-button" name="act_ahf">AHF</button>
 		<button type="action" class="toggle-button" name="act_rolls">Rolls</button>
@@ -998,7 +998,10 @@
 						<div class="charGauges frame">
 							<h3 class="text-center">Hit Points, Mind Points, & Inventory Points</h3>
 							<div class="grid">
-								<div class="grid-hp">
+								<div class="grid-hp-text">
+									HP
+								</div>
+								<div class="grid-hp-max">
 									<div class="text-center">Max</div>
 									<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
 								</div>
@@ -1010,11 +1013,11 @@
 									<div class="text-center">Current</div>
 									<input type="number" name="attr_HitPoints" value="0" min="0" max="floor(@{HitPoints_max} * 1.5)" />
 								</div>
-							</div>
-							<br /><br />
-							<label>Mind Points</label>
-							<div class="grid">
-								<div class="grid-mp">
+
+								<div class="grid-mp-text">
+									MP
+								</div>
+								<div class="grid-mp-max">
 									<div>MP Max</div>
 									<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
 								</div>
@@ -1022,11 +1025,11 @@
 									<div>Current MP</div>
 									<input type="number" name="attr_MindPoints" value="0" min="0" max="floor(@{MindPoints_max} * 1.5)" />
 								</div>
-							</div>
-							<br /><br />
-							<label>Inventory Points</label>
-							<div class="grid">
-								<div class="grid-ip">
+
+								<div class="grid-ip-text">
+									IP
+								</div>
+								<div class="grid-ip-max">
 									<div>IP Max</div>
 									<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
 								</div>
@@ -1213,67 +1216,6 @@
 					</div>
 				</div>
 				<div class="half-width">
-					<div class="column right frame charAttribute">
-						<label>Attributes & Status Effects</label>
-						<h5 class="text-center"># of Buffs | Current</h5>
-						<div class="grid">
-							<div class="charAttribute char-dex">
-								DEX <select name="attr_dexterity" value="8">
-									<option value="6">d6</option>
-									<option value="8" selected="selected">d8</option>
-									<option value="10">d10</option>
-									<option value="12">d12</option>
-								</select>
-								<input type="number" name="attr_dexterityIncreases" value="0" />
-								<!--Buffs--><input type="hidden" name="attr_hiddenCurrentDexterity" value="8" />
-								<input type="number" name="attr_currentDexterity" value="@{hiddenCurrentDexterity}" disabled title="Current Dexterity in use" />
-								<!--Current Value--><input type="hidden" name="attr_dexterityHiddenDebuffs" value="0" />
-								<!--Status--><input type="checkbox" name="attr_slow" />Slow
-							</div>
-							<div class="charAttribute char-ins">
-								INS <select name="attr_insight" value="8">
-									<option value="6">d6</option>
-									<option value="8" selected="selected">d8</option>
-									<option value="10">d10</option>
-									<option value="12">d12</option>
-								</select>
-								<!--Buffs--><input type="number" name="attr_insightIncreases" value="0" />
-								<input type="hidden" name="attr_hiddenCurrentInsight" value="8" />
-								<!--Current Value--><input type="number" name="attr_currentInsight" value="@{hiddenCurrentInsight}" disabled title="Current Insight in use" />
-								<!--Status--><input type="checkbox" name="attr_dazed" />Dazed
-							</div>
-							<div class="charAttribute char-might">
-								MIG <select name="attr_might" value="8">
-									<option value="6">d6</option>
-									<option value="8" selected="selected">d8</option>
-									<option value="10">d10</option>
-									<option value="12">d12</option>
-								</select>
-								<!--Buffs--><input type="number" name="attr_mightIncreases" value="0" />
-								<input type="hidden" name="attr_hiddenCurrentMight" value="8" />
-								<!--Current Value--><input type="number" name="attr_currentMight" value="@{hiddenCurrentMight}" disabled title="Current Might in use" />
-								<!--Status--><input type="checkbox" name="attr_weak" />Weak
-							</div>
-							<div class="charAttribute char-will">
-								WLP <select name="attr_willpower" value="8">
-									<option value="6">d6</option>
-									<option value="8" selected="selected">d8</option>
-									<option value="10">d10</option>
-									<option value="12">d12</option>
-								</select>
-								<!--Buffs--><input type="number" name="attr_willpowerIncreases" value="0" />
-								<input type="hidden" name="attr_hiddenCurrentWillpower" value="8" />
-								<!--Current Value--><input type="number" name="attr_currentWillpower" value="@{hiddenCurrentWillpower}" disabled title="Current Willpower in use" />
-								<!--Status--><input type="checkbox" name="attr_shaken" />Shaken
-							</div>
-							<div class="charAttribute char-rage">
-								Enraged <input type="checkbox" name="attr_enraged" />
-							</div>
-							<div class="charAttribute char-pois">
-								Poisoned <input type="checkbox" name="attr_poisoned" />
-							</div>
-						</div>
-					</div>
 					<div class="charAffinities frame">
 						<label>Affinities</label>
 						<div class="grid">
