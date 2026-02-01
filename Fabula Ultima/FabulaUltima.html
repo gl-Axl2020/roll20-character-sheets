@@ -14,6 +14,62 @@
 		return clamp(baseValue + finalModifier, 6, 12);
 	}
 
+	// Attrs = Array of strings and ints representing if there should be a stat bonus and/or the stat bonus multiplier
+	// Stats = Object with hp, mp, ip keys representing current totals
+	function getStatTotals(attrs, stats) {
+
+
+		for (let idx = 0; idx < attrs.length; idx++) {
+			// Filter values in array in case of class bonuses
+			let bonus = "";
+
+			if (typeof(attrs[idx]) == "string")
+				bonus = attrs[idx].length <= 6 ? attrs[idx] : attrs[idx].substring(0,5);
+			else
+				continue;
+
+			// Apply bonuses based on the type
+			switch (bonus) {
+				case "HP*":
+					stats.hp += parseInt(attrs[idx + 1]) * 3;
+					idx += 1;
+					break;
+				case "+5 HP":
+					stats.hp += 5;
+					break;
+				case "+10 HP":
+					stats.hp += 10;
+					break;
+				case "+20 HP":
+					stats.hp += 20;
+					break;
+				case "MP*":
+					stats.mp += parseInt(attrs[idx + 1]) * 3;
+					idx += 1;
+					break;
+				case "+5 MP":
+					stats.mp += +5;
+					break;
+				case "+10 MP":
+					stats.mp += 10;
+					break;
+				case "+20 MP":
+					stats.mp += 20;
+					break;
+				case "+2 IP":
+					stats.ip += 2;
+					break;
+				case "+4 IP":
+					stats.ip += 4;
+					break;
+				default:
+					break;
+			}
+		}
+
+		return stats;
+	}
+
 	on('clicked:reset-fabula-text', function(eventInfo) {
 		getAttrs(['fabulaPoints'], function(v) {
 			if(v['fabulaPoints']>0){
@@ -147,11 +203,11 @@
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 					}
 					else if (className == "Guardian"){
-						attrs[`${classRow}_classBonus`] = '+5 HP';
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial armor and martial shields.';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Fortress';
 						attrs[`${classRow}_fourthSkillDescription`] = 'Permanently increase your maximum Hit Points by (SL × 3).';
-						attrs[`${classRow}_fourthSkillBonus`] = 'HP-';
+						attrs[`${classRow}_fourthSkillBonus`] = 'HP*';
 					}
 					else if (className == "Loremaster"){
 						attrs[`${classRow}_classBonus`] = '+5 MP';
@@ -193,53 +249,34 @@
 				idArray.forEach(id => {
 					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
 					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
 				});
 				getAttrs(attributesToGet, function(values) {
-					var hpoints = 0;
-					var mpoints = 0;
-					var ipoints = 0;
+					var stats = {
+						hp: 0,
+						mp: 0,
+						ip: 0
+					};
 
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					for (let value of Object.values(values)) {
-						if (value == "+5 HP")
-							hpoints += 5;
-						else if (value == "+10 HP")
-							hpoints += 10;
-						else if (value == "+20 HP")
-							hpoints += 20;
-						else if (value == "+5 MP")
-							mpoints += 5;
-						else if (value == "+10 MP")
-							mpoints += 10;
-						else if (value == "+20 MP")
-							mpoints += 20;
-						else if (value == "+2 IP")
-							ipoints += 2;
-						else if (value == "+4 IP")
-							ipoints += 4;
-					}
-					for (let value of Object.values(cq)) {
-						if (value == "+5 HP")
-							hpoints += 5;
-						else if (value == "+10 HP")
-							hpoints += 10;
-						else if (value == "+20 HP")
-							hpoints += 20;
-						else if (value == "+5 MP")
-							mpoints += 5;
-						else if (value == "+10 MP")
-							mpoints += 10;
-						else if (value == "+20 MP")
-							mpoints += 20;
-						else if (value == "+2 IP")
-							ipoints += 2;
-						else if (value == "+4 IP")
-							ipoints += 4;
-					}
+					stats = getStatTotals(Object.values(values), stats);
+					stats = getStatTotals(Object.values(cq), stats);
+
+					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip);
+
 					setAttrs({
-						hiddenBonusHitPoints: hpoints,
-						hiddenBonusMindPoints: mpoints,
-						hiddenBonusInventoryPoints: ipoints
+						hiddenBonusHitPoints: stats.hp,
+						hiddenBonusMindPoints: stats.mp,
+						hiddenBonusInventoryPoints: stats.ip
 					});
 				});
 			});
@@ -254,53 +291,34 @@
 				idArray.forEach(id => {
 					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
 					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
 				});
 				getAttrs(attributesToGet, function(values) {
-					var hpoints = 0;
-					var mpoints = 0;
-					var ipoints = 0;
+					var stats = {
+						hp: 0,
+						mp: 0,
+						ip: 0
+					};
 
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					for (let value of Object.values(values)) {
-						if (value == "+5 HP")
-							hpoints += 5;
-						else if (value == "+10 HP")
-							hpoints += 10;
-						else if (value == "+20 HP")
-							hpoints += 20;
-						else if (value == "+5 MP")
-							mpoints += 5;
-						else if (value == "+10 MP")
-							mpoints += 10;
-						else if (value == "+20 MP")
-							mpoints += 20;
-						else if (value == "+2 IP")
-							ipoints += 2;
-						else if (value == "+4 IP")
-							ipoints += 4;
-					}
-					for (let value of Object.values(cq)) {
-						if (value == "+5 HP")
-							hpoints += 5;
-						else if (value == "+10 HP")
-							hpoints += 10;
-						else if (value == "+20 HP")
-							hpoints += 20;
-						else if (value == "+5 MP")
-							mpoints += 5;
-						else if (value == "+10 MP")
-							mpoints += 10;
-						else if (value == "+20 MP")
-							mpoints += 20;
-						else if (value == "+2 IP")
-							ipoints += 2;
-						else if (value == "+4 IP")
-							ipoints += 4;
-					}
+					stats = getStatTotals(Object.values(values), stats);
+					stats = getStatTotals(Object.values(cq), stats);
+
+					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip);
+
 					setAttrs({
-						hiddenBonusHitPoints: hpoints,
-						hiddenBonusMindPoints: mpoints,
-						hiddenBonusInventoryPoints: ipoints
+						hiddenBonusHitPoints: stats.hp,
+						hiddenBonusMindPoints: stats.mp,
+						hiddenBonusInventoryPoints: stats.ip
 					});
 				});
 			});
@@ -1910,70 +1928,67 @@
 				<div>
 					Class Bonus <input type="text" name="attr_classBonus" value="" readonly />
 				</div>
-				<div class="sheet-hidden-content">
-					Description <textarea name="attr_classDescription"></textarea>
-				</div>
 				<div class="skills indent-left indent-right sheet-hidden-content">
 					<br/>
 					<label>Skills </label>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_firstSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_firstSkillName" />
+							Name <input type="text" name="attr_firstSkillName" readonly/>
 							Level <input type="number" name="attr_firstSkillLevel" value="0" />
 							<input type="hidden" name="attr_firstSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{firstSkillName}}} {{level=@{firstSkillLevel}}} {{desc=@{firstSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_firstSkillDescription"></textarea>
+							Description <textarea name="attr_firstSkillDescription" readonly></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_secondSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_secondSkillName" />
+							Name <input type="text" name="attr_secondSkillName" readonly/>
 							Level <input type="number" name="attr_secondSkillLevel" value="0" />
 							<input type="hidden" name="attr_secondSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{secondSkillName}}} {{level=@{secondSkillLevel}}} {{desc=@{secondSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_secondSkillDescription"></textarea>
+							Description <textarea name="attr_secondSkillDescription" readonly></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_thirdSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_thirdSkillName" />
+							Name <input type="text" name="attr_thirdSkillName" readonly/>
 							Level <input type="number" name="attr_thirdSkillLevel" value="0" />
 							<input type="hidden" name="attr_thirdSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{thirdSkillName}}} {{level=@{thirdSkillLevel}}} {{desc=@{thirdSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_thirdSkillDescription"></textarea>
+							Description <textarea name="attr_thirdSkillDescription" readonly></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fourthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fourthSkillName" />
+							Name <input type="text" name="attr_fourthSkillName" readonly/>
 							Level <input type="number" name="attr_fourthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fourthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fourthSkillName}}} {{level=@{fourthSkillLevel}}} {{desc=@{fourthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_fourthSkillDescription"></textarea>
+							Description <textarea name="attr_fourthSkillDescription" readonly></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fifthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fifthSkillName" />
+							Name <input type="text" name="attr_fifthSkillName" readonly/>
 							Level <input type="number" name="attr_fifthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fifthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fifthSkillName}}} {{level=@{fifthSkillLevel}}} {{desc=@{fifthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_fifthSkillDescription"></textarea>
+							Description <textarea name="attr_fifthSkillDescription" readonly></textarea>
 						</div>
 					</div>
 				</div>
