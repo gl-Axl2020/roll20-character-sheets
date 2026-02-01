@@ -122,7 +122,8 @@
 	});
 
 	// Update stats when class levels or bonuses change
-	on('change:repeating_charclasses change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus remove:repeating_charclasses', function() {
+	// Class Updates
+	on('change:repeating_charclasses remove:repeating_charclasses', function() {
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
 			idArray.forEach(id => {
@@ -157,39 +158,100 @@
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 					for (let value of Object.values(values)) {
 						if (value == "HP")
-							hpoints++;
+							hpoints += 5;
 						else if (value == "HP+")
-							hpoints += 2;
+							hpoints += 10;
 						else if (value == "HP++")
-							hpoints += 4;
+							hpoints += 20;
 						else if (value == "MP")
-							mpoints++;
+							mpoints += 5;
 						else if (value == "MP+")
-							mpoints += 2;
+							mpoints += 10;
 						else if (value == "MP++")
-							mpoints += 4;
+							mpoints += 20;
 						else if (value == "IP")
-							ipoints++;
-						else if (value == "IP+")
 							ipoints += 2;
+						else if (value == "IP+")
+							ipoints += 4;
 					}
 					for (let value of Object.values(cq)) {
 						if (value == "HP")
-							hpoints++;
+							hpoints += 5;
 						else if (value == "HP+")
-							hpoints += 2;
+							hpoints += 10;
 						else if (value == "HP++")
-							hpoints += 4;
+							hpoints += 20;
 						else if (value == "MP")
-							mpoints++;
+							mpoints += 5;
 						else if (value == "MP+")
-							mpoints += 2;
+							mpoints += 10;
 						else if (value == "MP++")
-							mpoints += 4;
+							mpoints += 20;
 						else if (value == "IP")
-							ipoints++;
-						else if (value == "IP+")
 							ipoints += 2;
+						else if (value == "IP+")
+							ipoints += 4;
+					}
+					setAttrs({
+						hiddenBonusHitPoints: hpoints,
+						hiddenBonusMindPoints: mpoints,
+						hiddenBonusInventoryPoints: ipoints
+					});
+				});
+			});
+		});
+	});
+
+	// Sheet Updates
+	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus', function() {
+		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus'], function(cq) {
+			getSectionIDs("charClasses", function(idArray) {
+				var attributesToGet = [];
+				idArray.forEach(id => {
+					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+				});
+				getAttrs(attributesToGet, function(values) {
+					var hpoints = 0;
+					var mpoints = 0;
+					var ipoints = 0;
+
+					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
+					for (let value of Object.values(values)) {
+						if (value == "HP")
+							hpoints += 5;
+						else if (value == "HP+")
+							hpoints += 10;
+						else if (value == "HP++")
+							hpoints += 20;
+						else if (value == "MP")
+							mpoints += 5;
+						else if (value == "MP+")
+							mpoints += 10;
+						else if (value == "MP++")
+							mpoints += 20;
+						else if (value == "IP")
+							ipoints += 2;
+						else if (value == "IP+")
+							ipoints += 4;
+					}
+					for (let value of Object.values(cq)) {
+						if (value == "HP")
+							hpoints += 5;
+						else if (value == "HP+")
+							hpoints += 10;
+						else if (value == "HP++")
+							hpoints += 20;
+						else if (value == "MP")
+							mpoints += 5;
+						else if (value == "MP+")
+							mpoints += 10;
+						else if (value == "MP++")
+							mpoints += 20;
+						else if (value == "IP")
+							ipoints += 2;
+						else if (value == "IP+")
+							ipoints += 4;
 					}
 					setAttrs({
 						hiddenBonusHitPoints: hpoints,
@@ -876,7 +938,7 @@
 							<div class="grid">
 								<div class="grid-hp">
 									<div class="text-center">Max</div>
-									<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}*5+@{hiddenTotalLevel})" disabled />
+									<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
 								</div>
 								<div class="grid-crisis">
 									<div class="text-center">Crisis</div>
@@ -892,7 +954,7 @@
 							<div class="grid">
 								<div class="grid-mp">
 									<div>MP Max</div>
-									<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}*5+@{hiddenTotalLevel})" disabled />
+									<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
 								</div>
 								<div class="grid-current-mp">
 									<div>Current MP</div>
@@ -904,7 +966,7 @@
 							<div class="grid">
 								<div class="grid-ip">
 									<div>IP Max</div>
-									<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints}*2)" disabled />
+									<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
 								</div>
 								<div class="grid-current-ip">
 									<div>Current IP</div>
@@ -1020,7 +1082,7 @@
 							</div>
 							<div class="grid-hp">
 								<div>HP Max</div>
-								<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}*5+@{hiddenTotalLevel})" disabled />
+								<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
 							</div>
 						</div>
 						<br/><br/>
@@ -1036,7 +1098,7 @@
 							</div>
 							<div class="grid-mp">
 								<div>MP Max</div>
-								<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}*5+@{hiddenTotalLevel})" disabled />
+								<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
 							</div>
 						</div>
 						<br/><br/>
@@ -1052,7 +1114,7 @@
 							</div>
 							<div class="grid-ip">
 								<div>IP Max</div>
-								<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints}*2)" disabled />
+								<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
 							</div>
 						</div>
 					</div>
