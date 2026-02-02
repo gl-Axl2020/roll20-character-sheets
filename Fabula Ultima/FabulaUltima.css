@@ -504,13 +504,13 @@ select[name="attr_willpower"] {
 	text-align: center;
 }
 
-.offhand-attack { display: none; }
-input[name="attr_offWeaponShortName"][value="N/A"] + .offhand-attack {
+.empty-offhand,
+input[name="attr_offWeaponShortName"][value="N/A"] ~ .offhand-attack {
 	display: block;
 }
 
-.empty-offhand { display: block; }
-input[name="attr_offWeaponShortName"][value="N/A"] + .empty-offhand {
+.offhand-attack,
+input[name="attr_offWeaponShortName"][value="N/A"] ~ .empty-offhand {
 	display: none;
 }
 
