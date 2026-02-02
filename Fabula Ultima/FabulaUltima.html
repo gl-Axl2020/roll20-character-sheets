@@ -17,14 +17,16 @@
 	// Attrs = Array of strings and ints representing if there should be a stat bonus and/or the stat bonus multiplier
 	// Stats = Object with hp, mp, ip keys representing current totals
 	function getStatTotals(attrs, stats) {
-
-
 		for (let idx = 0; idx < attrs.length; idx++) {
 			// Filter values in array in case of class bonuses
 			let bonus = "";
 
-			if (typeof(attrs[idx]) == "string")
-				bonus = attrs[idx].length <= 6 ? attrs[idx] : attrs[idx].substring(0,5);
+			if (typeof(attrs[idx]) == "string") {
+				if (attrs[idx] == "+1 DEF/M.DEF" || attrs[idx] == "+2 DEF/M.DEF")
+					bonus = attrs[idx];
+				else
+					bonus = attrs[idx].length <= 6 ? attrs[idx] : attrs[idx].substring(0,5);
+			}
 			else
 				continue;
 
@@ -61,6 +63,14 @@
 					break;
 				case "+4 IP":
 					stats.ip += 4;
+					break;
+				case "+1 DEF/M.DEF":
+					stats.def += 1;
+					stats.magicDef += 1;
+					break;
+				case "+2 DEF/M.DEF":
+					stats.def += 2;
+					stats.magicDef += 2;
 					break;
 				default:
 					break;
@@ -141,39 +151,34 @@
 
 	on('change:hiddencurrentdexterity change:addeddefense change:armordefense change:shielddefense sheet:opened', function(){
 		getAttrs(["hiddenCurrentDexterity", "addedDefense", "armorDefense", "shieldDefense"], function(values){
-			if (values.shieldDefense.startsWith("+")) {
-				values.shieldDefense = values.shieldDefense.substring(1);
-			}
-			if (values.armorDefense.startsWith("+")) {
-				//if armor start with '+'
-				var defenseBonus = values.armorDefense.substring(1);
-				setAttrs({
-					hiddenDefense: (parseInt(values.hiddenCurrentDexterity) + parseInt(values.addedDefense) + parseInt(defenseBonus) + parseInt(values.shieldDefense))
-				});
-			} else {
-				setAttrs({
-					hiddenDefense: (parseInt(values.armorDefense) + parseInt(values.addedDefense) + parseInt(values.shieldDefense))
-				});
-			}
+			var defense = values.armorDefense.startsWith("+") ? parseInt(values.hiddenCurrentDexterity) + parseInt(values.armorDefense.substring(1)) : parseInt(values.armorDefense);
+			var shieldDefense = values.shieldDefense.startsWith("+") ? values.shieldDefense.substring(1) : values.shieldDefense;
+
+			setAttrs({
+				hiddenDefense: (defense + values.addedDefense + parseInt(shieldDefense))
+			});
 		});
 	});
 
 	on('change:hiddencurrentinsight change:addedmagicdefense change:armorresist change:shieldresist sheet:opened', function(){
 		getAttrs(["hiddenCurrentInsight", "addedMagicDefense", "armorResist", "shieldResist"], function(values) {
-			if (values.shieldResist.startsWith("+")) {
-				values.shieldResist = values.shieldResist.substring(1);
-			}
-			if (values.armorResist.startsWith("+")) {
-				//if magicArmor start with '+'
-				var resistBonus = values.armorResist.substring(1);
-				setAttrs({
-					hiddenMagicDefense: (parseInt(values.hiddenCurrentInsight) + parseInt(values.addedMagicDefense) + parseInt(resistBonus) + parseInt(values.shieldResist))
-				});
-			} else {
-				setAttrs({
-					hiddenMagicDefense: (parseInt(values.armorResist) + parseInt(values.addedMagicDefense) + parseInt(values.shieldResist))
-				});
-			}
+			var resist = values.armorResist.startsWith("+") ? parseInt(values.hiddenCurrentInsight) + parseInt(values.armorResist.substring(1)) : parseInt(values.armorResist);
+			var shieldResist = values.shieldResist.startsWith("+") ? values.shieldResist.substring(1) : values.shieldResist;
+
+			setAttrs({
+				hiddenMagicDefense: (resist + values.addedMagicDefense + parseInt(shieldResist))
+			});
+		});
+	});
+
+	on('change:hiddencurrentinsight change:addedmagicdefense change:armorresist change:shieldresist sheet:opened', function(){
+		getAttrs(["hiddenCurrentInsight", "addedMagicDefense", "armorResist", "shieldResist"], function(values) {
+			var resist = values.armorResist.startsWith("+") ? parseInt(values.hiddenCurrentInsight) + parseInt(values.armorResist.substring(1)) : parseInt(values.armorResist);
+			var shieldResist = values.shieldResist.startsWith("+") ? values.shieldResist.substring(1) : values.shieldResist;
+
+			setAttrs({
+				hiddenMagicDefense: (resist + values.addedMagicDefense + parseInt(shieldResist))
+			});
 		});
 	});
 
@@ -284,8 +289,8 @@
 	});
 
 	// Sheet Updates
-	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus', function() {
-		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus'], function(cq) {
+	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus', function() {
+		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus'], function(cq) {
 			getSectionIDs("charClasses", function(idArray) {
 				var attributesToGet = [];
 				idArray.forEach(id => {
@@ -306,19 +311,23 @@
 					var stats = {
 						hp: 0,
 						mp: 0,
-						ip: 0
+						ip: 0,
+						def: 0,
+						magicDef: 0
 					};
 
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 					stats = getStatTotals(Object.values(values), stats);
 					stats = getStatTotals(Object.values(cq), stats);
 
-					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip);
+					console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
 
 					setAttrs({
 						hiddenBonusHitPoints: stats.hp,
 						hiddenBonusMindPoints: stats.mp,
-						hiddenBonusInventoryPoints: stats.ip
+						hiddenBonusInventoryPoints: stats.ip,
+						addedDefense: stats.def,
+						addedMagicDefense: stats.magicDef
 					});
 				});
 			});
