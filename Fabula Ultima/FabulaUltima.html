@@ -397,11 +397,21 @@
     });
 
 	//Tabs Handler
-	const buttonlist = ["character","classes", "stats","equipment","magic","backpack","journal","ahf","rolls"];
-	buttonlist.forEach(button => {
+	const topButtonlist = ["character","classes", "combat","journal","rolls"];
+	topButtonlist.forEach(button => {
 		on(`clicked:${button}`, function() {
 			setAttrs({
 				sheetTab: button
+			});
+		});
+	});
+
+	//Tabs Handler
+	const bottomButtonlist = ["equipment","magic","backpack"];
+	bottomButtonlist.forEach(button => {
+		on(`clicked:${button}`, function() {
+			setAttrs({
+				subSheetTab: button
 			});
 		});
 	});
@@ -733,16 +743,11 @@
 		<div class="theme">Theme <input type="text" name="attr_characterTheme" value="" /></div>
 		<div class="origin">Origin <input type="text" name="attr_characterOrigin" value="" /></div>
 	</div>
-
 	<div class="sheet-tab-buttons">
 		<button type="action" class="toggle-button" name="act_character">Character</button>
 		<button type="action" class="toggle-button" name="act_classes">Classes</button>
-		<button type="action" class="toggle-button" name="act_stats">Stats</button>
-		<button type="action" class="toggle-button" name="act_equipment">Equipment</button>
-		<button type="action" class="toggle-button" name="act_magic">Magic</button>
-		<button type="action" class="toggle-button" name="act_backpack">Backpack</button>
+		<button type="action" class="toggle-button" name="act_combat">Combat</button>
 		<button type="action" class="toggle-button" name="act_journal">Journal</button>
-		<button type="action" class="toggle-button" name="act_ahf">AHF</button>
 		<button type="action" class="toggle-button" name="act_rolls">Rolls</button>
 	</div>
 	<div class="clearfloat"></div>
@@ -1071,212 +1076,212 @@
 			</div>
 		</div>
 	</div>
-    <div class="sheet-stats">
-        <h1 class="tabs-title">Stats</h1>
-        <div class="tab down">
-            <div style="display: flex;">
-                <div class="threequarter-width">
-                    <div class="charAffinities frame">
-                        <label>Affinities</label>
-                        <div class="grid">
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg0_physical.png" />
-                                    Physical
-                                </div>
-                                <select name="attr_physicalAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg1_air.png" />
-                                    Air
-                                </div>
-                                <select name="attr_airAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg2_bolt.png" />
-                                    Bolt
-                                </div>
-                                <select name="attr_boltAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg3_dark.png" />
-                                    Dark
-                                </div>
-                                <select name="attr_darkAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg8_poison.png" />
-                                    Poison
-                                </div>
-                                <select name="attr_poisonAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg5_fire.png" />
-                                    Fire
-                                </div>
-                                <select name="attr_fireAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg6_ice.png" />
-                                    Ice
-                                </div>
-                                <select name="attr_iceAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg4_earth.png" />
-                                    Earth
-                                </div>
-                                <select name="attr_earthAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div>
-                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg7_light.png" />
-                                    Light
-                                </div>
-                                <select name="attr_lightAffinity">
-                                    <option value="Vulnerability">Vulnerability</option>
-                                    <option value="Normal" selected="selected">Normal</option>
-                                    <option value="Resistance">Resistance</option>
-                                    <option value="Immunity">Immunity</option>
-                                    <option value="Absorption">Absorption</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="quarter-width">
-                    <div class="charDefenses frame">
-                        <label>Initiative and Defenses</label><br />
-                        <!--Hidden variables for defensive and initiative stats-->
-                        <input type="hidden" name="attr_addedInitiative" value="0" />
+    <div class="sheet-combat">
+        <h1 class="tabs-title">Combat</h1>
+		<div class="tab down">
+			<div style="display: flex;">
+				<div class="threequarter-width">
+					<div class="charAffinities frame">
+						<label>Affinities</label>
+						<div class="grid">
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg0_physical.png" />
+									Physical
+								</div>
+								<select name="attr_physicalAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg1_air.png" />
+									Air
+								</div>
+								<select name="attr_airAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg2_bolt.png" />
+									Bolt
+								</div>
+								<select name="attr_boltAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg3_dark.png" />
+									Dark
+								</div>
+								<select name="attr_darkAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg8_poison.png" />
+									Poison
+								</div>
+								<select name="attr_poisonAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg5_fire.png" />
+									Fire
+								</div>
+								<select name="attr_fireAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg6_ice.png" />
+									Ice
+								</div>
+								<select name="attr_iceAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg4_earth.png" />
+									Earth
+								</div>
+								<select name="attr_earthAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+							<div>
+								<div>
+									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg7_light.png" />
+									Light
+								</div>
+								<select name="attr_lightAffinity">
+									<option value="Vulnerability">Vulnerability</option>
+									<option value="Normal" selected="selected">Normal</option>
+									<option value="Resistance">Resistance</option>
+									<option value="Immunity">Immunity</option>
+									<option value="Absorption">Absorption</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="quarter-width">
+					<div class="charDefenses frame">
+						<label>Initiative and Defenses</label><br />
+						<!--Hidden variables for defensive and initiative stats-->
+						<input type="hidden" name="attr_addedInitiative" value="0" />
 
-                        <input type="hidden" name="attr_addedDefense" value="0" />
-                        <input type="hidden" name="attr_hiddenDefense" value="0" />
+						<input type="hidden" name="attr_addedDefense" value="0" />
+						<input type="hidden" name="attr_hiddenDefense" value="0" />
 
-                        <input type="hidden" name="attr_addedMagicDefense" value="0" />
-                        <input type="hidden" name="attr_hiddenMagicDefense" value="0" />
+						<input type="hidden" name="attr_addedMagicDefense" value="0" />
+						<input type="hidden" name="attr_hiddenMagicDefense" value="0" />
 
-                        <div class="inline-display">
-                            <div>
-                                <button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button>
-                            </div>
-                            <div>
-                                <input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
-                            </div>
-                        </div>
+						<div class="inline-display">
+							<div>
+								<button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button>
+							</div>
+							<div>
+								<input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
+							</div>
+						</div>
 
-                        <div class="inline-display">
-                            <div>Defense</div>
-                            <input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
-                        </div>
-                        <div class="inline-display">
-                            <div>Magic Defense</div>
-                            <input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div style="display: flex;">
-                <div class="half-width">
-                    <div class="charQuickEquipment frame">
-                        <label>Available Equipment</label>
-                        <div class="inline-display" style="font-size: 10px">
-                            <b>May equip Martial... </b>
-                            <div><input type="checkbox" name="attr_armorProficiency" /> Armor</div>
-                            <div><input type="checkbox" name="attr_shieldProficiency" /> Shields</div>
-                            <div><input type="checkbox" name="attr_meleeProficiency" /> Melee</div>
-                            <div><input type="checkbox" name="attr_rangedProficiency" /> Ranged</div>
-                        </div>
-                        <div class="separation-line"></div>
-                        <div class="grid">
-                            <div class="grid-accessory">
-                                <div><input type="text" name="attr_accessoryShortName" value="@{accessoryName}" class="text-center" placeholder="N/A" disabled /></div>
-                                <div class="text-center">Accessory</div>
-                            </div>
-                            <div class="grid-accessory-text">
-                                <input type="text" name="attr_accessoryShortDescription" value="@{accessoryDescription}" placeholder="N/A" disabled></input>
-                            </div>
+						<div class="inline-display">
+							<div>Defense</div>
+							<input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+						</div>
+						<div class="inline-display">
+							<div>Magic Defense</div>
+							<input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
+						</div>
+					</div>
+				</div>
+			</div>
+			<div style="display: flex;">
+				<div class="half-width">
+					<div class="charQuickEquipment frame">
+						<label>Available Equipment</label>
+						<div class="inline-display" style="font-size: 10px">
+							<b>May equip Martial... </b>
+							<div><input type="checkbox" name="attr_armorProficiency" /> Armor</div>
+							<div><input type="checkbox" name="attr_shieldProficiency" /> Shields</div>
+							<div><input type="checkbox" name="attr_meleeProficiency" /> Melee</div>
+							<div><input type="checkbox" name="attr_rangedProficiency" /> Ranged</div>
+						</div>
+						<div class="separation-line"></div>
+						<div class="grid">
+							<div class="grid-accessory">
+								<div><input type="text" name="attr_accessoryShortName" value="@{accessoryName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Accessory</div>
+							</div>
+							<div class="grid-accessory-text">
+								<input type="text" name="attr_accessoryShortDescription" value="@{accessoryDescription}" placeholder="N/A" disabled></input>
+							</div>
 
-                            <div class="grid-armor">
-                                <div><input type="text" name="attr_armorShortName" value="@{armorName}" class="text-center" placeholder="N/A" disabled /></div>
-                                <div class="text-center">Armor</div>
-                            </div>
-                            <div class="grid-armor-bonuses">
-                                <div class="inline-display">
-                                    DEF <input type="text" name="attr_armorShortDefense" value="@{armorDefense}" disabled />
-                                    M.DEF <input type="text" name="attr_armorShortResist" value="@{armorResist}" disabled />
-                                    Desc: <input type="text" name="attr_armorShortDescription" value="@{armorDescription}" placeholder="N/A" disabled />
-                                </div>
-                            </div>
+							<div class="grid-armor">
+								<div><input type="text" name="attr_armorShortName" value="@{armorName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Armor</div>
+							</div>
+							<div class="grid-armor-bonuses">
+								<div class="inline-display">
+									DEF <input type="text" name="attr_armorShortDefense" value="@{armorDefense}" disabled />
+									M.DEF <input type="text" name="attr_armorShortResist" value="@{armorResist}" disabled />
+									Desc: <input type="text" name="attr_armorShortDescription" value="@{armorDescription}" placeholder="N/A" disabled />
+								</div>
+							</div>
 
-                            <div class="grid-mainhand">
-                                <div><input type="text" name="attr_mainWeaponShortName" value="@{mainWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
-                                <div class="text-center">Main Hand</div>
-                            </div>
+							<div class="grid-mainhand">
+								<div><input type="text" name="attr_mainWeaponShortName" value="@{mainWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Main Hand</div>
+							</div>
 							<div class="grid-mainhand-roll inline-display">
 								<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Attack</button>
 								Desc: <input type="text" name="attr_mainWeaponShortDescription" value="@{mainWeaponDescription}" placeholder="N/A" disabled />
 							</div>
 
-                            <div class="grid-offhand">
-                                <div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
-                                <div class="text-center">Off-Hand</div>
-                            </div>
+							<div class="grid-offhand">
+								<div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Off-Hand</div>
+							</div>
 							<div class="grid-offhand-roll inline-display">
 								<div class="offhand-attack">
 									<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">TWF Attack</button>
@@ -1286,225 +1291,67 @@
 								</div>
 								Desc: <input type="text" name="attr_offWeaponShortDescription" value="@{offWeaponDescription}" placeholder="N/A" disabled />
 							</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="half-width">
-                    <div class="zero-power frame">
-                        <label>Zero Trigger (Optional Content)</label>
-                        <div class="inline-display">
-                            Trigger: <input type="text" name="attr_zeroTrigger" />
-                        </div>
-                        <div class="inline-display">
-                            Clock: <input type="number" name="attr_zeroClock" value="0" /> / <input type="number" name="attr_zeroClock_max" value="6" />
-                            <div class="width400 inline-display">
-                                Filled Sections:<input type="number" name="attr_zeroTriggerFS" value="0" /> per trigger
-                            </div>
-                        </div>
-                        <br />Mechanics: <textarea name="attr_zeroTriggerText" placeholder="Describe the power's trigger mechanics."></textarea>
-                        <br /><br />
-                        <label>Zero Power(s)</label>
-                        <fieldset class="repeating_zeroEffects">
-                            <div class="frame">
-                                <input type="checkbox" class="sheet-arrow rightfloat" name="attr_zeroPowerHide" checked /><span class="rightfloat"></span>
-                                <div class="inline-display">
-                                    Name: <input type="text" name="attr_zeroName" />
-                                    <button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Zero Power}} {{genericType=Clock: @{zeroClock}/@{zeroClock_max}}} {{name=@{zeroName}}} {{desc=@{zeroText}}} {{triggerType=@{zeroTrigger} (+@{zeroTriggerFS} per trigger)}} {{trigger=@{zeroTriggerText}}} {{effectType=@{zeroEffect}}} {{effect=@{zeroEffectText}}}"></button>
-                                </div>
-                                <div class="sheet-hidden-content">
-                                    <br />Description: <textarea name="attr_zeroText" placeholder="Describe what your Zero Power looks like from a narrative point of view."></textarea>
-                                    <br /><br />
-                                    <label>Zero Effect</label>
-                                    <div class="inline-display">
-                                        Effect: <input type="text" name="attr_zeroEffect" />
-                                    </div>
-                                    <br />Mechanics: <textarea name="attr_zeroEffectText" placeholder="Describe the power's mechanical effects."></textarea>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-            </div>
-            <div class="separation-line"/>
-        </div>
-    </div>
-	</div>
-	<div class="sheet-equipment">
-		<h1 class="tabs-title">Equipment</h1>
-		<div class="charProficiencies frame">
-			<label>Allowed Equipment</label>
-			<div class="inline-display">
-				<div><input type="checkbox" name="attr_armorProficiency" /> Martial Armor</div>
-				<div><input type="checkbox" name="attr_shieldProficiency" /> Martial Shields</div>
-				<div><input type="checkbox" name="attr_meleeProficiency" /> Martial Melee Weapons</div>
-				<div><input type="checkbox" name="attr_rangedProficiency" /> Martial Ranged Weapons</div>
-			</div>
-		</div>
-		<div class="charWeapons frame">
-			<label>Weapons</label>
-			<div class="inline-display">
-				<div class="weapon no-frame half-width">
-					<label>Main Hand</label>
-					<input type="hidden" name="attr_mainWeaponAttr1Name" value="DEX" />
-					<input type="hidden" name="attr_mainWeaponAttr2Name" value="MIG" />
-					<div class="inline-display">
-						Name <input type="text" name="attr_mainWeaponName" value="" />
-						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{attack=[@{mainWeaponAttr1Name} + @{mainWeaponAttr2Name}] + @{mainWeaponAccuracy}}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Display Main Weapon</button>
+						</div>
 					</div>
-					<div class="inline-display">
-						Category <select class="full-width" name="attr_mainWeaponCategory">
-							<option value="Arcane">Arcane</option>
-							<option value="Brawling" selected="selected">Brawling</option>
-							<option value="Bow">Bow</option>
-							<option value="Dagger">Dagger</option>
-							<option value="Firearm">Firearm</option>
-							<option value="Flail">Flail</option>
-							<option value="Heavy">Heavy</option>
-							<option value="Spear">Spear</option>
-							<option value="Sword">Sword</option>
-							<option value="Thrown">Thrown</option>
-						</select>
-						<select name="attr_mainWeaponMartial">
-							<option value="" selected="selected">Non-Martial</option>
-							<option value="Martial">Martial</option>
-						</select>
-					</div>
-					<div class="inline-display">
-						<select class="full-width" name="attr_mainWeaponFirstAttribute" value="@{hiddenCurrentMight}">
-							<option value="@{hiddenCurrentDexterity}" selected>DEX</option>
-							<option value="@{hiddenCurrentInsight}">INS</option>
-							<option value="@{hiddenCurrentMight}">MIG</option>
-							<option value="@{hiddenCurrentWillpower}">WLP</option>
-						</select>
-						<select class="full-width" name="attr_mainWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
-							<option value="@{hiddenCurrentDexterity}">DEX</option>
-							<option value="@{hiddenCurrentInsight}">INS</option>
-							<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-							<option value="@{hiddenCurrentWillpower}">WLP</option>
-						</select>
-						+ <input type="number" name="attr_mainWeaponAccuracy" value="0" />
-						<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Test Attack?</button>
-					</div>
-					<div class="inline-display">
-						<span class="width250">Damage [HR + <input type="number" name="attr_mainWeaponDamage" value="0" />]</span>
-						Type <select name="attr_mainWeaponDamageType">
-							<option value="Physical" selected="selected">Physical</option>
-							<option value="Air">Air</option>
-							<option value="Bolt">Bolt</option>
-							<option value="Dark">Dark</option>
-							<option value="Earth">Earth</option>
-							<option value="Fire">Fire</option>
-							<option value="Ice">Ice</option>
-							<option value="Light">Light</option>
-							<option value="Poison">Poison</option>
-							<option value="Typeless">Typeless</option>
-						</select>
-					</div>
-					<div class="inline-display">
-						Grip <select class="full-width" name="attr_mainWeaponGrip">
-							<option value="One-handed" selected>One-handed</option>
-							<option value="Two-handed">Two-handed</option>
-						</select>
-						Range <select class="full-width" name="attr_mainWeaponRange">
-							<option value="Melee" selected>Melee</option>
-							<option value="Ranged">Ranged</option>
-						</select>
-					</div>
-					<div>Description <br /><textarea name="attr_mainWeaponDescription"></textarea></div>
 				</div>
-				<div class="weapon no-frame half-width">
-					<label>Off-Hand</label>
-					<input type="hidden" name="attr_offWeaponAttr1Name" value="DEX" />
-					<input type="hidden" name="attr_offWeaponAttr2Name" value="MIG" />
-					<div class="inline-display">
-						Name <input type="text" name="attr_offWeaponName" value="" />
-						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{attack=[@{offWeaponAttr1Name} + @{offWeaponAttr2Name}] + @{offWeaponAccuracy}}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Display Off-Hand</button>
-					</div>
-					<div class="inline-display">
-						Category <select class="full-width" name="attr_offWeaponCategory">
-							<option value="Arcane">Arcane</option>
-							<option value="Brawling" selected="selected">Brawling</option>
-							<option value="Bow">Bow</option>
-							<option value="Dagger">Dagger</option>
-							<option value="Firearm">Firearm</option>
-							<option value="Flail">Flail</option>
-							<option value="Heavy">Heavy</option>
-							<option value="Spear">Spear</option>
-							<option value="Sword">Sword</option>
-							<option value="Thrown">Thrown</option>
-						</select>
-						<select name="attr_offWeaponMartial">
-							<option value="" selected="selected">Non-Martial</option>
-							<option value="Martial">Martial</option>
-						</select>
-					</div>
-					<div class="offWeaponWeapon">
+				<div class="half-width">
+					<div class="zero-power frame">
+						<label>Zero Trigger (Optional Content)</label>
 						<div class="inline-display">
-							<select class="full-width" name="attr_offWeaponFirstAttribute">
-								<option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
-								<option value="@{hiddenCurrentInsight}">INS</option>
-								<option value="@{hiddenCurrentMight}">MIG</option>
-								<option value="@{hiddenCurrentWillpower}">WLP</option>
-							</select>
-							<select class="full-width" name="attr_offWeaponSecondAttribute">
-								<option value="@{hiddenCurrentDexterity}">DEX</option>
-								<option value="@{hiddenCurrentInsight}">INS</option>
-								<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-								<option value="@{hiddenCurrentWillpower}">WLP</option>
-							</select>
-							+ <input type="number" name="attr_offWeaponAccuracy" value="0" />
-							<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Test Attack?</button>
+							Trigger: <input type="text" name="attr_zeroTrigger" />
 						</div>
 						<div class="inline-display">
-							<span class="width250">Damage [HR + <input type="number" name="attr_offWeaponDamage" value="0" />]</span>
-							Type <select name="attr_offWeaponDamageType">
-								<option value="Physical" selected="selected">Physical</option>
-								<option value="Air">Air</option>
-								<option value="Bolt">Bolt</option>
-								<option value="Dark">Dark</option>
-								<option value="Earth">Earth</option>
-								<option value="Fire">Fire</option>
-								<option value="Ice">Ice</option>
-								<option value="Light">Light</option>
-								<option value="Poison">Poison</option>
-								<option value="Typeless">Typeless</option>
-							</select>
+							Clock: <input type="number" name="attr_zeroClock" value="0" /> / <input type="number" name="attr_zeroClock_max" value="6" />
+							<div class="width400 inline-display">
+								Filled Sections:<input type="number" name="attr_zeroTriggerFS" value="0" /> per trigger
+							</div>
 						</div>
-						<div class="inline-display">
-							Grip <select class="full-width" name="attr_offWeaponGrip">
-								<option value="One-handed" selected>One-handed</option>
-								<option value="Two-handed">Two-handed</option>
-							</select>
-							Range <select class="full-width" name="attr_offWeaponRange">
-								<option value="Melee" selected>Melee</option>
-								<option value="Ranged">Ranged</option>
-							</select>
-						</div>
-					</div>
-					<div>
-						Description <br /><textarea class="full-width" name="attr_offWeaponDescription"></textarea>
+						<br />Mechanics: <textarea name="attr_zeroTriggerText" placeholder="Describe the power's trigger mechanics."></textarea>
+						<br /><br />
+						<label>Zero Power(s)</label>
+						<fieldset class="repeating_zeroEffects">
+							<div class="frame">
+								<input type="checkbox" class="sheet-arrow rightfloat" name="attr_zeroPowerHide" checked /><span class="rightfloat"></span>
+								<div class="inline-display">
+									Name: <input type="text" name="attr_zeroName" />
+									<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Zero Power}} {{genericType=Clock: @{zeroClock}/@{zeroClock_max}}} {{name=@{zeroName}}} {{desc=@{zeroText}}} {{triggerType=@{zeroTrigger} (+@{zeroTriggerFS} per trigger)}} {{trigger=@{zeroTriggerText}}} {{effectType=@{zeroEffect}}} {{effect=@{zeroEffectText}}}"></button>
+								</div>
+								<div class="sheet-hidden-content">
+									<br />Description: <textarea name="attr_zeroText" placeholder="Describe what your Zero Power looks like from a narrative point of view."></textarea>
+									<br /><br />
+									<label>Zero Effect</label>
+									<div class="inline-display">
+										Effect: <input type="text" name="attr_zeroEffect" />
+									</div>
+									<br />Mechanics: <textarea name="attr_zeroEffectText" placeholder="Describe the power's mechanical effects."></textarea>
+								</div>
+							</div>
+						</fieldset>
 					</div>
 				</div>
 			</div>
-			<div>
-				<div class="weapon no-frame">
-					<label>Other Weapons</label>
-					<fieldset class="repeating_weapons">
-						<div>
-							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
-							<input type="hidden" name="attr_additionalWeaponAttr1Name" value="DEX" />
-							<input type="hidden" name="attr_additionalWeaponAttr2Name" value="MIG" />
+			<div class="separation-line" />
+			<input type="hidden" class="sheet-subtabstoggle" name="attr_subSheetTab" value="backpack" />
+			<div class="sheet-tab-buttons">
+				<button type="action" class="toggle-button" name="act_backpack">Backpack</button>
+				<button type="action" class="toggle-button" name="act_equipment">Equipment</button>
+				<button type="action" class="toggle-button" name="act_magic">Magic</button>
+			</div>
+			<div class="sheet-equipment">
+				<h1 class="tabs-title">Equipment</h1>
+				<div class="charWeapons frame">
+					<label>Weapons</label>
+					<div class="inline-display">
+						<div class="weapon frame half-width">
+							<label>Main Hand</label>
+							<input type="hidden" name="attr_mainWeaponAttr1Name" value="DEX" />
+							<input type="hidden" name="attr_mainWeaponAttr2Name" value="MIG" />
 							<div class="inline-display">
-								Name <input type="text" name="attr_additionalWeaponName" value="" />
-								<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{additionalWeaponName}}} {{weaponCategory=@{additionalWeaponCategory}}} {{weaponRange=@{additionalWeaponRange}}} {{weaponGrip=@{additionalWeaponGrip}}} {{weaponMartial=@{additionalWeaponMartial}}} {{attack=[@{additionalWeaponAttr1Name} + @{additionalWeaponAttr2Name}] + @{additionalWeaponAccuracy}}} {{weaponDamage=@{additionalWeaponDamage}}} {{damageType=@{additionalWeaponDamageType}}} {{desc=@{additionalWeaponDescription}}}"></button>
+								Name <input type="text" name="attr_mainWeaponName" value="" />
+								<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{attack=[@{mainWeaponAttr1Name} + @{mainWeaponAttr2Name}] + @{mainWeaponAccuracy}}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Display Main Weapon</button>
 							</div>
-							<div class="swap-btn-wpn text-center">
-								<button class="swap-button" type="action" name="act_change-weapon-main">Swap Main Hand</button>
-								&nbsp;
-								<button class="swap-button" type="action" name="act_change-weapon-off">Swap Off-Hand</button>
-							</div>
-							<div class="inline-display sheet-hidden-flex">
-								Category <select class="full-width" name="attr_additionalWeaponCategory">
+							<div class="inline-display">
+								Category <select class="full-width" name="attr_mainWeaponCategory">
 									<option value="Arcane">Arcane</option>
 									<option value="Brawling" selected="selected">Brawling</option>
 									<option value="Bow">Bow</option>
@@ -1516,30 +1363,31 @@
 									<option value="Sword">Sword</option>
 									<option value="Thrown">Thrown</option>
 								</select>
-								<select name="attr_additionalWeaponMartial">
+								<select name="attr_mainWeaponMartial">
 									<option value="" selected="selected">Non-Martial</option>
 									<option value="Martial">Martial</option>
 								</select>
 							</div>
-							<div class="inline-display sheet-hidden-flex">
-								<select name="attr_additionalWeaponFirstAttribute">
-									<option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
-									<option value="@{hiddenCurrentInsight}">INS</option>
-									<option value="@{hiddenCurrentMight}">MIG</option>
-									<option value="@{hiddenCurrentWillpower}">WLP</option>
-								</select>
-								<select name="attr_additionalWeaponSecondAttribute">
-									<option value="@{hiddenCurrentDexterity}">DEX</option>
-									<option value="@{hiddenCurrentInsight}">INS</option>
-									<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-									<option value="@{hiddenCurrentWillpower}">WLP</option>
-								</select>
-								+ <input type="number" name="attr_additionalWeaponAccuracy" value="0" />
-								<button type="roll" value="&{template:Attack} [[ [[d@{additionalWeaponFirstAttribute}]][d@{additionalWeaponFirstAttribute}] + [[d@{additionalWeaponSecondAttribute}]][d@{additionalWeaponSecondAttribute}] + [[@{additionalWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{additionalWeaponName}}} {{weaponCategory=@{additionalWeaponCategory}}} {{weaponRange=@{additionalWeaponRange}}} {{weaponGrip=@{additionalWeaponGrip}}} {{weaponMartial=@{additionalWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{additionalWeaponDamage}}} {{damageType=@{additionalWeaponDamageType}}} {{desc=@{additionalWeaponDescription}}}">Accuracy</button>
-							</div>
-							<div class="inline-display sheet-hidden-flex">
-								<span class="width250">Damage [HR + <input type="number" name="attr_additionalWeaponDamage" value="0" />]</span>
-								Type <select name="attr_additionalWeaponDamageType">
+                            <div class="inline-display">
+                                Accuracy: [
+                                <select class="quarter-width" name="attr_mainWeaponFirstAttribute" value="@{hiddenCurrentMight}">
+                                    <option value="@{hiddenCurrentDexterity}" selected>DEX</option>
+                                    <option value="@{hiddenCurrentInsight}">INS</option>
+                                    <option value="@{hiddenCurrentMight}">MIG</option>
+                                    <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                </select>
+								] + [
+                                <select class="quarter-width" name="attr_mainWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
+                                    <option value="@{hiddenCurrentDexterity}">DEX</option>
+                                    <option value="@{hiddenCurrentInsight}">INS</option>
+                                    <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+                                    <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                </select>
+                                ] + <input type="number" name="attr_mainWeaponAccuracy" value="0" />
+                            </div>
+							<div class="inline-display">
+								<span class="width250">Damage: [ HR ] + <input type="number" name="attr_mainWeaponDamage" value="0" /></span>
+								Type <select name="attr_mainWeaponDamageType">
 									<option value="Physical" selected="selected">Physical</option>
 									<option value="Air">Air</option>
 									<option value="Bolt">Bolt</option>
@@ -1552,245 +1400,406 @@
 									<option value="Typeless">Typeless</option>
 								</select>
 							</div>
-							<div class="inline-display sheet-hidden-flex">
-								Grip <select class="full-width" name="attr_additionalWeaponGrip">
+							<div class="inline-display">
+								Grip <select class="full-width" name="attr_mainWeaponGrip">
 									<option value="One-handed" selected>One-handed</option>
 									<option value="Two-handed">Two-handed</option>
 								</select>
-								Range <select class="full-width" name="attr_additionalWeaponRange">
+								Range <select class="full-width" name="attr_mainWeaponRange">
 									<option value="Melee" selected>Melee</option>
 									<option value="Ranged">Ranged</option>
 								</select>
 							</div>
-							<div class="sheet-hidden-flex">
-								Description
+							<div>Description <br /><textarea name="attr_mainWeaponDescription"></textarea></div>
+						</div>
+						<div class="weapon frame half-width">
+							<label>Off-Hand</label>
+							<input type="hidden" name="attr_offWeaponAttr1Name" value="DEX" />
+							<input type="hidden" name="attr_offWeaponAttr2Name" value="MIG" />
+							<div class="inline-display">
+								Name <input type="text" name="attr_offWeaponName" value="" />
+								<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{attack=[@{offWeaponAttr1Name} + @{offWeaponAttr2Name}] + @{offWeaponAccuracy}}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Display Off-Hand</button>
 							</div>
-							<div class="sheet-hidden-flex">
-								<textarea name="attr_additionalWeaponDescription"></textarea>
+							<div class="inline-display">
+								Category <select class="full-width" name="attr_offWeaponCategory">
+									<option value="Arcane">Arcane</option>
+									<option value="Brawling" selected="selected">Brawling</option>
+									<option value="Bow">Bow</option>
+									<option value="Dagger">Dagger</option>
+									<option value="Firearm">Firearm</option>
+									<option value="Flail">Flail</option>
+									<option value="Heavy">Heavy</option>
+									<option value="Spear">Spear</option>
+									<option value="Sword">Sword</option>
+									<option value="Thrown">Thrown</option>
+								</select>
+								<select name="attr_offWeaponMartial">
+									<option value="" selected="selected">Non-Martial</option>
+									<option value="Martial">Martial</option>
+								</select>
 							</div>
+							<div class="offWeaponWeapon">
+                                <div class="inline-display">
+                                    Accuracy: [
+                                    <select class="quarter-width" name="attr_offWeaponFirstAttribute">
+                                        <option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
+                                        <option value="@{hiddenCurrentInsight}">INS</option>
+                                        <option value="@{hiddenCurrentMight}">MIG</option>
+                                        <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                    </select>
+                                    ] + [
+                                    <select class="quarter-width" name="attr_offWeaponSecondAttribute">
+                                        <option value="@{hiddenCurrentDexterity}">DEX</option>
+                                        <option value="@{hiddenCurrentInsight}">INS</option>
+                                        <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+                                        <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                    </select>
+                                    ] + <input type="number" name="attr_offWeaponAccuracy" value="0" />
+                                </div>
+								<div class="inline-display">
+									<span class="width250">Damage= [ HR ] + <input type="number" name="attr_offWeaponDamage" value="0" /></span>
+									Type <select name="attr_offWeaponDamageType">
+										<option value="Physical" selected="selected">Physical</option>
+										<option value="Air">Air</option>
+										<option value="Bolt">Bolt</option>
+										<option value="Dark">Dark</option>
+										<option value="Earth">Earth</option>
+										<option value="Fire">Fire</option>
+										<option value="Ice">Ice</option>
+										<option value="Light">Light</option>
+										<option value="Poison">Poison</option>
+										<option value="Typeless">Typeless</option>
+									</select>
+								</div>
+								<div class="inline-display">
+									Grip <select class="full-width" name="attr_offWeaponGrip">
+										<option value="One-handed" selected>One-handed</option>
+										<option value="Two-handed">Two-handed</option>
+									</select>
+									Range <select class="full-width" name="attr_offWeaponRange">
+										<option value="Melee" selected>Melee</option>
+										<option value="Ranged">Ranged</option>
+									</select>
+								</div>
+							</div>
+							<div>
+								Description <br /><textarea class="full-width" name="attr_offWeaponDescription"></textarea>
+							</div>
+						</div>
+					</div>
+					<div>
+						<div class="weapon no-frame">
+							<label>Spare Weapons</label>
+							<fieldset class="repeating_weapons">
+								<div>
+									<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
+									<input type="hidden" name="attr_additionalWeaponAttr1Name" value="DEX" />
+									<input type="hidden" name="attr_additionalWeaponAttr2Name" value="MIG" />
+									<div class="inline-display">
+										Name <input type="text" name="attr_additionalWeaponName" value="" />
+										<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{additionalWeaponName}}} {{weaponCategory=@{additionalWeaponCategory}}} {{weaponRange=@{additionalWeaponRange}}} {{weaponGrip=@{additionalWeaponGrip}}} {{weaponMartial=@{additionalWeaponMartial}}} {{attack=[@{additionalWeaponAttr1Name} + @{additionalWeaponAttr2Name}] + @{additionalWeaponAccuracy}}} {{weaponDamage=@{additionalWeaponDamage}}} {{damageType=@{additionalWeaponDamageType}}} {{desc=@{additionalWeaponDescription}}}">Display Info</button>
+									</div>
+									<div class="swap-btn-wpn text-center">
+										<button class="swap-button" type="action" name="act_change-weapon-main">Swap Main Hand</button>
+										&nbsp;
+										<button class="swap-button" type="action" name="act_change-weapon-off">Swap Off-Hand</button>
+									</div>
+									<div class="inline-display sheet-hidden-flex">
+										Category <select class="full-width" name="attr_additionalWeaponCategory">
+											<option value="Arcane">Arcane</option>
+											<option value="Brawling" selected="selected">Brawling</option>
+											<option value="Bow">Bow</option>
+											<option value="Dagger">Dagger</option>
+											<option value="Firearm">Firearm</option>
+											<option value="Flail">Flail</option>
+											<option value="Heavy">Heavy</option>
+											<option value="Spear">Spear</option>
+											<option value="Sword">Sword</option>
+											<option value="Thrown">Thrown</option>
+										</select>
+										<select name="attr_additionalWeaponMartial">
+											<option value="" selected="selected">Non-Martial</option>
+											<option value="Martial">Martial</option>
+										</select>
+									</div>
+                                    <div class="inline-display sheet-hidden-flex">
+                                        Accuracy: [
+                                        <select class="quarter-width" name="attr_additionalWeaponFirstAttribute">
+                                            <option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
+                                            <option value="@{hiddenCurrentInsight}">INS</option>
+                                            <option value="@{hiddenCurrentMight}">MIG</option>
+                                            <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                        </select>
+                                        ] + [
+                                        <select class="quarter-width" name="attr_additionalWeaponSecondAttribute">
+                                            <option value="@{hiddenCurrentDexterity}">DEX</option>
+                                            <option value="@{hiddenCurrentInsight}">INS</option>
+                                            <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+                                            <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                        </select>
+                                        ] + <input type="number" name="attr_additionalWeaponAccuracy" value="0" />
+                                    </div>
+									<div class="inline-display sheet-hidden-flex">
+										<span class="width250">Damage: [ HR ] + <input type="number" name="attr_additionalWeaponDamage" value="0" /></span>
+										Type <select name="attr_additionalWeaponDamageType">
+											<option value="Physical" selected="selected">Physical</option>
+											<option value="Air">Air</option>
+											<option value="Bolt">Bolt</option>
+											<option value="Dark">Dark</option>
+											<option value="Earth">Earth</option>
+											<option value="Fire">Fire</option>
+											<option value="Ice">Ice</option>
+											<option value="Light">Light</option>
+											<option value="Poison">Poison</option>
+											<option value="Typeless">Typeless</option>
+										</select>
+									</div>
+									<div class="inline-display sheet-hidden-flex">
+										Grip <select class="full-width" name="attr_additionalWeaponGrip">
+											<option value="One-handed" selected>One-handed</option>
+											<option value="Two-handed">Two-handed</option>
+										</select>
+										Range <select class="full-width" name="attr_additionalWeaponRange">
+											<option value="Melee" selected>Melee</option>
+											<option value="Ranged">Ranged</option>
+										</select>
+									</div>
+									<div class="sheet-hidden-flex">
+										Description
+									</div>
+									<div class="sheet-hidden-flex">
+										<textarea name="attr_additionalWeaponDescription"></textarea>
+									</div>
+								</div>
+							</fieldset>
+						</div>
+					</div>
+				</div>
+				<div class="charArmor frame">
+					<label>Gear</label>
+					<div class="inline-display">
+						<div class="armor frame half-width">
+							<div class="label-button-display">
+								<label class="button-label">Armor</label>
+								<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{armorDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}"></button>
+							</div>
+							<div class="clearfloat"></div>
+							<div class="inline-display">
+								Name <input type="text" name="attr_armorName" value="" />
+								<select name="attr_armorMartial">
+									<option value="" selected="selected">Non-Martial</option>
+									<option value="[Martial]">Martial</option>
+								</select>
+								<span class="width150">Armor Initiative</span> <input type="number" name="attr_armorInitiative" value="0" />
+							</div>
+							<div class="inline-display">
+								<span class="width255">Bonus Defense</span> <input type="text" name="attr_armorDefense" value="+0" />
+								&nbsp;
+								<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_armorResist" value="+0" />
+							</div>
+							<br />
+							Description <textarea name="attr_armorDescription"></textarea>
+						</div>
+						<div class="shield frame half-width">
+							<div class="label-button-display">
+								<label class="button-label">Shield</label>
+								<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Shield}} {{name=@{shieldName}}} {{genericType=@{shieldMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{shieldDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{shieldResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{shieldInitiative}}} {{desc=@{shieldDescription}}}"></button>
+							</div>
+							<div class="clearfloat"></div>
+							<div class="inline-display">
+								Name <input type="text" name="attr_shieldName" value="" />
+								<select name="attr_shieldMartial">
+									<option value="" selected="selected">Non-Martial</option>
+									<option value="[Martial]">Martial</option>
+								</select>
+								<span class="width150">Shield Initiative</span> <input type="number" name="attr_shieldInitiative" value="0" />
+							</div>
+							<div class="inline-display">
+								<span class="width255">Bonus Defense</span> <input type="text" name="attr_shieldDefense" value="+0" />
+								&nbsp;
+								<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_shieldResist" value="+0" />
+							</div>
+							<br />
+							Description <textarea name="attr_shieldDescription"></textarea>
+						</div>
+					</div>
+					<div class="charSpareArmor no-frame">
+						<div class="label-button-display">
+							<label class="button-label">Spare Armors/Shields</label>
+						</div>
+						<fieldset class="repeating_spareEquipments">
+							<br />
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareEquipHide" checked /><span class="rightfloat"></span>
+							<div class="inline-display">
+								Name <input type="text" name="attr_spareEquipName" value="" />
+								<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare @{spareEquipType} @{spareEquipMartial}}} {{name=@{spareEquipName}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{spareEquipDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{spareEquipResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{spareEquipInitiative}}} {{desc=@{spareEquipDescription}}}"></button>
+							</div>
+							<div class="swap-btn-equip text-center">
+								<input class="swap-toggle" type="hidden" name="attr_spareEquipToggleSwapBtn" value="" />
+								<button class="swap-button swap-btn-armor" type="action" name="act_change-armor">Swap Armor</button>
+								<button class="swap-button swap-btn-shield" type="action" name="act_change-shield">Swap Shield</button>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<select name="attr_spareEquipType">
+									<option value="" selected="selected">---Select Type Before Swaping---</option>
+									<option value="Armor">Armor</option>
+									<option value="Shield">Shield</option>
+								</select>
+								<select name="attr_spareEquipMartial">
+									<option value="" selected="selected">Non-Martial</option>
+									<option value="[Martial]">Martial</option>
+								</select>
+								<span class="spare-equipments-initiative text-center">Equipment Initiative <input type="number" name="attr_spareEquipInitiative" value="0" /></span>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<span class="width255">Bonus Defense</span> <input type="text" name="attr_spareEquipDefense" value="+0" />
+								<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_spareEquipResist" value="+0" />
+							</div>
+							<div class="sheet-hidden-content">
+								Description <textarea name="attr_spareEquipDescription"></textarea>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+				<div class="charAccessory frame">
+					<div class="label-button-display">
+						<label class="button-label">Accessory</label>
+						<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Accessory}} {{name=@{accessoryName}}} {{desc=@{accessoryDescription}}}"></button>
+					</div>
+					<div class="inline-display">
+						Name <input type="text" name="attr_accessoryName" value="" />
+					</div>
+					<br />
+					Description <textarea name="attr_accessoryDescription"></textarea>
+					<div class="charSpareAccessory no-frame">
+						<div class="label-button-display">
+							<label class="button-label">Spare Accessories</label>
+						</div>
+						<fieldset class="repeating_spareAccessories">
+							<br />
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareAccessoryHide" checked /><span class="rightfloat"></span>
+							<div class="inline-display">
+								Name <input type="text" name="attr_spareAccessoryName" value="" />
+								<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare Accessory}} {{name=@{spareAccessoryName}}} {{desc=@{spareAccessoryDescription}}}"></button>
+							</div>
+							<div class="swap-btn-equip text-center">
+								<button class="swap-button" type="action" name="act_change-accessory">Swap Accessory</button>
+							</div>
+							<div class="sheet-hidden-content">
+								Description <textarea name="attr_spareAccessoryDescription"></textarea>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</div>
+			<div class="sheet-backpack">
+				<h1 class="tabs-title">Backpack</h1>
+				<div class="charMoney frame">
+					<label>Money</label>
+					<input class="width220 text-center" type="text" name="attr_moneyName" value="Zenits" />
+					<input class="round-container" type="number" name="attr_characterMoney" value="0" />
+				</div>
+				<div class="charItems frame">
+					<label>Inventory</label>
+					<div class="grid">
+						<div class="inline-display">
+							<div class="w23p column"><strong>Item</strong></div>
+							<div class="w9p column text-center"><strong>IP Cost</strong></div>
+							<div class="w68p column"><strong>Effect</strong></div>
+						</div>
+						<div class="inline-display">
+							<div class="w23p column">
+								<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/elixir.png" />
+								Elixir
+							</div>
+							<div class="w9p column text-center">3</div>
+							<div class="w68p column">One creature recovers 50 Mind Points.</div>
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=3}} {{name=Elixir}} {{desc=One creature recovers 50 Mind Points.}}"></button>
+						</div>
+						<div class="inline-display">
+							<div class="w23p column">
+								<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/remedy.png" />
+								Remedy
+							</div>
+							<div class="w9p column text-center">3</div>
+							<div class="w68p column">One creature recovers 50 Hit Points.</div>
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=3}} {{name=Remedy}} {{desc=One creature recovers 50 Hit Points.}}"></button>
+						</div>
+						<div class="inline-display">
+							<div class="w23p column">
+								<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/tonic.png" />
+								Tonic
+							</div>
+							<div class="w9p column text-center">2</div>
+							<div class="w68p column">One creature recovers from all status effects.</div>
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=2}} {{name=Tonic}} {{desc=One creature recovers from a single status effect.}}"></button>
+						</div>
+						<div class="inline-display">
+							<div class="w23p column">
+								<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/elemental-shard.png" />
+								Elemental Shard
+							</div>
+							<div class="w9p column text-center">2</div>
+							<div class="w68p column">
+								One creature suffers 10 damage of a type of your choice (<strong>air</strong>,
+								<strong>bolt</strong>, <strong>earth</strong>, <strong>fire</strong>, or <strong>ice</strong>).
+							</div>
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=2}} {{name=Elemental Shard}} {{desc=One creature suffers 10 damage of a type of your choice (**air**, **bolt**, **earth**, **fire**, or **ice**).}}"></button>
+						</div>
+						<div class="inline-display">
+							<div class="w23p column">
+								<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/magic-tent.png" />
+								Magic Tent
+							</div>
+							<div class="w9p column text-center">4</div>
+							<div class="w68p column">Allows the entire group to rest in the wilderness.</div>
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=4}} {{name=Magic Tent}} {{desc=Allows the entire group to rest in the wilderness.}}"></button>
+						</div>
+						<fieldset class="repeating_inventoryItems">
+							<div class="inline-display">
+								<div class="w23p column"><input type="text" name="attr_inventoryItemName" /></div>
+								<div class="w9p column text-center"><input class="w9p text-center" type="number" name="attr_inventoryItemIPCost" /></div>
+								<div class="w68p column"><input type="text" name="attr_inventoryItemEffect" /></div>
+								<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=@{inventoryItemIPCost}}} {{name=@{inventoryItemName}}} {{desc=@{inventoryItemEffect}}}"></button>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+				<div class="charProjects frame">
+					<label>Projects</label>
+					<fieldset class="repeating_projects">
+						<div class="no-frame">
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_projectHide" checked /><span class="rightfloat"></span>
+							<div class="inline-display">
+								<span class="medium-width">Project Name:</span>
+								<input type="text" name="attr_projectName" />
+								<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Project}} {{name=@{projectName}}} {{genericParam1=Cost}} {{genericValue1=@{projectCost} @{moneyName}}} {{genericParam2=Progress}} {{genericValue2=@{projectAdvancement} / @{projectTotalAdvance}}} {{desc=@{projectDescription}}}"></button>
+							</div>
+							<div class="sheet-hidden-content top-m10">
+								Cost <input class="medium-width" type="number" name="attr_projectCost" value="100" />
+								Advancement <input class="medium-width" type="number" name="attr_projectAdvancement" value="0" />
+								Max Advancement <input class="medium-width" type="number" name="attr_projectTotalAdvance" value="(@{projectCost}/100)" disabled />
+								<br /> Description: <textarea name="attr_projectDescription"></textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="items frame">
+					<label>Other Items</label>
+					<fieldset class="repeating_items">
+						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_itemHide" checked /><span class="rightfloat"></span>
+						<div class="inline-display bottom-m10">
+							Item: <input type="text" name="attr_itemName" />
+							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Other Item}} {{name=@{itemName}}} {{desc=@{itemText}}}"></button>
+						</div>
+						<div class="sheet-hidden-content">
+							Description <textarea name="attr_itemText"></textarea>
 						</div>
 					</fieldset>
 				</div>
 			</div>
 		</div>
-		<div class="charArmor frame">
-			<div class="label-button-display">
-				<label class="button-label">Armor</label>
-				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{armorDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}"></button>
-			</div>
-			<div class="clearfloat"></div>
-			<div class="inline-display">
-				Name <input type="text" name="attr_armorName" value="" />
-				<select name="attr_armorMartial">
-					<option value="" selected="selected">Non-Martial</option>
-					<option value="[Martial]">Martial</option>
-				</select>
-				<span class="width150">Armor Initiative</span> <input type="number" name="attr_armorInitiative" value="0" />
-			</div>
-			<div class="inline-display">
-				<span class="width255">Bonus Defense</span> <input type="text" name="attr_armorDefense" value="+0" />
-				&nbsp;
-				<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_armorResist" value="+0" />
-			</div>
-			<br />
-			Description <textarea name="attr_armorDescription"></textarea>
-		</div>
-		<div class="charAccessory frame">
-			<div class="label-button-display">
-				<label class="button-label">Accessory</label>
-				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Accessory}} {{name=@{accessoryName}}} {{desc=@{accessoryDescription}}}"></button>
-			</div>
-			<div class="inline-display">
-				Name <input type="text" name="attr_accessoryName" value="" />
-			</div>
-			<br />
-			Description <textarea name="attr_accessoryDescription"></textarea>
-		</div>
-		<div class="charShield frame">
-			<div class="label-button-display">
-				<label class="button-label">Shield (Defensive Settings)</label>
-				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Shield}} {{name=@{shieldName}}} {{genericType=@{shieldMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{shieldDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{shieldResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{shieldInitiative}}} {{desc=@{shieldDescription}}}"></button>
-			</div>
-			<div class="clearfloat"></div>
-			<div class="inline-display">
-				Name <input type="text" name="attr_shieldName" value="" />
-				<select name="attr_shieldMartial">
-					<option value="" selected="selected">Non-Martial</option>
-					<option value="[Martial]">Martial</option>
-				</select>
-				<span class="width150">Shield Initiative</span> <input type="number" name="attr_shieldInitiative" value="0" />
-			</div>
-			<div class="inline-display">
-				<span class="width255">Bonus Defense</span> <input type="text" name="attr_shieldDefense" value="+0" />
-				&nbsp;
-				<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_shieldResist" value="+0" />
-			</div>
-			<br />
-			Description <textarea name="attr_shieldDescription"></textarea>
-		</div>
-	</div>
-	<div class="sheet-backpack">
-		<h1 class="tabs-title">Backpack</h1>
-		<div class="charMoney frame">
-			<label>Money</label>
-			<input class="width220 text-center" type="text" name="attr_moneyName" value="Zenits" />
-			<input class="round-container" type="number" name="attr_characterMoney" value="0" />
-		</div>
-		<div class="charItems frame">
-			<label>Inventory</label>
-			<div class="grid">
-				<div class="inline-display">
-					<div class="w23p column"><strong>Item</strong></div>
-					<div class="w9p column text-center"><strong>IP Cost</strong></div>
-					<div class="w68p column"><strong>Effect</strong></div>
-				</div>
-				<div class="inline-display">
-					<div class="w23p column">
-						<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/elixir.png" />
-						Elixir
-					</div>
-					<div class="w9p column text-center">3</div>
-					<div class="w68p column">One creature recovers 50 Mind Points.</div>
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=3}} {{name=Elixir}} {{desc=One creature recovers 50 Mind Points.}}"></button>
-				</div>
-				<div class="inline-display">
-					<div class="w23p column">
-						<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/remedy.png" />
-						Remedy
-					</div>
-					<div class="w9p column text-center">3</div>
-					<div class="w68p column">One creature recovers 50 Hit Points.</div>
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=3}} {{name=Remedy}} {{desc=One creature recovers 50 Hit Points.}}"></button>
-				</div>
-				<div class="inline-display">
-					<div class="w23p column">
-						<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/tonic.png" />
-						Tonic
-					</div>
-					<div class="w9p column text-center">2</div>
-					<div class="w68p column">One creature recovers from a single status effect.</div>
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=2}} {{name=Tonic}} {{desc=One creature recovers from a single status effect.}}"></button>
-				</div>
-				<div class="inline-display">
-					<div class="w23p column">
-						<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/elemental-shard.png" />
-						Elemental Shard
-					</div>
-					<div class="w9p column text-center">2</div>
-					<div class="w68p column">
-						One creature suffers 10 damage of a type of your choice (<strong>air</strong>,
-						<strong>bolt</strong>, <strong>earth</strong>, <strong>fire</strong>, or <strong>ice</strong>).
-					</div>
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=2}} {{name=Elemental Shard}} {{desc=One creature suffers 10 damage of a type of your choice (**air**, **bolt**, **earth**, **fire**, or **ice**).}}"></button>
-				</div>
-				<div class="inline-display">
-					<div class="w23p column">
-						<img class="line-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/magic-tent.png" />
-						Magic Tent
-					</div>
-					<div class="w9p column text-center">4</div>
-					<div class="w68p column">Allows the entire group to rest in the wilderness.</div>
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=4}} {{name=Magic Tent}} {{desc=Allows the entire group to rest in the wilderness.}}"></button>
-				</div>
-				<fieldset class="repeating_inventoryItems">
-					<div class="inline-display">
-						<div class="w23p column"><input type="text" name="attr_inventoryItemName" /></div>
-						<div class="w9p column text-center"><input class="w9p text-center" type="number" name="attr_inventoryItemIPCost" /></div>
-						<div class="w68p column"><input type="text" name="attr_inventoryItemEffect" /></div>
-						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=@{inventoryItemIPCost}}} {{name=@{inventoryItemName}}} {{desc=@{inventoryItemEffect}}}"></button>
-					</div>
-				</fieldset>
-			</div>
-		</div>
-		<div class="charProjects frame">
-			<label>Projects</label>
-			<fieldset class="repeating_projects">
-				<div class="no-frame">
-					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_projectHide" checked /><span class="rightfloat"></span>
-					<div class="inline-display">
-						<span class="medium-width">Project Name:</span>
-						<input type="text" name="attr_projectName" />
-						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Project}} {{name=@{projectName}}} {{genericParam1=Cost}} {{genericValue1=@{projectCost} @{moneyName}}} {{genericParam2=Progress}} {{genericValue2=@{projectAdvancement} / @{projectTotalAdvance}}} {{desc=@{projectDescription}}}"></button>
-					</div>
-					<div class="sheet-hidden-content top-m10">
-						Cost <input class="medium-width" type="number" name="attr_projectCost" value="100" />
-						Advancement <input class="medium-width" type="number" name="attr_projectAdvancement" value="0" />
-						Max Advancement <input class="medium-width" type="number" name="attr_projectTotalAdvance" value="(@{projectCost}/100)" disabled />
-						<br /> Description: <textarea name="attr_projectDescription"></textarea>
-					</div>
-				</div>
-			</fieldset>
-		</div>
-		<div class="charSpareArmor frame">
-			<div class="label-button-display">
-				<label class="button-label">Spare Armors/Shields</label>
-			</div>
-			<fieldset class="repeating_spareEquipments">
-				<br />
-				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareEquipHide" checked /><span class="rightfloat"></span>
-				<div class="inline-display">
-					Name <input type="text" name="attr_spareEquipName" value="" />
-					<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare @{spareEquipType} @{spareEquipMartial}}} {{name=@{spareEquipName}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{spareEquipDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{spareEquipResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{spareEquipInitiative}}} {{desc=@{spareEquipDescription}}}"></button>
-				</div>
-				<div class="swap-btn-equip text-center">
-					<input class="swap-toggle" type="hidden" name="attr_spareEquipToggleSwapBtn" value="" />
-					<button class="swap-button swap-btn-armor" type="action" name="act_change-armor">Swap Armor</button>
-					<button class="swap-button swap-btn-shield" type="action" name="act_change-shield">Swap Shield</button>
-				</div>
-				<div class="inline-display sheet-hidden-flex">
-					<select name="attr_spareEquipType">
-						<option value="" selected="selected">---Select Type Before Swaping---</option>
-						<option value="Armor">Armor</option>
-						<option value="Shield">Shield</option>
-					</select>
-					<select name="attr_spareEquipMartial">
-						<option value="" selected="selected">Non-Martial</option>
-						<option value="[Martial]">Martial</option>
-					</select>
-					<span class="spare-equipments-initiative text-center">Equipment Initiative <input type="number" name="attr_spareEquipInitiative" value="0" /></span>
-				</div>
-				<div class="inline-display sheet-hidden-flex">
-					<span class="width255">Bonus Defense</span> <input type="text" name="attr_spareEquipDefense" value="+0" />
-					<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_spareEquipResist" value="+0" />
-				</div>
-				<div class="sheet-hidden-content">
-					Description <textarea name="attr_spareEquipDescription"></textarea>
-				</div>
-			</fieldset>
-		</div>
-		<div class="charSpareAccessory frame">
-			<div class="label-button-display">
-				<label class="button-label">Spare Accessories</label>
-			</div>
-			<fieldset class="repeating_spareAccessories">
-				<br />
-				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareAccessoryHide" checked /><span class="rightfloat"></span>
-				<div class="inline-display">
-					Name <input type="text" name="attr_spareAccessoryName" value="" />
-					<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare Accessory}} {{name=@{spareAccessoryName}}} {{desc=@{spareAccessoryDescription}}}"></button>
-				</div>
-				<div class="swap-btn-equip text-center">
-					<button class="swap-button" type="action" name="act_change-accessory">Swap Accessory</button>
-				</div>
-				<div class="sheet-hidden-content">
-					Description <textarea name="attr_spareAccessoryDescription"></textarea>
-				</div>
-			</fieldset>
-		</div>
-		<div class="items frame">
-			<label>Other Items</label>
-			<fieldset class="repeating_items">
-				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_itemHide" checked /><span class="rightfloat"></span>
-				<div class="inline-display bottom-m10">
-					Item: <input type="text" name="attr_itemName" />
-					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Other Item}} {{name=@{itemName}}} {{desc=@{itemText}}}"></button>
-				</div>
-				<div class="sheet-hidden-content">
-					Description <textarea name="attr_itemText"></textarea>
-				</div>
-			</fieldset>
-		</div>
-	</div>
+    </div>
 	<div class="sheet-classes">
 		<h1 class="tabs-title">Classes</h1>
 		<label>Character Level</label>
@@ -2175,10 +2184,6 @@
 				</div>
 			</fieldset>
 		</div>
-	</div>
-	<div class="sheet-ahf">
-		<h1 class="tabs-title">Atlas High Fantasy</h1>
-		<h4 class="text-center">(Optional Content)</h4>
 	</div>
 	<div class="sheet-rolls">
 		<h1 class="tabs-title">Rolls</h1>

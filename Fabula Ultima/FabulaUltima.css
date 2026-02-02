@@ -252,7 +252,7 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 
 /**** Tabs handler ***/
 .charsheet .sheet-character,
-.charsheet .sheet-stats,
+.charsheet .sheet-combat,
 .charsheet .sheet-equipment,
 .charsheet .sheet-backpack,
 .charsheet .sheet-classes,
@@ -262,16 +262,20 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 .charsheet .sheet-rolls {
 	display: none;
 }
-/* Shows selected tab */
+
+/* Shows selected tab for upper tabs*/
 .charsheet .sheet-tabstoggle[value="character"]~div.sheet-character,
-.charsheet .sheet-tabstoggle[value="stats"]~div.sheet-stats,
-.charsheet .sheet-tabstoggle[value="equipment"]~div.sheet-equipment,
-.charsheet .sheet-tabstoggle[value="backpack"]~div.sheet-backpack,
 .charsheet .sheet-tabstoggle[value="classes"]~div.sheet-classes,
-.charsheet .sheet-tabstoggle[value="magic"]~div.sheet-magic,
+.charsheet .sheet-tabstoggle[value="combat"]~div.sheet-combat,
 .charsheet .sheet-tabstoggle[value="journal"]~div.sheet-journal,
-.charsheet .sheet-tabstoggle[value="ahf"]~div.sheet-ahf,
 .charsheet .sheet-tabstoggle[value="rolls"]~div.sheet-rolls{
+	display: block;
+}
+
+/* Shows selected tab for upper tabs*/
+.charsheet .sheet-subtabstoggle[value="backpack"] ~ div.sheet-backpack,
+.charsheet .sheet-subtabstoggle[value="equipment"] ~ div.sheet-equipment,
+.charsheet .sheet-subtabstoggle[value="magic"] ~ div.sheet-magic {
 	display: block;
 }
 
