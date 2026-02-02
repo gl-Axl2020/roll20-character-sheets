@@ -995,50 +995,50 @@
 								</div>
 							</div>
 						</div>
-						<div class="charGauges frame">
-							<h3 class="text-center">Hit Points, Mind Points, & Inventory Points</h3>
-							<div class="grid">
+                        <div class="charGauges frame">
+                            <h3 class="text-center">Hit Points, Mind Points, & Inventory Points</h3>
+                            <h5 class="text-center">(Max | Crisis | Current)</h5>
+                            <div class="grid">
 								<div class="grid-hp-text">
 									HP
+									<input type="hidden" name="attr_addedHitPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusHitPoints" value="0" />
 								</div>
-								<div class="grid-hp-max">
-									<div class="text-center">Max</div>
-									<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
-								</div>
-								<div class="grid-crisis">
-									<div class="text-center">Crisis</div>
-									<input type="number" name="attr_crisis" value="floor(@{HitPoints_max} / 2)" disabled />
-								</div>
-								<div class="grid-current-hp">
-									<div class="text-center">Current</div>
-									<input type="number" name="attr_HitPoints" value="0" min="0" max="floor(@{HitPoints_max} * 1.5)" />
-								</div>
+                                <div class="grid-hp-max">
+                                    <input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
+                                </div>
+                                <div class="grid-crisis">
+                                    <input type="number" name="attr_crisis" value="floor(@{HitPoints_max} / 2)" disabled />
+                                </div>
+                                <div class="grid-current-hp">
+                                    <input type="number" name="attr_HitPoints" value="0" min="0" max="floor(@{HitPoints_max} * 1.5)" />
+                                </div>
 
 								<div class="grid-mp-text">
 									MP
+									<input type="hidden" name="attr_addedMindPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusMindPoints" value="0" />
 								</div>
-								<div class="grid-mp-max">
-									<div>MP Max</div>
-									<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
-								</div>
-								<div class="grid-current-mp">
-									<div>Current MP</div>
-									<input type="number" name="attr_MindPoints" value="0" min="0" max="floor(@{MindPoints_max} * 1.5)" />
-								</div>
+                                <div class="grid-mp-max">
+                                    <input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
+                                </div>
+                                <div class="grid-current-mp">
+                                    <input type="number" name="attr_MindPoints" value="0" min="0" max="floor(@{MindPoints_max} * 1.5)" />
+                                </div>
 
 								<div class="grid-ip-text">
 									IP
+									<input type="hidden" name="attr_addedInventoryPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusInventoryPoints" value="0" />
 								</div>
-								<div class="grid-ip-max">
-									<div>IP Max</div>
-									<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
-								</div>
-								<div class="grid-current-ip">
-									<div>Current IP</div>
-									<input type="number" name="attr_InventoryPoints" value="0" min="0" max="@{InventoryPoints_max}" />
-								</div>
-							</div>
-						</div>
+                                <div class="grid-ip-max">
+                                    <input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
+                                </div>
+                                <div class="grid-current-ip">
+                                    <input type="number" name="attr_InventoryPoints" value="0" min="0" max="@{InventoryPoints_max}" />
+                                </div>
+                            </div>
+                        </div>
 					</div>
 				</div>
 				<div class="quirk frame">
@@ -1046,26 +1046,33 @@
 					<input type="checkbox" class="sheet-arrow rightfloat" name="quirkHide" checked /><span class="rightfloat"></span>
 					<div class="inline-display">
 						Name: <input type="text" name="attr_quirkName" />
-						<div>
-							HP Bonus <select name="attr_quirkHPBonus">
-								<option value="" selected="selected">---Select---</option>
-								<option value="+5 HP">+5 HP</option>
-								<option value="+10 HP">+10 HP</option>
-								<option value="+20 HP">+20 HP</option>
-							</select>
-							MP Bonus <select name="attr_quirkMPBonus">
-								<option value="" selected="selected">---Select---</option>
-								<option value="+5 MP">+5 MP</option>
-								<option value="+10 MP">+10 MP</option>
-								<option value="+20 MP">+20 MP</option>
-							</select>
-							IP Bonus <select name="attr_quirkIPBonus">
-								<option value="" selected="selected">---Select---</option>
-								<option value="+2 IP">+2 IP</option>
-								<option value="+4 IP">+4 IP</option>
-							</select>
-						</div>
-						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Quirk}} {{genericType=Bonuses: @{quirkHPBonus} @{quirkMPBonus} @{quirkIPBonus} }} {{name=@{quirkName}}} {{desc=@{quirkText}}} {{effect=@{quirkEffect}}}"></button>
+						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Quirk}} {{genericType=Bonuses: @{quirkHPBonus} @{quirkMPBonus} @{quirkIPBonus} @{quirkDefBonus} }} {{name=@{quirkName}}} {{desc=@{quirkText}}} {{effect=@{quirkEffect}}}">Share Quirk Info</button>
+					</div>
+					<div class="inline-display">
+						HP Bonus <select name="attr_quirkHPBonus">
+							<option value="" selected="selected">---Select---</option>
+							<option value="+5 HP">+5 HP</option>
+							<option value="+10 HP">+10 HP</option>
+							<option value="+20 HP">+20 HP</option>
+						</select>
+						MP Bonus <select name="attr_quirkMPBonus">
+							<option value="" selected="selected">---Select---</option>
+							<option value="+5 MP">+5 MP</option>
+							<option value="+10 MP">+10 MP</option>
+							<option value="+20 MP">+20 MP</option>
+						</select>
+					</div>
+					<div class="inline-display">
+						IP Bonus <select name="attr_quirkIPBonus">
+							<option value="" selected="selected">---Select---</option>
+							<option value="+2 IP">+2 IP</option>
+							<option value="+4 IP">+4 IP</option>
+						</select>
+						DEF/M.DEF Bonus <select name="attr_quirkDefBonus">
+							<option value="" selected="selected">---Select---</option>
+							<option value="+1 DEF/M.DEF">+1 DEF/M.DEF</option>
+							<option value="+2 DEF/M.DEF">+2 DEF/M.DEF</option>
+						</select>
 					</div>
 					<div class="sheet-hidden-content">
 						<br />Description: <textarea name="attr_quirkText" placeholder="Describe your particular quirk, not the mechanical effect."></textarea>
@@ -1129,88 +1136,84 @@
 		<div class="tab down">
 			<div style="display: flex;">
 				<div class="half-width">
-					<div class="charGauges frame">
-						<label>Hit Points</label>
+					<div class="charDefenses frame">
+						<label>Initiative and Defenses</label><br />
+						<!--Hidden variables for defensive and initiative stats-->
+						<input type="hidden" name="attr_addedInitiative" value="0" />
+
+						<input type="hidden" name="attr_addedDefense" value="0" />
+						<input type="hidden" name="attr_hiddenDefense" value="0" />
+
+						<input type="hidden" name="attr_addedMagicDefense" value="0" />
+						<input type="hidden" name="attr_hiddenMagicDefense" value="0" />
 						<div class="grid">
-							<div class="grid-current-hp">
-								<div>Current HP</div>
-								<input type="number" name="attr_HitPoints" value="0" />
-							</div>
-							<div class="grid-add-hp">
-								<div>Added HP</div>
-								<input type="number" name="attr_addedHitPoints" value="0" />
-								<input type="hidden" name="attr_hiddenBonusHitPoints" value="0" />
-							</div>
-							<div class="grid-crisis">
-								<div>Crisis</div>
-								<input type="number" name="attr_crisis" value="floor(@{HitPoints_max}/2)" disabled />
-							</div>
-							<div class="grid-hp">
-								<div>HP Max</div>
-								<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
+							<div class="inline-display">
+								<div class="half-width leftfloat">
+									<button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button>
+								</div>
+								<div class="half-width rightfloat">
+									<input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
+								</div>
 							</div>
 						</div>
-						<br/><br/>
-						<label>Mind Points</label>
-						<div class="grid">
-							<div class="grid-current-mp">
-								<div>Current MP</div>
-								<input type="number" name="attr_MindPoints" value="0" />
-							</div>
-							<div class="grid-add-mp">
-								<div>Added MP</div> <input type="number" name="attr_addedMindPoints" value="0" />
-								<input type="hidden" name="attr_hiddenBonusMindPoints" value="0" />
-							</div>
-							<div class="grid-mp">
-								<div>MP Max</div>
-								<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
-							</div>
-						</div>
-						<br/><br/>
-						<label>Inventory Points</label>
-						<div class="grid">
-							<div class="grid-current-ip">
-								<div>Current IP</div>
-								<input type="number" name="attr_InventoryPoints" value="0" />
-							</div>
-							<div class="grid-add-ip">
-								<div>Added IP</div> <input type="number" name="attr_addedInventoryPoints" value="0" />
-								<input type="hidden" name="attr_hiddenBonusInventoryPoints" value="0" />
-							</div>
-							<div class="grid-ip">
-								<div>IP Max</div>
-								<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
-							</div>
+						<div class="inline-display">
+							<div>Defense</div>
+							<input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+
+							<div>Magic Defense</div>
+							<input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
 						</div>
 					</div>
-					<div class="charDefenses frame">
-						<label>Initiative and Defenses</label><br/>
+					<div class="charQuickEquipment frame">
+						<label>Available Equipment</label>
+						<div class="inline-display" style="font-size: 10px">
+							<b>May equip Martial... </b>
+							<div><input type="checkbox" name="attr_armorProficiency" /> Armor</div>
+							<div><input type="checkbox" name="attr_shieldProficiency" /> Shields</div>
+							<div><input type="checkbox" name="attr_meleeProficiency" /> Melee</div>
+							<div><input type="checkbox" name="attr_rangedProficiency" /> Ranged</div>
+						</div>
+						<div class="separation-line"></div>
 						<div class="grid">
-							<div>
-								<div><button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button></div>
-								<input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
+							<div class="grid-accessory">
+								<div><input type="text" name="attr_accessoryShortName" value="@{accessoryName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Accessory</div>
 							</div>
-							<div>
-								<div>Added Initiative</div>
-								<input type="number" name="attr_addedInitiative" value="0" />
+							<div class="grid-accessory-text">
+								<input type="text" name="attr_accessoryShortDescription" value="@{accessoryDescription}" placeholder="N/A" disabled></input>
 							</div>
-							<div>
-								<div>Defense</div>
-								<input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+
+							<div class="grid-armor">
+								<div><input type="text" name="attr_armorShortName" value="@{armorName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Armor</div>
 							</div>
-							<div>
-								<div>Added Defense</div>
-								<input type="number" name="attr_addedDefense" value="0" />
-								<input type="hidden" name="attr_hiddenDefense" value="0" />
+							<div class="grid-armor-bonuses">
+								<div class="inline-display">
+									DEF <input type="text" name="attr_armorShortDefense" value="@{armorDefense}" disabled /> 
+									M.DEF <input type="text" name="attr_armorShortResist" value="@{armorResist}" disabled /> 
+									Desc: <input type="text" name="attr_armorShortDescription" value="@{armorDescription}" placeholder="N/A" disabled/>
+								</div>
 							</div>
-							<div>
-								<div>Magic Defense</div>
-								<input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
+
+							<div class="grid-mainhand">
+								<div><input type="text" name="attr_mainWeaponShortName" value="@{mainWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+								<div class="text-center">Main Hand</div>
 							</div>
-							<div>
-								<div>Added Magical Def.</div>
-								<input type="number" name="attr_addedMagicDefense" value="0" />
-								<input type="hidden" name="attr_hiddenMagicDefense" value="0" />
+							<div class="grid-mainhand-roll">
+								<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Attack</button>
+							</div>
+
+							<div class="grid-offhand">
+								<div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled/></div>
+								<div class="text-center">Off-Hand</div>
+							</div>
+							<div class="grid-offhand-roll">
+								<div class="offhand-attack">
+									<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">TWF Attack</button>
+								</div>
+								<div class="empty-offhand">
+									N/A
+								</div>
 							</div>
 						</div>
 					</div>
@@ -1338,17 +1341,17 @@
 							</div>
 						</div>
 					</div>
-				</div>
-			</div>
-			<div class="charStatusImmunities frame">
-				<label>Status Immunities</label>
-				<div class="inline-display">
-					<div><input type="checkbox" name="attr_statusImmunitySlow" /> Slow</div>
-					<div><input type="checkbox" name="attr_statusImmunityDazed" /> Dazed</div>
-					<div><input type="checkbox" name="attr_statusImmunityWeak" /> Weak</div>
-					<div><input type="checkbox" name="attr_statusImmunityShaken" /> Shaken</div>
-					<div><input type="checkbox" name="attr_statusImmunityEnraged" /> Enraged</div>
-					<div><input type="checkbox" name="attr_statusImmunityPoisoned" /> Poisoned</div>
+					<div class="charStatusImmunities frame">
+						<label>Status Immunities</label>
+						<div class="inline-display">
+							<div><input type="checkbox" name="attr_statusImmunitySlow" /> Slow</div>
+							<div><input type="checkbox" name="attr_statusImmunityDazed" /> Dazed</div>
+							<div><input type="checkbox" name="attr_statusImmunityWeak" /> Weak</div>
+							<div><input type="checkbox" name="attr_statusImmunityShaken" /> Shaken</div>
+							<div><input type="checkbox" name="attr_statusImmunityEnraged" /> Enraged</div>
+							<div><input type="checkbox" name="attr_statusImmunityPoisoned" /> Poisoned</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -1373,7 +1376,7 @@
 					<input type="hidden" name="attr_mainWeaponAttr2Name" value="MIG" />
 					<div class="inline-display">
 						Name <input type="text" name="attr_mainWeaponName" value="" />
-						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{attack=[@{mainWeaponAttr1Name} + @{mainWeaponAttr2Name}] + @{mainWeaponAccuracy}}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}"></button>
+						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{attack=[@{mainWeaponAttr1Name} + @{mainWeaponAttr2Name}] + @{mainWeaponAccuracy}}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Display Main Weapon</button>
 					</div>
 					<div class="inline-display">
 						Category <select class="full-width" name="attr_mainWeaponCategory">
@@ -1407,7 +1410,7 @@
 							<option value="@{hiddenCurrentWillpower}">WLP</option>
 						</select>
 						+ <input type="number" name="attr_mainWeaponAccuracy" value="0" />
-						<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Accuracy</button>
+						<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Test Attack?</button>
 					</div>
 					<div class="inline-display">
 						<span class="width250">Damage [HR + <input type="number" name="attr_mainWeaponDamage" value="0" />]</span>
@@ -1442,7 +1445,7 @@
 					<input type="hidden" name="attr_offWeaponAttr2Name" value="MIG" />
 					<div class="inline-display">
 						Name <input type="text" name="attr_offWeaponName" value="" />
-						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{attack=[@{offWeaponAttr1Name} + @{offWeaponAttr2Name}] + @{offWeaponAccuracy}}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}"></button>
+						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{attack=[@{offWeaponAttr1Name} + @{offWeaponAttr2Name}] + @{offWeaponAccuracy}}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Display Off-Hand</button>
 					</div>
 					<div class="inline-display">Category <select class="full-width" name="attr_offWeaponCategory">
 							<option value="Arcane">Arcane</option>
@@ -1476,7 +1479,7 @@
 								<option value="@{hiddenCurrentWillpower}">WLP</option>
 							</select>
 							+ <input type="number" name="attr_offWeaponAccuracy" value="0" />
-							<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Accuracy</button>
+							<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Test Attack?</button>
 						</div>
 						<div class="inline-display">
 							<span class="width250">Damage [HR + <input type="number" name="attr_offWeaponDamage" value="0" />]</span>

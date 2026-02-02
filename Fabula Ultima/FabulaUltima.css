@@ -472,6 +472,48 @@ select[name="attr_willpower"] {
 .charStatusImmunities { margin-top: 10px; }
 
 /**** EQUIPMENT ***/
+.charQuickEquipment .grid {
+    display: grid;
+    grid-template-columns: 0.5fr 1.2fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    gap: 0px 0px;
+    font-size: 10px;
+    grid-auto-flow: row;
+    grid-template-areas:
+        "grid-accessory grid-accessory-text"
+        "grid-armor grid-armor-bonuses"
+        "grid-mainhand grid-mainhand-roll"
+        "grid-offhand grid-offhand-roll";
+}
+
+.grid-accessory { grid-area: grid-accessory; }
+.grid-accessory-text { grid-area: grid-accessory-text; }
+
+.grid-armor { grid-area: grid-armor; }
+.grid-armor-bonuses { grid-area: grid-armor-bonuses; }
+
+.grid-mainhand { grid-area: grid-mainhand; }
+.grid-mainhand-roll {
+	grid-area: grid-mainhand-roll;
+	text-align: center;
+}
+
+.grid-offhand { grid-area: grid-offhand; }
+.grid-offhand-roll {
+	grid-area: grid-offhand-roll;
+	text-align: center;
+}
+
+.offhand-attack { display: none; }
+input[name="attr_offWeaponShortName"][value="N/A"] + .offhand-attack {
+	display: block;
+}
+
+.empty-offhand { display: block; }
+input[name="attr_offWeaponShortName"][value="N/A"] + .empty-offhand {
+	display: none;
+}
+
 .repeating_weapons.grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
