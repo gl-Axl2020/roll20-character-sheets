@@ -287,14 +287,8 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 	display: inline-flex;
 }
 
-.charTraits .name {
-	grid-row: row;
-	grid-column-start: 1;
-	grid-column-end: 3;
-}
-
 .charTraits .identity {
-	grid-column-start: 3;
+	grid-column-start: 1;
 	grid-column-end: 12;
 	grid-row: row;
 }
@@ -315,7 +309,7 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 	margin: 5px;
 	display: grid;
 	grid-template-columns: repeat(2, 50%);
-	gap: 1px #2d4c45;
+	gap: 10px;
 }
 
 select[name="attr_firstBondEmotion1"],
@@ -336,7 +330,7 @@ select[name="attr_fifthBondEmotion3"],
 select[name="attr_sixthBondEmotion1"],
 select[name="attr_sixthBondEmotion2"],
 select[name="attr_sixthBondEmotion3"] {
-	width: 95px;
+	width: 94px;
 }
 
 /**** FABULA POINT *****/
@@ -463,10 +457,10 @@ select[name="attr_willpower"] {
 
 .charAffinities .grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
 	margin-top: 15px;
 }
-.charAffinities select { max-width: 115px; }
+.charAffinities select { max-width: 100px; }
 .charAffinities select:nth-child(-n+6) { margin-bottom: 15px; }
 
 .charStatusImmunities { margin-top: 10px; }

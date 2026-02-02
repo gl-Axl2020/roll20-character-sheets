@@ -722,8 +722,18 @@
 </rolltemplate>
 <div>
 	<input type="hidden" class="sheet-tabstoggle" name="attr_sheetTab" value="character" />
+	<div class="name inline-display">
+		Name <input type="text" name="attr_characterName" />
+		Pronouns <input type="text" name="attr_characterPronouns" />
+	</div>
 	<img class="leftfloat header-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/fabula-ultima-transparent-logo.png">
 	<img class="rightfloat header-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/fabula-ultima-transparent-logo.png">
+	<div class="frame charTraits">
+		<div class="identity">Identity <input type="text" name="attr_characterIdentity" value="" /></div>
+		<div class="theme">Theme <input type="text" name="attr_characterTheme" value="" /></div>
+		<div class="origin">Origin <input type="text" name="attr_characterOrigin" value="" /></div>
+	</div>
+
 	<div class="sheet-tab-buttons">
 		<button type="action" class="toggle-button" name="act_character">Character</button>
 		<button type="action" class="toggle-button" name="act_classes">Classes</button>
@@ -742,191 +752,154 @@
 			<div class="column left">
 				<div style="display: flex;">
 					<div class="half-width">
-						<div class="frame charTraits">
-							<div>
-								<label class="button-label">Traits</label>
+						<div class="charGauges frame">
+							<h3 class="text-center">Hit Points, Mind Points, & Inventory Points</h3>
+							<h5 class="text-center">(Max | Crisis | Current)</h5>
+							<div class="grid">
+								<div class="grid-hp-text">
+									HP
+									<input type="hidden" name="attr_addedHitPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusHitPoints" value="0" />
+								</div>
+								<div class="grid-hp-max">
+									<input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
+								</div>
+								<div class="grid-crisis">
+									<input type="number" name="attr_crisis" value="floor(@{HitPoints_max} / 2)" disabled />
+								</div>
+								<div class="grid-current-hp">
+									<input type="number" name="attr_HitPoints" value="0" min="0" max="floor(@{HitPoints_max} * 1.5)" />
+								</div>
+
+								<div class="grid-mp-text">
+									MP
+									<input type="hidden" name="attr_addedMindPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusMindPoints" value="0" />
+								</div>
+								<div class="grid-mp-max">
+									<input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
+								</div>
+								<div class="grid-current-mp">
+									<input type="number" name="attr_MindPoints" value="0" min="0" max="floor(@{MindPoints_max} * 1.5)" />
+								</div>
+
+								<div class="grid-ip-text">
+									IP
+									<input type="hidden" name="attr_addedInventoryPoints" value="0" />
+									<input type="hidden" name="attr_hiddenBonusInventoryPoints" value="0" />
+								</div>
+								<div class="grid-ip-max">
+									<input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
+								</div>
+								<div class="grid-current-ip">
+									<input type="number" name="attr_InventoryPoints" value="0" min="0" max="@{InventoryPoints_max}" />
+								</div>
 							</div>
-							<div class="name"> Name <input type="text" name="attr_characterName" /></div>
-							<div class="identity">Identity <input type="text" name="attr_characterIdentity" value="" /></div>
-							<div class="theme">Theme <input type="text" name="attr_characterTheme" value="" /></div>
-							<div class="origin">Origin <input type="text" name="attr_characterOrigin" value="" /></div>
 						</div>
 						<div class="frame charBonds">
 							<label>Bonds</label>
 							<div class="grid">
 								<div class="tab">
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 1-->
-											<input type="text" name="attr_firstBondName" placeholder="No. 1" />
+											<input type="text" name="attr_firstBondName" class="text-center" placeholder="1st Bond" />
 										</div>
-										<div>
-											<select name="attr_firstBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_firstBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_firstBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_firstBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_firstBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_firstBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_firstBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_firstBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_firstBondHatred" /></div>
 										</div>
 									</div>
 									<hr />
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 2-->
-											<input type="text" name="attr_secondBondName" placeholder="No. 2" />
+											<input type="text" name="attr_secondBondName" class="text-center" placeholder="2nd Bond" />
 										</div>
-										<div>
-											<select name="attr_secondBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_secondBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_secondBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_secondBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_secondBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_secondBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_secondBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_secondBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_secondBondHatred" /></div>
 										</div>
 									</div>
 									<hr />
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 3-->
-											<input type="text" name="attr_thirdBondName" placeholder="No. 3" />
+											<input type="text" name="attr_thirdBondName" class="text-center" placeholder="3rd Bond" />
 										</div>
-										<div>
-											<select name="attr_thirdBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_thirdBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_thirdBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_thirdBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_thirdBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_thirdBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_thirdBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_thirdBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_thirdBondHatred" /></div>
 										</div>
 									</div>
 								</div>
 								<div class="tab">
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 4-->
-											<input type="text" name="attr_fourthBondName" placeholder="No. 4" />
+											<input type="text" name="attr_fourthBondName" class="text-center" placeholder="4th Bond" />
 										</div>
-										<div>
-											<select name="attr_fourthBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_fourthBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_fourthBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_fourthBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_fourthBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_fourthBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_fourthBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_fourthBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_fourthBondHatred" /></div>
 										</div>
 									</div>
 									<hr />
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 5-->
-											<input type="text" name="attr_fifthBondName" placeholder="No. 5" />
+											<input type="text" name="attr_fifthBondName" class="text-center" placeholder="5th Bond" />
 										</div>
-										<div>
-											<select name="attr_fifthBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_fifthBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_fifthBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_fifthBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_fifthBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_fifthBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_fifthBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_fifthBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_fifthBondHatred" /></div>
 										</div>
 									</div>
 									<hr />
-									<div class="inline-display">
+									<div>
 										<div class="full-width">
 											<!--Bond 6-->
-											<input type="text" name="attr_sixthBondName" placeholder="No. 6" />
+											<input type="text" name="attr_sixthBondName" class="text-center" placeholder="6th Bond" />
 										</div>
-										<div>
-											<select name="attr_sixthBondEmotion1">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 1</option>
-												<option value="Admiration">&nbsp;Admiration</option>
-												<option value="Inferiority">&nbsp;Inferiority</option>
-											</select>
-											<br />
-											<select name="attr_sixthBondEmotion2">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 2</option>
-												<option value="Loyalty">&nbsp;Loyalty</option>
-												<option value="Mistrust">&nbsp;Mistrust</option>
-											</select>
-											<br />
-											<select name="attr_sixthBondEmotion3">
-												<option value="" selected="selected">---Select---</option>
-												<option class="fake-optgroup" disabled>Pairing 3</option>
-												<option value="Affection">&nbsp;Affection</option>
-												<option value="Hatred">&nbsp;Hatred</option>
-											</select>
+										<div class="inline-display">
+											<div>Admire<input type="checkbox" name="attr_sixthBondAdmiration" /></div>
+											<div>Loyalty<input type="checkbox" name="attr_sixthBondLoyalty" /></div>
+											<div>Fond<input type="checkbox" name="attr_sixthBondAffection" /></div>
+										</div>
+										<div class="inline-display">
+											<div>Inferior<input type="checkbox" name="attr_sixthBondInferiority" /></div>
+											<div>Mistrust<input type="checkbox" name="attr_sixthBondMistrust" /></div>
+											<div>Hate<input type="checkbox" name="attr_sixthBondHatred" /></div>
 										</div>
 									</div>
 								</div>
@@ -995,50 +968,17 @@
 								</div>
 							</div>
 						</div>
-                        <div class="charGauges frame">
-                            <h3 class="text-center">Hit Points, Mind Points, & Inventory Points</h3>
-                            <h5 class="text-center">(Max | Crisis | Current)</h5>
-                            <div class="grid">
-								<div class="grid-hp-text">
-									HP
-									<input type="hidden" name="attr_addedHitPoints" value="0" />
-									<input type="hidden" name="attr_hiddenBonusHitPoints" value="0" />
-								</div>
-                                <div class="grid-hp-max">
-                                    <input type="number" name="attr_HitPoints_max" value="(@{might}*5+@{addedHitPoints}+@{hiddenBonusHitPoints}+@{hiddenTotalLevel})" disabled />
-                                </div>
-                                <div class="grid-crisis">
-                                    <input type="number" name="attr_crisis" value="floor(@{HitPoints_max} / 2)" disabled />
-                                </div>
-                                <div class="grid-current-hp">
-                                    <input type="number" name="attr_HitPoints" value="0" min="0" max="floor(@{HitPoints_max} * 1.5)" />
-                                </div>
-
-								<div class="grid-mp-text">
-									MP
-									<input type="hidden" name="attr_addedMindPoints" value="0" />
-									<input type="hidden" name="attr_hiddenBonusMindPoints" value="0" />
-								</div>
-                                <div class="grid-mp-max">
-                                    <input type="number" name="attr_MindPoints_max" value="(@{willpower}*5+@{addedMindPoints}+@{hiddenBonusMindPoints}+@{hiddenTotalLevel})" disabled />
-                                </div>
-                                <div class="grid-current-mp">
-                                    <input type="number" name="attr_MindPoints" value="0" min="0" max="floor(@{MindPoints_max} * 1.5)" />
-                                </div>
-
-								<div class="grid-ip-text">
-									IP
-									<input type="hidden" name="attr_addedInventoryPoints" value="0" />
-									<input type="hidden" name="attr_hiddenBonusInventoryPoints" value="0" />
-								</div>
-                                <div class="grid-ip-max">
-                                    <input type="number" name="attr_InventoryPoints_max" value="(6+@{addedInventoryPoints}+@{hiddenBonusInventoryPoints})" disabled />
-                                </div>
-                                <div class="grid-current-ip">
-                                    <input type="number" name="attr_InventoryPoints" value="0" min="0" max="@{InventoryPoints_max}" />
-                                </div>
-                            </div>
-                        </div>
+						<div class="charStatusImmunities frame">
+							<label>Status Immunities</label>
+							<div class="inline-display">
+								<div><input type="checkbox" name="attr_statusImmunitySlow" /> Slow</div>
+								<div><input type="checkbox" name="attr_statusImmunityDazed" /> Dazed</div>
+								<div><input type="checkbox" name="attr_statusImmunityWeak" /> Weak</div>
+								<div><input type="checkbox" name="attr_statusImmunityShaken" /> Shaken</div>
+								<div><input type="checkbox" name="attr_statusImmunityEnraged" /> Enraged</div>
+								<div><input type="checkbox" name="attr_statusImmunityPoisoned" /> Poisoned</div>
+							</div>
+						</div>
 					</div>
 				</div>
 				<div class="quirk frame">
@@ -1131,230 +1071,263 @@
 			</div>
 		</div>
 	</div>
-	<div class="sheet-stats">
-		<h1 class="tabs-title">Stats</h1>
-		<div class="tab down">
-			<div style="display: flex;">
-				<div class="half-width">
-					<div class="charDefenses frame">
-						<label>Initiative and Defenses</label><br />
-						<!--Hidden variables for defensive and initiative stats-->
-						<input type="hidden" name="attr_addedInitiative" value="0" />
+    <div class="sheet-stats">
+        <h1 class="tabs-title">Stats</h1>
+        <div class="tab down">
+            <div style="display: flex;">
+                <div class="threequarter-width">
+                    <div class="charAffinities frame">
+                        <label>Affinities</label>
+                        <div class="grid">
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg0_physical.png" />
+                                    Physical
+                                </div>
+                                <select name="attr_physicalAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg1_air.png" />
+                                    Air
+                                </div>
+                                <select name="attr_airAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg2_bolt.png" />
+                                    Bolt
+                                </div>
+                                <select name="attr_boltAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg3_dark.png" />
+                                    Dark
+                                </div>
+                                <select name="attr_darkAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg8_poison.png" />
+                                    Poison
+                                </div>
+                                <select name="attr_poisonAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg5_fire.png" />
+                                    Fire
+                                </div>
+                                <select name="attr_fireAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg6_ice.png" />
+                                    Ice
+                                </div>
+                                <select name="attr_iceAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg4_earth.png" />
+                                    Earth
+                                </div>
+                                <select name="attr_earthAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div>
+                                    <img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg7_light.png" />
+                                    Light
+                                </div>
+                                <select name="attr_lightAffinity">
+                                    <option value="Vulnerability">Vulnerability</option>
+                                    <option value="Normal" selected="selected">Normal</option>
+                                    <option value="Resistance">Resistance</option>
+                                    <option value="Immunity">Immunity</option>
+                                    <option value="Absorption">Absorption</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quarter-width">
+                    <div class="charDefenses frame">
+                        <label>Initiative and Defenses</label><br />
+                        <!--Hidden variables for defensive and initiative stats-->
+                        <input type="hidden" name="attr_addedInitiative" value="0" />
 
-						<input type="hidden" name="attr_addedDefense" value="0" />
-						<input type="hidden" name="attr_hiddenDefense" value="0" />
+                        <input type="hidden" name="attr_addedDefense" value="0" />
+                        <input type="hidden" name="attr_hiddenDefense" value="0" />
 
-						<input type="hidden" name="attr_addedMagicDefense" value="0" />
-						<input type="hidden" name="attr_hiddenMagicDefense" value="0" />
-						<div class="grid">
-							<div class="inline-display">
-								<div class="half-width leftfloat">
-									<button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button>
-								</div>
-								<div class="half-width rightfloat">
-									<input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
-								</div>
-							</div>
-						</div>
-						<div class="inline-display">
-							<div>Defense</div>
-							<input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+                        <input type="hidden" name="attr_addedMagicDefense" value="0" />
+                        <input type="hidden" name="attr_hiddenMagicDefense" value="0" />
 
-							<div>Magic Defense</div>
-							<input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
-						</div>
-					</div>
-					<div class="charQuickEquipment frame">
-						<label>Available Equipment</label>
-						<div class="inline-display" style="font-size: 10px">
-							<b>May equip Martial... </b>
-							<div><input type="checkbox" name="attr_armorProficiency" /> Armor</div>
-							<div><input type="checkbox" name="attr_shieldProficiency" /> Shields</div>
-							<div><input type="checkbox" name="attr_meleeProficiency" /> Melee</div>
-							<div><input type="checkbox" name="attr_rangedProficiency" /> Ranged</div>
-						</div>
-						<div class="separation-line"></div>
-						<div class="grid">
-							<div class="grid-accessory">
-								<div><input type="text" name="attr_accessoryShortName" value="@{accessoryName}" class="text-center" placeholder="N/A" disabled /></div>
-								<div class="text-center">Accessory</div>
-							</div>
-							<div class="grid-accessory-text">
-								<input type="text" name="attr_accessoryShortDescription" value="@{accessoryDescription}" placeholder="N/A" disabled></input>
-							</div>
+                        <div class="inline-display">
+                            <div>
+                                <button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button>
+                            </div>
+                            <div>
+                                <input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
+                            </div>
+                        </div>
 
-							<div class="grid-armor">
-								<div><input type="text" name="attr_armorShortName" value="@{armorName}" class="text-center" placeholder="N/A" disabled /></div>
-								<div class="text-center">Armor</div>
-							</div>
-							<div class="grid-armor-bonuses">
-								<div class="inline-display">
-									DEF <input type="text" name="attr_armorShortDefense" value="@{armorDefense}" disabled /> 
-									M.DEF <input type="text" name="attr_armorShortResist" value="@{armorResist}" disabled /> 
-									Desc: <input type="text" name="attr_armorShortDescription" value="@{armorDescription}" placeholder="N/A" disabled/>
-								</div>
-							</div>
+                        <div class="inline-display">
+                            <div>Defense</div>
+                            <input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+                        </div>
+                        <div class="inline-display">
+                            <div>Magic Defense</div>
+                            <input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex;">
+                <div class="half-width">
+                    <div class="charQuickEquipment frame">
+                        <label>Available Equipment</label>
+                        <div class="inline-display" style="font-size: 10px">
+                            <b>May equip Martial... </b>
+                            <div><input type="checkbox" name="attr_armorProficiency" /> Armor</div>
+                            <div><input type="checkbox" name="attr_shieldProficiency" /> Shields</div>
+                            <div><input type="checkbox" name="attr_meleeProficiency" /> Melee</div>
+                            <div><input type="checkbox" name="attr_rangedProficiency" /> Ranged</div>
+                        </div>
+                        <div class="separation-line"></div>
+                        <div class="grid">
+                            <div class="grid-accessory">
+                                <div><input type="text" name="attr_accessoryShortName" value="@{accessoryName}" class="text-center" placeholder="N/A" disabled /></div>
+                                <div class="text-center">Accessory</div>
+                            </div>
+                            <div class="grid-accessory-text">
+                                <input type="text" name="attr_accessoryShortDescription" value="@{accessoryDescription}" placeholder="N/A" disabled></input>
+                            </div>
 
-							<div class="grid-mainhand">
-								<div><input type="text" name="attr_mainWeaponShortName" value="@{mainWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
-								<div class="text-center">Main Hand</div>
-							</div>
-							<div class="grid-mainhand-roll">
+                            <div class="grid-armor">
+                                <div><input type="text" name="attr_armorShortName" value="@{armorName}" class="text-center" placeholder="N/A" disabled /></div>
+                                <div class="text-center">Armor</div>
+                            </div>
+                            <div class="grid-armor-bonuses">
+                                <div class="inline-display">
+                                    DEF <input type="text" name="attr_armorShortDefense" value="@{armorDefense}" disabled />
+                                    M.DEF <input type="text" name="attr_armorShortResist" value="@{armorResist}" disabled />
+                                    Desc: <input type="text" name="attr_armorShortDescription" value="@{armorDescription}" placeholder="N/A" disabled />
+                                </div>
+                            </div>
+
+                            <div class="grid-mainhand">
+                                <div><input type="text" name="attr_mainWeaponShortName" value="@{mainWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+                                <div class="text-center">Main Hand</div>
+                            </div>
+							<div class="grid-mainhand-roll inline-display">
 								<button type="roll" value="&{template:Attack} [[ [[d@{mainWeaponFirstAttribute}]][d@{mainWeaponFirstAttribute}] + [[d@{mainWeaponSecondAttribute}]][d@{mainWeaponSecondAttribute}] + [[@{mainWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{mainWeaponName}}} {{weaponCategory=@{mainWeaponCategory}}} {{weaponRange=@{mainWeaponRange}}} {{weaponGrip=@{mainWeaponGrip}}} {{weaponMartial=@{mainWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{mainWeaponDamage}}} {{damageType=@{mainWeaponDamageType}}} {{desc=@{mainWeaponDescription}}}">Attack</button>
+								Desc: <input type="text" name="attr_mainWeaponShortDescription" value="@{mainWeaponDescription}" placeholder="N/A" disabled />
 							</div>
 
-							<div class="grid-offhand">
-								<div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled/></div>
-								<div class="text-center">Off-Hand</div>
-							</div>
-							<div class="grid-offhand-roll">
+                            <div class="grid-offhand">
+                                <div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+                                <div class="text-center">Off-Hand</div>
+                            </div>
+							<div class="grid-offhand-roll inline-display">
 								<div class="offhand-attack">
 									<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">TWF Attack</button>
 								</div>
 								<div class="empty-offhand">
 									N/A
 								</div>
+								Desc: <input type="text" name="attr_offWeaponShortDescription" value="@{offWeaponDescription}" placeholder="N/A" disabled />
 							</div>
-						</div>
-					</div>
-				</div>
-				<div class="half-width">
-					<div class="charAffinities frame">
-						<label>Affinities</label>
-						<div class="grid">
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg0_physical.png" />
-									Physical
-								</div>
-								<select name="attr_physicalAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg1_air.png" />
-									Air
-								</div>
-								<select name="attr_airAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg2_bolt.png" />
-									Bolt
-								</div>
-								<select name="attr_boltAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg3_dark.png" />
-									Dark
-								</div>
-								<select name="attr_darkAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg4_earth.png" />
-									Earth
-								</div>
-								<select name="attr_earthAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg5_fire.png" />
-									Fire
-								</div>
-								<select name="attr_fireAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg6_ice.png" />
-									Ice
-								</div>
-								<select name="attr_iceAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg7_light.png" />
-									Light
-								</div>
-								<select name="attr_lightAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-							<div>
-								<div>
-									<img class="affinity-img" src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/Fabula%20Ultima/images/dmg8_poison.png" />
-									Poison
-								</div>
-								<select name="attr_poisonAffinity">
-									<option value="Vulnerability">Vulnerability</option>
-									<option value="Normal" selected="selected">Normal</option>
-									<option value="Resistance">Resistance</option>
-									<option value="Immunity">Immunity</option>
-									<option value="Absorption">Absorption</option>
-								</select>
-							</div>
-						</div>
-					</div>
-					<div class="charStatusImmunities frame">
-						<label>Status Immunities</label>
-						<div class="inline-display">
-							<div><input type="checkbox" name="attr_statusImmunitySlow" /> Slow</div>
-							<div><input type="checkbox" name="attr_statusImmunityDazed" /> Dazed</div>
-							<div><input type="checkbox" name="attr_statusImmunityWeak" /> Weak</div>
-							<div><input type="checkbox" name="attr_statusImmunityShaken" /> Shaken</div>
-							<div><input type="checkbox" name="attr_statusImmunityEnraged" /> Enraged</div>
-							<div><input type="checkbox" name="attr_statusImmunityPoisoned" /> Poisoned</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="half-width">
+                    <div class="zero-power frame">
+                        <label>Zero Trigger (Optional Content)</label>
+                        <div class="inline-display">
+                            Trigger: <input type="text" name="attr_zeroTrigger" />
+                        </div>
+                        <div class="inline-display">
+                            Clock: <input type="number" name="attr_zeroClock" value="0" /> / <input type="number" name="attr_zeroClock_max" value="6" />
+                            <div class="width400 inline-display">
+                                Filled Sections:<input type="number" name="attr_zeroTriggerFS" value="0" /> per trigger
+                            </div>
+                        </div>
+                        <br />Mechanics: <textarea name="attr_zeroTriggerText" placeholder="Describe the power's trigger mechanics."></textarea>
+                        <br /><br />
+                        <label>Zero Power(s)</label>
+                        <fieldset class="repeating_zeroEffects">
+                            <div class="frame">
+                                <input type="checkbox" class="sheet-arrow rightfloat" name="attr_zeroPowerHide" checked /><span class="rightfloat"></span>
+                                <div class="inline-display">
+                                    Name: <input type="text" name="attr_zeroName" />
+                                    <button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Zero Power}} {{genericType=Clock: @{zeroClock}/@{zeroClock_max}}} {{name=@{zeroName}}} {{desc=@{zeroText}}} {{triggerType=@{zeroTrigger} (+@{zeroTriggerFS} per trigger)}} {{trigger=@{zeroTriggerText}}} {{effectType=@{zeroEffect}}} {{effect=@{zeroEffectText}}}"></button>
+                                </div>
+                                <div class="sheet-hidden-content">
+                                    <br />Description: <textarea name="attr_zeroText" placeholder="Describe what your Zero Power looks like from a narrative point of view."></textarea>
+                                    <br /><br />
+                                    <label>Zero Effect</label>
+                                    <div class="inline-display">
+                                        Effect: <input type="text" name="attr_zeroEffect" />
+                                    </div>
+                                    <br />Mechanics: <textarea name="attr_zeroEffectText" placeholder="Describe the power's mechanical effects."></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="separation-line"/>
+        </div>
+    </div>
 	</div>
 	<div class="sheet-equipment">
 		<h1 class="tabs-title">Equipment</h1>
@@ -1447,7 +1420,8 @@
 						Name <input type="text" name="attr_offWeaponName" value="" />
 						<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{attack=[@{offWeaponAttr1Name} + @{offWeaponAttr2Name}] + @{offWeaponAccuracy}}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">Display Off-Hand</button>
 					</div>
-					<div class="inline-display">Category <select class="full-width" name="attr_offWeaponCategory">
+					<div class="inline-display">
+						Category <select class="full-width" name="attr_offWeaponCategory">
 							<option value="Arcane">Arcane</option>
 							<option value="Brawling" selected="selected">Brawling</option>
 							<option value="Bow">Bow</option>
@@ -1618,7 +1592,7 @@
 				&nbsp;
 				<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_armorResist" value="+0" />
 			</div>
-			<br/>
+			<br />
 			Description <textarea name="attr_armorDescription"></textarea>
 		</div>
 		<div class="charAccessory frame">
@@ -1703,8 +1677,10 @@
 						Elemental Shard
 					</div>
 					<div class="w9p column text-center">2</div>
-					<div class="w68p column">One creature suffers 10 damage of a type of your choice (<strong>air</strong>,
-						<strong>bolt</strong>, <strong>earth</strong>, <strong>fire</strong>, or <strong>ice</strong>).</div>
+					<div class="w68p column">
+						One creature suffers 10 damage of a type of your choice (<strong>air</strong>,
+						<strong>bolt</strong>, <strong>earth</strong>, <strong>fire</strong>, or <strong>ice</strong>).
+					</div>
 					<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Inventory Item}} {{genericParam1=IP Cost}} {{genericValue1=2}} {{name=Elemental Shard}} {{desc=One creature suffers 10 damage of a type of your choice (**air**, **bolt**, **earth**, **fire**, or **ice**).}}"></button>
 				</div>
 				<div class="inline-display">
@@ -1740,7 +1716,7 @@
 						Cost <input class="medium-width" type="number" name="attr_projectCost" value="100" />
 						Advancement <input class="medium-width" type="number" name="attr_projectAdvancement" value="0" />
 						Max Advancement <input class="medium-width" type="number" name="attr_projectTotalAdvance" value="(@{projectCost}/100)" disabled />
-						<br/> Description: <textarea name="attr_projectDescription"></textarea>
+						<br /> Description: <textarea name="attr_projectDescription"></textarea>
 					</div>
 				</div>
 			</fieldset>
@@ -1750,7 +1726,7 @@
 				<label class="button-label">Spare Armors/Shields</label>
 			</div>
 			<fieldset class="repeating_spareEquipments">
-				<br/>
+				<br />
 				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareEquipHide" checked /><span class="rightfloat"></span>
 				<div class="inline-display">
 					Name <input type="text" name="attr_spareEquipName" value="" />
@@ -1787,7 +1763,7 @@
 				<label class="button-label">Spare Accessories</label>
 			</div>
 			<fieldset class="repeating_spareAccessories">
-				<br/>
+				<br />
 				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareAccessoryHide" checked /><span class="rightfloat"></span>
 				<div class="inline-display">
 					Name <input type="text" name="attr_spareAccessoryName" value="" />
@@ -1820,52 +1796,52 @@
 		<label>Character Level</label>
 		<input class="circle-container" type="number" name="attr_totalLevel" value="@{hiddenTotalLevel}" disabled />
 		<input type="hidden" name="attr_hiddenTotalLevel" value="0" />
-		<br/><br/>
+		<br /><br />
 		<label class="tabs-title">Acquired Classes</label>
 		<fieldset class="repeating_charClasses">
 			<div class="frame">
 				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
 				<div class="inline-display">
 					Name <select name="attr_className">
-							<option value="" selected="selected">---Select---</option>
-							<!--Batch 1: Core-->
-							<option class="fake-optgroup" disabled>Core Rulebook</option>
-							<option value="Arcanist">&nbsp;Arcanist</option>
-							<option value="Chimerist">&nbsp;Chimerist</option>
-							<option value="Darkblade">&nbsp;Darkblade</option>
-							<option value="Elementalist">&nbsp;Elementalist</option>
-							<option value="Entropist">&nbsp;Entropist</option>
-							<option value="Fury">&nbsp;Fury</option>
-							<option value="Guardian">&nbsp;Guardian</option>
-							<option value="Loremaster">&nbsp;Loremaster</option>
-							<option value="Orator">&nbsp;Orator</option>
-							<option value="Rogue">&nbsp;Rogue</option>
-							<option value="Sharpshooter">&nbsp;Sharpshooter</option>
-							<option value="Spiritist">&nbsp;Spiritist</option>
-							<option value="Tinkerer">&nbsp;Tinkerer</option>
-							<option value="Wayferer">&nbsp;Wayferer</option>
-							<option value="Weaponmaster">&nbsp;Weaponmaster</option>
-							<!--Batch 2: High-->
-							<option class="fake-optgroup" disabled>High Fantasy Atlas</option>
-							<option value="Chanter">&nbsp;Chanter</option>
-							<option value="Commander">&nbsp;Commander</option>
-							<option value="Dancer">&nbsp;Dancer</option>
-							<option value="Symbolist">&nbsp;Symbolist</option>
-							<!--Batch 3: Techno-->
-							<option class="fake-optgroup" disabled>Techno Fantasy Atlas</option>
-							<option value="Esper">&nbsp;Esper</option>
-							<option value="Mutant">&nbsp;Mutant</option>
-							<option value="Pilot">&nbsp;Pilot</option>
-							<!--Batch 4: Nature-->
-							<option class="fake-optgroup" disabled>Natural Fantasy Atlas</option>
-							<option value="Floralist">&nbsp;Floralist</option>
-							<option value="Gourmet">&nbsp;Gourmet</option>
-							<option value="Invoker">&nbsp;Invoker</option>
-							<option value="Merchant">&nbsp;Merchant</option>
-							<!--Batch 5: Bonus Content-->
-							<option class="fake-optgroup" disabled>Bonus Content</option>
-							<option value="Ace-of-Cards">&nbsp;Ace of Cards</option>
-							<option value="Necromancer">&nbsp;Necromancer</option>
+						<option value="" selected="selected">---Select---</option>
+						<!--Batch 1: Core-->
+						<option class="fake-optgroup" disabled>Core Rulebook</option>
+						<option value="Arcanist">&nbsp;Arcanist</option>
+						<option value="Chimerist">&nbsp;Chimerist</option>
+						<option value="Darkblade">&nbsp;Darkblade</option>
+						<option value="Elementalist">&nbsp;Elementalist</option>
+						<option value="Entropist">&nbsp;Entropist</option>
+						<option value="Fury">&nbsp;Fury</option>
+						<option value="Guardian">&nbsp;Guardian</option>
+						<option value="Loremaster">&nbsp;Loremaster</option>
+						<option value="Orator">&nbsp;Orator</option>
+						<option value="Rogue">&nbsp;Rogue</option>
+						<option value="Sharpshooter">&nbsp;Sharpshooter</option>
+						<option value="Spiritist">&nbsp;Spiritist</option>
+						<option value="Tinkerer">&nbsp;Tinkerer</option>
+						<option value="Wayferer">&nbsp;Wayferer</option>
+						<option value="Weaponmaster">&nbsp;Weaponmaster</option>
+						<!--Batch 2: High-->
+						<option class="fake-optgroup" disabled>High Fantasy Atlas</option>
+						<option value="Chanter">&nbsp;Chanter</option>
+						<option value="Commander">&nbsp;Commander</option>
+						<option value="Dancer">&nbsp;Dancer</option>
+						<option value="Symbolist">&nbsp;Symbolist</option>
+						<!--Batch 3: Techno-->
+						<option class="fake-optgroup" disabled>Techno Fantasy Atlas</option>
+						<option value="Esper">&nbsp;Esper</option>
+						<option value="Mutant">&nbsp;Mutant</option>
+						<option value="Pilot">&nbsp;Pilot</option>
+						<!--Batch 4: Nature-->
+						<option class="fake-optgroup" disabled>Natural Fantasy Atlas</option>
+						<option value="Floralist">&nbsp;Floralist</option>
+						<option value="Gourmet">&nbsp;Gourmet</option>
+						<option value="Invoker">&nbsp;Invoker</option>
+						<option value="Merchant">&nbsp;Merchant</option>
+						<!--Batch 5: Bonus Content-->
+						<option class="fake-optgroup" disabled>Bonus Content</option>
+						<option value="Ace-of-Cards">&nbsp;Ace of Cards</option>
+						<option value="Necromancer">&nbsp;Necromancer</option>
 					</select>
 					Level <input type="hidden" name="attr_hiddenClassLevel" />
 					<input type="number" name="attr_classLevel" value="@{firstSkillLevel} +@{secondSkillLevel} +@{thirdSkillLevel} +@{fourthSkillLevel} +@{fifthSkillLevel}" disabled />
@@ -1874,12 +1850,12 @@
 					Class Bonus <input type="text" name="attr_classBonus" value="" readonly />
 				</div>
 				<div class="skills indent-left indent-right sheet-hidden-content">
-					<br/>
+					<br />
 					<label>Skills </label>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_firstSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_firstSkillName" readonly/>
+							Name <input type="text" name="attr_firstSkillName" readonly />
 							Level <input type="number" name="attr_firstSkillLevel" value="0" />
 							<input type="hidden" name="attr_firstSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{firstSkillName}}} {{level=@{firstSkillLevel}}} {{desc=@{firstSkillDescription}}}"></button>
@@ -1891,7 +1867,7 @@
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_secondSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_secondSkillName" readonly/>
+							Name <input type="text" name="attr_secondSkillName" readonly />
 							Level <input type="number" name="attr_secondSkillLevel" value="0" />
 							<input type="hidden" name="attr_secondSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{secondSkillName}}} {{level=@{secondSkillLevel}}} {{desc=@{secondSkillDescription}}}"></button>
@@ -1903,7 +1879,7 @@
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_thirdSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_thirdSkillName" readonly/>
+							Name <input type="text" name="attr_thirdSkillName" readonly />
 							Level <input type="number" name="attr_thirdSkillLevel" value="0" />
 							<input type="hidden" name="attr_thirdSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{thirdSkillName}}} {{level=@{thirdSkillLevel}}} {{desc=@{thirdSkillDescription}}}"></button>
@@ -1915,7 +1891,7 @@
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fourthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fourthSkillName" readonly/>
+							Name <input type="text" name="attr_fourthSkillName" readonly />
 							Level <input type="number" name="attr_fourthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fourthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fourthSkillName}}} {{level=@{fourthSkillLevel}}} {{desc=@{fourthSkillDescription}}}"></button>
@@ -1927,7 +1903,7 @@
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fifthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fifthSkillName" readonly/>
+							Name <input type="text" name="attr_fifthSkillName" readonly />
 							Level <input type="number" name="attr_fifthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fifthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fifthSkillName}}} {{level=@{fifthSkillLevel}}} {{desc=@{fifthSkillDescription}}}"></button>
@@ -1938,7 +1914,7 @@
 					</div>
 				</div>
 				<div class="heroicSkill indent-left indent-right sheet-hidden-content">
-					<br/>
+					<br />
 					<label>Heroic Skill </label>
 					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_heroicSkillHide" checked /><span class="rightfloat"></span>
 					<div class="inline-display">
@@ -2049,7 +2025,7 @@
 		</div>
 		<div class="frame">
 			<h2>Rituals</h2>
-			<br/>
+			<br />
 			<div class="rituals">
 				<label>Know Disciplines</label>
 				<div class="justify-element">
@@ -2067,7 +2043,7 @@
 					</div>
 				</fieldset>
 			</div>
-			<br/>
+			<br />
 			<div class="clocks">
 				<label>Active Rituals</label>
 				<fieldset class="repeating_rituals">
@@ -2203,37 +2179,6 @@
 	<div class="sheet-ahf">
 		<h1 class="tabs-title">Atlas High Fantasy</h1>
 		<h4 class="text-center">(Optional Content)</h4>
-		<div class="zero-power frame">
-			<label>Zero Trigger</label>
-			<div class="inline-display">
-				Trigger: <input type="text" name="attr_zeroTrigger" />
-				Clock: <input type="number" name="attr_zeroClock" value="0" /> / <input type="number" name="attr_zeroClock_max" value="6" />
-				<div class="width400 inline-display">
-					Filled Sections: <input type="number" name="attr_zeroTriggerFS" value="0" /> per trigger
-				</div>
-			</div>
-			<br/>Mechanics: <textarea name="attr_zeroTriggerText" placeholder="Describe the power's trigger mechanics."></textarea>
-			<br/><br/>
-			<label>Zero Power(s)</label>
-			<fieldset class="repeating_zeroEffects">
-				<div class="frame">
-					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_zeroPowerHide" checked /><span class="rightfloat"></span>
-					<div class="inline-display">
-						Name: <input type="text" name="attr_zeroName" />
-						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Zero Power}} {{genericType=Clock: @{zeroClock}/@{zeroClock_max}}} {{name=@{zeroName}}} {{desc=@{zeroText}}} {{triggerType=@{zeroTrigger} (+@{zeroTriggerFS} per trigger)}} {{trigger=@{zeroTriggerText}}} {{effectType=@{zeroEffect}}} {{effect=@{zeroEffectText}}}"></button>
-					</div>
-					<div class="sheet-hidden-content">
-						<br/>Description: <textarea name="attr_zeroText" placeholder="Describe what your Zero Power looks like from a narrative point of view."></textarea>
-						<br/><br/>
-						<label>Zero Effect</label>
-						<div class="inline-display">
-							Effect: <input type="text" name="attr_zeroEffect" />
-						</div>
-						<br/>Mechanics: <textarea name="attr_zeroEffectText" placeholder="Describe the power's mechanical effects."></textarea>
-					</div>
-				</div>
-			</fieldset>
-		</div>
 	</div>
 	<div class="sheet-rolls">
 		<h1 class="tabs-title">Rolls</h1>
@@ -2254,7 +2199,7 @@
 				<option value="@{hiddenCurrentMight}">MIG</option>
 				<option value="@{hiddenCurrentWillpower}">WLP</option>
 			</select>
-			<br/><br/>
+			<br /><br />
 			<fieldset class="repeating_rolls">
 				<div class="inline-display">
 					<input type="text" name="attr_genericRollName" placeholder="Action Name" />
