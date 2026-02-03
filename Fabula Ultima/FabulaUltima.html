@@ -357,6 +357,40 @@
 		});
 	});
 
+	// Bond Attribute Enforcement
+	const bondlist = [
+		"firstBondAdmiration", "firstBondInferiority",
+		"firstBondLoyalty", "firstBondMistrust",
+		"firstBondAffection", "firstBondHatred",
+		"secondBondAdmiration", "secondBondInferiority",
+		"secondBondLoyalty", "secondBondMistrust",
+		"secondBondAffection", "secondBondHatred",
+		"thirdBondAdmiration", "thirdBondInferiority",
+		"thirdBondLoyalty", "thirdBondMistrust",
+		"thirdBondAffection", "thirdBondHatred",
+		"fourthBondAdmiration", "fourthBondInferiority",
+		"fourthBondLoyalty", "fourthBondMistrust",
+		"fourthBondAffection", "fourthBondHatred",
+		"fifthBondAdmiration", "fifthBondInferiority",
+		"fifthBondLoyalty", "fifthBondMistrust",
+		"fifthBondAffection", "fifthBondHatred",
+		"sixthBondAdmiration", "sixthBondInferiority",
+		"sixthBondLoyalty", "sixthBondMistrust",
+		"sixthBondAffection", "sixthBondHatred"
+	];
+	bondlist.forEach(changed_attribute => {
+		on(`change:${changed_attribute}`, function() {
+			var bondedAttribute = bondlist.indexOf(changed_attribute) % 2 == 0 ? bondlist[bondlist.indexOf(changed_attribute) + 1] : bondlist[bondlist.indexOf(changed_attribute) - 1];
+			getAttrs([changed_attribute], function(values) {
+				if (parseBool(values[changed_attribute])) {
+					var attrs = {};
+					attrs[bondedAttribute] = "off";
+					setAttrs(attrs);
+				}
+			});
+		});
+	});
+
 	//Get FU attribute name by using option value:
 	var getAttributeName = function(v){
 		var attrName = "???";
@@ -1400,23 +1434,23 @@
 									<option value="Martial">Martial</option>
 								</select>
 							</div>
-                            <div class="inline-display">
-                                Accuracy: [
-                                <select class="quarter-width" name="attr_mainWeaponFirstAttribute" value="@{hiddenCurrentMight}">
-                                    <option value="@{hiddenCurrentDexterity}" selected>DEX</option>
-                                    <option value="@{hiddenCurrentInsight}">INS</option>
-                                    <option value="@{hiddenCurrentMight}">MIG</option>
-                                    <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                </select>
+							<div class="inline-display">
+								Accuracy: [
+								<select class="quarter-width" name="attr_mainWeaponFirstAttribute" value="@{hiddenCurrentMight}">
+									<option value="@{hiddenCurrentDexterity}" selected>DEX</option>
+									<option value="@{hiddenCurrentInsight}">INS</option>
+									<option value="@{hiddenCurrentMight}">MIG</option>
+									<option value="@{hiddenCurrentWillpower}">WLP</option>
+								</select>
 								] + [
-                                <select class="quarter-width" name="attr_mainWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
-                                    <option value="@{hiddenCurrentDexterity}">DEX</option>
-                                    <option value="@{hiddenCurrentInsight}">INS</option>
-                                    <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-                                    <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                </select>
-                                ] + <input type="number" name="attr_mainWeaponAccuracy" value="0" />
-                            </div>
+								<select class="quarter-width" name="attr_mainWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
+									<option value="@{hiddenCurrentDexterity}">DEX</option>
+									<option value="@{hiddenCurrentInsight}">INS</option>
+									<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+									<option value="@{hiddenCurrentWillpower}">WLP</option>
+								</select>
+								] + <input type="number" name="attr_mainWeaponAccuracy" value="0" />
+							</div>
 							<div class="inline-display">
 								<span class="width250">Damage: [ HR ] + <input type="number" name="attr_mainWeaponDamage" value="0" /></span>
 								Type <select name="attr_mainWeaponDamageType">
@@ -1471,23 +1505,23 @@
 								</select>
 							</div>
 							<div class="offWeaponWeapon">
-                                <div class="inline-display">
-                                    Accuracy: [
-                                    <select class="quarter-width" name="attr_offWeaponFirstAttribute">
-                                        <option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
-                                        <option value="@{hiddenCurrentInsight}">INS</option>
-                                        <option value="@{hiddenCurrentMight}">MIG</option>
-                                        <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                    </select>
-                                    ] + [
-                                    <select class="quarter-width" name="attr_offWeaponSecondAttribute">
-                                        <option value="@{hiddenCurrentDexterity}">DEX</option>
-                                        <option value="@{hiddenCurrentInsight}">INS</option>
-                                        <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-                                        <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                    </select>
-                                    ] + <input type="number" name="attr_offWeaponAccuracy" value="0" />
-                                </div>
+								<div class="inline-display">
+									Accuracy: [
+									<select class="quarter-width" name="attr_offWeaponFirstAttribute">
+										<option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
+										<option value="@{hiddenCurrentInsight}">INS</option>
+										<option value="@{hiddenCurrentMight}">MIG</option>
+										<option value="@{hiddenCurrentWillpower}">WLP</option>
+									</select>
+									] + [
+									<select class="quarter-width" name="attr_offWeaponSecondAttribute">
+										<option value="@{hiddenCurrentDexterity}">DEX</option>
+										<option value="@{hiddenCurrentInsight}">INS</option>
+										<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+										<option value="@{hiddenCurrentWillpower}">WLP</option>
+									</select>
+									] + <input type="number" name="attr_offWeaponAccuracy" value="0" />
+								</div>
 								<div class="inline-display">
 									<span class="width250">Damage= [ HR ] + <input type="number" name="attr_offWeaponDamage" value="0" /></span>
 									Type <select name="attr_offWeaponDamageType">
@@ -1554,23 +1588,23 @@
 											<option value="Martial">Martial</option>
 										</select>
 									</div>
-                                    <div class="inline-display sheet-hidden-flex">
-                                        Accuracy: [
-                                        <select class="quarter-width" name="attr_additionalWeaponFirstAttribute">
-                                            <option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
-                                            <option value="@{hiddenCurrentInsight}">INS</option>
-                                            <option value="@{hiddenCurrentMight}">MIG</option>
-                                            <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                        </select>
-                                        ] + [
-                                        <select class="quarter-width" name="attr_additionalWeaponSecondAttribute">
-                                            <option value="@{hiddenCurrentDexterity}">DEX</option>
-                                            <option value="@{hiddenCurrentInsight}">INS</option>
-                                            <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-                                            <option value="@{hiddenCurrentWillpower}">WLP</option>
-                                        </select>
-                                        ] + <input type="number" name="attr_additionalWeaponAccuracy" value="0" />
-                                    </div>
+									<div class="inline-display sheet-hidden-flex">
+										Accuracy: [
+										<select class="quarter-width" name="attr_additionalWeaponFirstAttribute">
+											<option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
+											<option value="@{hiddenCurrentInsight}">INS</option>
+											<option value="@{hiddenCurrentMight}">MIG</option>
+											<option value="@{hiddenCurrentWillpower}">WLP</option>
+										</select>
+										] + [
+										<select class="quarter-width" name="attr_additionalWeaponSecondAttribute">
+											<option value="@{hiddenCurrentDexterity}">DEX</option>
+											<option value="@{hiddenCurrentInsight}">INS</option>
+											<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+											<option value="@{hiddenCurrentWillpower}">WLP</option>
+										</select>
+										] + <input type="number" name="attr_additionalWeaponAccuracy" value="0" />
+									</div>
 									<div class="inline-display sheet-hidden-flex">
 										<span class="width250">Damage: [ HR ] + <input type="number" name="attr_additionalWeaponDamage" value="0" /></span>
 										Type <select name="attr_additionalWeaponDamageType">
@@ -1830,6 +1864,150 @@
 					</fieldset>
 				</div>
 			</div>
+			<div class="sheet-magic">
+				<h1 class="tabs-title">Magic</h1>
+				<div class="spells tab frame">
+					<label>Offensive Spells </label>
+					<fieldset class="repeating_offensiveSpells">
+						<div>
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
+							<input type="hidden" name="attr_offensiveSpellAttr1Name" value="INS" />
+							<input type="hidden" name="attr_offensiveSpellAttr2Name" value="WLP" />
+							<div class="inline-display">
+								Name <input type="text" name="attr_offensiveSpellName" />
+								<button type="roll" value="&{template:Magic} {{charName=@{character_name}}} {{magicTitle=Spell Stats}} {{spellName=@{offensiveSpellName}}} {{spellCost=@{offensiveSpellCost}}} {{spellTarget=@{offensiveSpellTarget}}} {{spellDuration=@{offensiveSpellDuration}}} {{magicAttack=[@{offensiveSpellAttr1Name} + @{offensiveSpellAttr2Name}] + @{offensiveSpellCastBonus}}} {{magicDamage=@{offensiveSpellDamage}}} {{magicDamageType=@{offensiveSpellDamageType}}} {{magicEffect=@{offensiveSpellEffect}}}"></button>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<select name="attr_offensiveSpellFirstAttribute">
+									<option value="@{hiddenCurrentDexterity}">DEX</option>
+									<option value="@{hiddenCurrentInsight}" selected="selected">INS</option>
+									<option value="@{hiddenCurrentMight}">MIG</option>
+									<option value="@{hiddenCurrentWillpower}">WLP</option>
+								</select>
+								<select name="attr_offensiveSpellSecondAttribute">
+									<option value="@{hiddenCurrentDexterity}">DEX</option>
+									<option value="@{hiddenCurrentInsight}">INS</option>
+									<option value="@{hiddenCurrentMight}">MIG</option>
+									<option value="@{hiddenCurrentWillpower}" selected="selected">WLP</option>
+								</select>
+								+ <input type="number" name="attr_offensiveSpellCastBonus" value="0" />
+								<button type="roll" value="&{template:Magic} [[ [[d@{offensiveSpellFirstAttribute}]][d@{offensiveSpellFirstAttribute}] + [[d@{offensiveSpellSecondAttribute}]][d@{offensiveSpellSecondAttribute}] + [[@{offensiveSpellCastBonus}]][Magic Check Bonus] ]] {{charName=@{character_name}}} {{magicTitle=Spell Attack}} {{spellName=@{offensiveSpellName}}} {{spellCost=@{offensiveSpellCost}}} {{spellTarget=@{offensiveSpellTarget}}} {{spellDuration=@{offensiveSpellDuration}}} {{magicAttack=$[[3]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{magicDamage=@{offensiveSpellDamage}}} {{magicDamageType=@{offensiveSpellDamageType}}} {{magicEffect=@{offensiveSpellEffect}}}">Magic Check</button>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<span class="width250">Damage [HR + <input type="number" name="attr_offensiveSpellDamage" />]</span>
+								Type <select name="attr_offensiveSpellDamageType">
+									<option value="" selected="selected">---Select---</option>
+									<option value="Physical">Physical</option>
+									<option value="Air">Air</option>
+									<option value="Bolt">Bolt</option>
+									<option value="Dark">Dark</option>
+									<option value="Earth">Earth</option>
+									<option value="Fire">Fire</option>
+									<option value="Ice">Ice</option>
+									<option value="Light">Light</option>
+									<option value="Poison">Poison</option>
+								</select>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								Cost <input class="small-width" type="text" name="attr_offensiveSpellCost" />
+								Duration <input type="text" name="attr_offensiveSpellDuration" />
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								Target <input type="text" name="attr_offensiveSpellTarget" />
+							</div>
+							<div class="sheet-hidden-flex">
+								Effect
+							</div>
+							<div class="sheet-hidden-flex">
+								<textarea name="attr_offensiveSpellEffect"></textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="spells tab frame">
+					<label>Other Spells </label>
+					<fieldset class="repeating_baseSpells">
+						<div>
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
+							<div class="inline-display">
+								Name <input type="text" name="attr_baseSpellName" placeholder="Spell Name" />
+								<button type="roll" value="&{template:Magic} {{charName=@{character_name}}} {{magicTitle=Spell Cast}} {{spellName=@{baseSpellName}}} {{spellCost=@{baseSpellCost}}} {{spellTarget=@{baseSpellTarget}}} {{spellDuration=@{baseSpellDuration}}} {{magicEffect=@{baseSpellEffect}}}"></button>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								Cost <input class="small-width" type="text" name="attr_baseSpellCost" />
+								Duration <input type="text" name="attr_baseSpellDuration" />
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								Target <input type="text" name="attr_baseSpellTarget" />
+							</div>
+							<div class="sheet-hidden-flex">
+								Effect
+							</div>
+							<div class="sheet-hidden-flex">
+								<textarea name="attr_baseSpellEffect"></textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="frame">
+					<h2>Rituals</h2>
+					<br />
+					<div class="rituals">
+						<label>Know Disciplines</label>
+						<div class="justify-element">
+							<div>Arcanism<input type="checkbox" name="attr_ritualArcanism" /></div>
+							<div>Chimerism<input type="checkbox" name="attr_ritualChimerism" /></div>
+							<div>Elementalism<input type="checkbox" name="attr_ritualElementalism" /></div>
+							<div>Entropism<input type="checkbox" name="attr_ritualEntropism" /></div>
+							<div>Ritualism<input type="checkbox" name="attr_ritualRitualism" /></div>
+							<div>Spiritism<input type="checkbox" name="attr_ritualSpiritism" /></div>
+						</div>
+						<fieldset class="repeating_ritualDisciplines">
+							<div class="inline-display">
+								<input type="text" name="attr_ritualCustomDisciplineName" placeholder="Discipline Name" />
+								<input type="checkbox" name="attr_ritualCustomDiscipline" />
+							</div>
+						</fieldset>
+					</div>
+					<br />
+					<div class="clocks">
+						<label>Active Rituals</label>
+						<fieldset class="repeating_rituals">
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_ritualHide" checked /><span class="rightfloat"></span>
+							<input type="hidden" name="attr_ritualAttr1Name" value="INS" />
+							<input type="hidden" name="attr_ritualAttr2Name" value="WLP" />
+							<div class="inline-display bottom-m10">
+								Name <input type="text" name="attr_ritualName" />
+								<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Ritual Stats}} {{name=@{ritualName}}} {{genericParam1=Cost}} {{genericValue1=@{ritualCost}}} {{genericParam2=Progress}} {{genericValue2=@{ritualAdvancement} / @{ritualMaxAdvancement}}} {{genericParam3=Check}} {{genericValue3=[@{ritualAttr1Name} + @{ritualAttr2Name}] + @{ritualCastBonus}}} {{desc=@{ritualEffect}}}"></button>
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<div class="inline-display width400">
+									<select name="attr_ritualFirstAttribute">
+										<option value="@{hiddenCurrentDexterity}">DEX</option>
+										<option value="@{hiddenCurrentInsight}" selected="selected">INS</option>
+										<option value="@{hiddenCurrentMight}">MIG</option>
+										<option value="@{hiddenCurrentWillpower}">WLP</option>
+									</select>
+									<select name="attr_ritualSecondAttribute">
+										<option value="@{hiddenCurrentDexterity}">DEX</option>
+										<option value="@{hiddenCurrentInsight}">INS</option>
+										<option value="@{hiddenCurrentMight}">MIG</option>
+										<option value="@{hiddenCurrentWillpower}" selected="selected">WLP</option>
+									</select>
+									+ <input type="number" name="attr_ritualCastBonus" value="0" />
+									<button type="roll" value="&{template:Magic} [[ [[d@{ritualFirstAttribute}]][d@{ritualFirstAttribute}] + [[d@{ritualSecondAttribute}]][d@{ritualSecondAttribute}] + [[@{ritualCastBonus}]][Ritual Check Bonus] ]] {{charName=@{character_name}}} {{magicTitle=Ritual Cast}} {{spellName=@{ritualName}}} {{spellCost=@{ritualCost}}} {{magicAttack=$[[3]]}} {{magicEffect=@{ritualEffect}}}">Ritual Check</button>
+								</div>
+								<div class="width365">
+									Cost <input class="small-width" type="text" name="attr_ritualCost" />
+									Advancement <input type="number" name="attr_ritualAdvancement" value="0" />
+									Clock Max <input type="number" name="attr_ritualMaxAdvancement" value="4" />
+								</div>
+							</div>
+							<div class="sheet-hidden-content">Effect: <textarea name="attr_ritualEffect"></textarea></div>
+						</fieldset>
+					</div>
+				</div>
+			</div>
 		</div>
     </div>
 	<div class="sheet-classes">
@@ -1978,150 +2156,6 @@
 				</div>
 			</div>
 		</fieldset>
-	</div>
-	<div class="sheet-magic">
-		<h1 class="tabs-title">Magic</h1>
-		<div class="spells tab frame">
-			<label>Offensive Spells </label>
-			<fieldset class="repeating_offensiveSpells">
-				<div>
-					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
-					<input type="hidden" name="attr_offensiveSpellAttr1Name" value="INS" />
-					<input type="hidden" name="attr_offensiveSpellAttr2Name" value="WLP" />
-					<div class="inline-display">
-						Name <input type="text" name="attr_offensiveSpellName" />
-						<button type="roll" value="&{template:Magic} {{charName=@{character_name}}} {{magicTitle=Spell Stats}} {{spellName=@{offensiveSpellName}}} {{spellCost=@{offensiveSpellCost}}} {{spellTarget=@{offensiveSpellTarget}}} {{spellDuration=@{offensiveSpellDuration}}} {{magicAttack=[@{offensiveSpellAttr1Name} + @{offensiveSpellAttr2Name}] + @{offensiveSpellCastBonus}}} {{magicDamage=@{offensiveSpellDamage}}} {{magicDamageType=@{offensiveSpellDamageType}}} {{magicEffect=@{offensiveSpellEffect}}}"></button>
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						<select name="attr_offensiveSpellFirstAttribute">
-							<option value="@{hiddenCurrentDexterity}">DEX</option>
-							<option value="@{hiddenCurrentInsight}" selected="selected">INS</option>
-							<option value="@{hiddenCurrentMight}">MIG</option>
-							<option value="@{hiddenCurrentWillpower}">WLP</option>
-						</select>
-						<select name="attr_offensiveSpellSecondAttribute">
-							<option value="@{hiddenCurrentDexterity}">DEX</option>
-							<option value="@{hiddenCurrentInsight}">INS</option>
-							<option value="@{hiddenCurrentMight}">MIG</option>
-							<option value="@{hiddenCurrentWillpower}" selected="selected">WLP</option>
-						</select>
-						+ <input type="number" name="attr_offensiveSpellCastBonus" value="0" />
-						<button type="roll" value="&{template:Magic} [[ [[d@{offensiveSpellFirstAttribute}]][d@{offensiveSpellFirstAttribute}] + [[d@{offensiveSpellSecondAttribute}]][d@{offensiveSpellSecondAttribute}] + [[@{offensiveSpellCastBonus}]][Magic Check Bonus] ]] {{charName=@{character_name}}} {{magicTitle=Spell Attack}} {{spellName=@{offensiveSpellName}}} {{spellCost=@{offensiveSpellCost}}} {{spellTarget=@{offensiveSpellTarget}}} {{spellDuration=@{offensiveSpellDuration}}} {{magicAttack=$[[3]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{magicDamage=@{offensiveSpellDamage}}} {{magicDamageType=@{offensiveSpellDamageType}}} {{magicEffect=@{offensiveSpellEffect}}}">Magic Check</button>
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						<span class="width250">Damage [HR + <input type="number" name="attr_offensiveSpellDamage" />]</span>
-						Type <select name="attr_offensiveSpellDamageType">
-							<option value="" selected="selected">---Select---</option>
-							<option value="Physical">Physical</option>
-							<option value="Air">Air</option>
-							<option value="Bolt">Bolt</option>
-							<option value="Dark">Dark</option>
-							<option value="Earth">Earth</option>
-							<option value="Fire">Fire</option>
-							<option value="Ice">Ice</option>
-							<option value="Light">Light</option>
-							<option value="Poison">Poison</option>
-						</select>
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						Cost <input class="small-width" type="text" name="attr_offensiveSpellCost" />
-						Duration <input type="text" name="attr_offensiveSpellDuration" />
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						Target <input type="text" name="attr_offensiveSpellTarget" />
-					</div>
-					<div class="sheet-hidden-flex">
-						Effect
-					</div>
-					<div class="sheet-hidden-flex">
-						<textarea name="attr_offensiveSpellEffect"></textarea>
-					</div>
-				</div>
-			</fieldset>
-		</div>
-		<div class="spells tab frame">
-			<label>Other Spells </label>
-			<fieldset class="repeating_baseSpells">
-				<div>
-					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
-					<div class="inline-display">
-						Name <input type="text" name="attr_baseSpellName" placeholder="Spell Name" />
-						<button type="roll" value="&{template:Magic} {{charName=@{character_name}}} {{magicTitle=Spell Cast}} {{spellName=@{baseSpellName}}} {{spellCost=@{baseSpellCost}}} {{spellTarget=@{baseSpellTarget}}} {{spellDuration=@{baseSpellDuration}}} {{magicEffect=@{baseSpellEffect}}}"></button>
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						Cost <input class="small-width" type="text" name="attr_baseSpellCost" />
-						Duration <input type="text" name="attr_baseSpellDuration" />
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						Target <input type="text" name="attr_baseSpellTarget" />
-					</div>
-					<div class="sheet-hidden-flex">
-						Effect
-					</div>
-					<div class="sheet-hidden-flex">
-						<textarea name="attr_baseSpellEffect"></textarea>
-					</div>
-				</div>
-			</fieldset>
-		</div>
-		<div class="frame">
-			<h2>Rituals</h2>
-			<br />
-			<div class="rituals">
-				<label>Know Disciplines</label>
-				<div class="justify-element">
-					<div>Arcanism<input type="checkbox" name="attr_ritualArcanism" /></div>
-					<div>Chimerism<input type="checkbox" name="attr_ritualChimerism" /></div>
-					<div>Elementalism<input type="checkbox" name="attr_ritualElementalism" /></div>
-					<div>Entropism<input type="checkbox" name="attr_ritualEntropism" /></div>
-					<div>Ritualism<input type="checkbox" name="attr_ritualRitualism" /></div>
-					<div>Spiritism<input type="checkbox" name="attr_ritualSpiritism" /></div>
-				</div>
-				<fieldset class="repeating_ritualDisciplines">
-					<div class="inline-display">
-						<input type="text" name="attr_ritualCustomDisciplineName" placeholder="Discipline Name" />
-						<input type="checkbox" name="attr_ritualCustomDiscipline" />
-					</div>
-				</fieldset>
-			</div>
-			<br />
-			<div class="clocks">
-				<label>Active Rituals</label>
-				<fieldset class="repeating_rituals">
-					<input type="checkbox" class="sheet-arrow rightfloat" name="attr_ritualHide" checked /><span class="rightfloat"></span>
-					<input type="hidden" name="attr_ritualAttr1Name" value="INS" />
-					<input type="hidden" name="attr_ritualAttr2Name" value="WLP" />
-					<div class="inline-display bottom-m10">
-						Name <input type="text" name="attr_ritualName" />
-						<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Ritual Stats}} {{name=@{ritualName}}} {{genericParam1=Cost}} {{genericValue1=@{ritualCost}}} {{genericParam2=Progress}} {{genericValue2=@{ritualAdvancement} / @{ritualMaxAdvancement}}} {{genericParam3=Check}} {{genericValue3=[@{ritualAttr1Name} + @{ritualAttr2Name}] + @{ritualCastBonus}}} {{desc=@{ritualEffect}}}"></button>
-					</div>
-					<div class="inline-display sheet-hidden-flex">
-						<div class="inline-display width400">
-							<select name="attr_ritualFirstAttribute">
-								<option value="@{hiddenCurrentDexterity}">DEX</option>
-								<option value="@{hiddenCurrentInsight}" selected="selected">INS</option>
-								<option value="@{hiddenCurrentMight}">MIG</option>
-								<option value="@{hiddenCurrentWillpower}">WLP</option>
-							</select>
-							<select name="attr_ritualSecondAttribute">
-								<option value="@{hiddenCurrentDexterity}">DEX</option>
-								<option value="@{hiddenCurrentInsight}">INS</option>
-								<option value="@{hiddenCurrentMight}">MIG</option>
-								<option value="@{hiddenCurrentWillpower}" selected="selected">WLP</option>
-							</select>
-							+ <input type="number" name="attr_ritualCastBonus" value="0" />
-							<button type="roll" value="&{template:Magic} [[ [[d@{ritualFirstAttribute}]][d@{ritualFirstAttribute}] + [[d@{ritualSecondAttribute}]][d@{ritualSecondAttribute}] + [[@{ritualCastBonus}]][Ritual Check Bonus] ]] {{charName=@{character_name}}} {{magicTitle=Ritual Cast}} {{spellName=@{ritualName}}} {{spellCost=@{ritualCost}}} {{magicAttack=$[[3]]}} {{magicEffect=@{ritualEffect}}}">Ritual Check</button>
-						</div>
-						<div class="width365">
-							Cost <input class="small-width" type="text" name="attr_ritualCost" />
-							Advancement <input type="number" name="attr_ritualAdvancement" value="0" />
-							Clock Max <input type="number" name="attr_ritualMaxAdvancement" value="4" />
-						</div>
-					</div>
-					<div class="sheet-hidden-content">Effect: <textarea name="attr_ritualEffect"></textarea></div>
-				</fieldset>
-			</div>
-		</div>
 	</div>
 	<div class="sheet-journal">
 		<h1 class="tabs-title">Journal</h1>
