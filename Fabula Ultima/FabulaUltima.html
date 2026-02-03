@@ -149,6 +149,29 @@
 		});
 	});
 
+	// Status Immunity Enforcement
+	const statuslist = [
+		"statusImmunitySlow", "slow",
+		"statusImmunityDazed", "dazed",
+		"statusImmunityWeak", "weak",
+		"statusImmunityShakenShaken", "shaken",
+		"statusImmunityEnraged", "enraged",
+		"statusImmunityPoisoned", "poisoned"
+	];
+	statuslist.forEach(status => {
+		on(`change:${status}`, function() {
+			var immunity = statuslist.indexOf(status) % 2 == 0 ? status : statuslist[statuslist.indexOf(status) - 1];
+			var statusEffect = statuslist.indexOf(status) % 2 == 0 ? statuslist[statuslist.indexOf(status) + 1] : status;
+			getAttrs([immunity], function(values) {
+				if (parseBool(values[immunity])) {
+					var attrs = {};
+					attrs[statusEffect] = "off";
+					setAttrs(attrs);
+				}
+			});
+		});
+	});
+
 	on('change:hiddencurrentdexterity change:addeddefense change:armordefense change:shielddefense sheet:opened', function(){
 		getAttrs(["hiddenCurrentDexterity", "addedDefense", "armorDefense", "shieldDefense"], function(values){
 			var defense = values.armorDefense.startsWith("+") ? parseInt(values.hiddenCurrentDexterity) + parseInt(values.armorDefense.substring(1)) : parseInt(values.armorDefense);
