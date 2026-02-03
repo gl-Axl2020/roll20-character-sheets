@@ -226,24 +226,374 @@
 					if (className == "Arcanist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
 
+						attrs[`${classRow}_firstSkillName`] = 'Arcane Circle';
+						attrs[`${classRow}_firstSkillDescription`] = 'After you willingly dismiss an Arcanum on your turn during a conflict (see next page), if that Arcanum had not been summoned during this same turn and you have an arcane weapon equipped, you may perform the Spell action for free (after resolving the dismiss effect). The spell you cast this way must have a total Mind Point cost of (SL × 5) or lower (you must still pay the spell’s MP cost).';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Arcane Regeneration';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you summon an Arcanum, you recover (SL × 5) Hit Points.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Bind and Summon';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You may bind Arcana to your soul and summon them later. The Game Master will tell you the details of each binding process when you first encounter the Arcanum in question. \n\nYou may use an action and spend 40 Mind Points to summon an Arcanum you have bound: the details of this process are explained on the next page. \n\nIf you take this Skill at character creation, you begin play with one Arcanum of your choice already bound to you, chosen from the list on the next pages. Other than that, you may only obtain new Arcana through exploration and story progression.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
 						attrs[`${classRow}_fourthSkillName`] = 'Emergency Arcanum';
 						attrs[`${classRow}_fourthSkillDescription`] = 'As long as you are in Crisis, the cost for summoning your Arcana is reduced by (SL × 5) Mind Points.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Ritual Arcanism';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You may perform Rituals of the Arcanism discipline, as long as their effects fall within the domains of one or more Arcana you have bound (see next pages). \n\nArcanism Rituals use (WLP + WLP) for the Magic Check.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					else if (className == "Guardian"){
+					else if (className == "Chimerist") {
+						attrs[`${classRow}_classBonus`] = '+5 MP';
+
+						attrs[`${classRow}_firstSkillName`] = 'Consume';
+						attrs[`${classRow}_firstSkillDescription`] = 'After you deal damage to one or more creatures with a spell, if you have an arcane, dagger or flail weapon equipped, you recover (SL × 2) Mind Points.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Feral Speech';
+						attrs[`${classRow}_secondSkillDescription`] = 'You can always communicate with creatures of the beast, monster and plant Species.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Pathogenesis';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you deal damage to one or more creatures with one of your Chimerist spells, each of those creatures that share their Species with the creature you originally learned that spell from suffers poisoned.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Ritual Chimerism';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may perform Rituals whose effects fall within the Chimerism discipline. \n\nWhen you acquire this Skill, choose (INS + WLP) or (MIG + WLP). From now on, your Chimerism Rituals will use the chosen Attributes for the Magic Check.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Spell Mimic';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After a beast, monster, or plant creature you can see casts a spell and resolves its effects, you may learn that spell as a Chimerist spell of your own: if you do, record the Species of the creature you learned it from. \n\nWhen you first acquire this Skill, choose (INS + WLP) or (MIG + WLP). From now on, your offensive Chimerist spells will use the chosen Attributes for the Magic Check, regardless of the Attributes used by the creature you learned the spell from. \n\n You may have up to (SL + 2) different Chimerist spells memorized this way. If you want to memorize a new Chimerist spell but are already at your limit, you must forget one of your old spells and replace it with the new spell.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Darkblade") {
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial armor.';
+
+						attrs[`${classRow}_firstSkillName`] = 'Agony';
+						attrs[`${classRow}_firstSkillDescription`] = 'Once per turn (including other creatures’ turns), after you deal damage to one or more enemies you have a Bond towards, you may recover (SL × 2) Hit Points and (SL × 2) Mind Points.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Dark Blood';
+						attrs[`${classRow}_secondSkillDescription`] = 'As long as you are in Crisis, you gain Resistance to dark damage and poison damage.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Heart of Darkness';
+						attrs[`${classRow}_thirdSkillDescription`] = 'Once per scene, when you enter Crisis, you may choose a specific creature you can see that you don’t have a Bond towards. If you do, create a Bond of hatred towards that creature.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Painful Lesson';
+						attrs[`${classRow}_fourthSkillDescription`] = 'After another creature causes you to lose Hit Points (with an attack, a spell or any other method), you may immediately perform the Study action on that creature (page 74) for free. If you do, gain a bonus equal to (SL) to your Check. \n\nRemember, you can study the same aspect of a creature only once.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Shadow Strike';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You have learned to channel your vital force into your attacks. You may use an action to perform a Shadow Strike: roll your current Might die and lose an amount of Hit Points equal to (the number rolled on your Might die). If this didn’t reduce your Hit Points to 0, you may perform a free attack with a weapon you have equipped: if this attack hits one or more targets, it deals extra damage equal to (SL + the number rolled on your Might die). However, all damage dealt by this attack becomes dark and its damage type cannot be changed.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Elementalist") {
+						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
+
+						attrs[`${classRow}_firstSkillName`] = 'Cataclysm';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you cast a spell with a duration of “Instantaneous”, if you have an arcane weapon equipped, you may increase the spell’s total MP cost by up to (SL × 10) Mind Points. If you do so, the spell deals 5 extra damage for every 10 Mind Points by which you increased its cost this way.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Elemental Magic';
+						attrs[`${classRow}_secondSkillDescription`] = 'Each time you acquire this Skill, learn one Elementalist spell (see next two pages). Offensive Elementalist spells use (INS + WLP) for the Magic Check.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Magical Artillery';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you cast an offensive spell, if you have an arcane weapon equipped, you gain a bonus to your Magic Check equal to (SL × 2).';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Ritual Elementalism';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may perform Rituals whose effects fall within the Elementalism discipline. Elementalism Rituals use (INS + WLP) for the Magic Check.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Spellblade';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you cast an offensive spell targeting a single creature, if the spell has a total Mind Point cost of (SL × 20) or lower, you may choose one non-arcane weapon you have equipped. If you do, your Magic Check for the spell uses the chosen weapon’s Accuracy Check formula; if that formula includes Dexterity, the Magic Check also gains a bonus equal to (SL). For instance, casting an Elementalist spell through a bronze sword (page 131) when you have Skill Level 2 in Spellblade will cause the Magic Check to be (DEX + MIG) +3 instead of (INS + WLP).';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Entropist") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Fury") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Guardian") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial armor and martial shields.';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Fortress';
 						attrs[`${classRow}_fourthSkillDescription`] = 'Permanently increase your maximum Hit Points by (SL × 3).';
 						attrs[`${classRow}_fourthSkillBonus`] = 'HP*';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					else if (className == "Loremaster"){
+					else if (className == "Loremaster") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Quick Assessment';
 						attrs[`${classRow}_fourthSkillDescription`] = 'At the start of a conflict, you may spend up to (SL × 5) Mind Points. For every 5 Mind Points you spend this way, choose one option: choose a creature you can see and the GM reveals one of their Traits; or name a damage type and choose a creature you can see, and the GM reveals that creature’s Affinity towards that damage type.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
+					else if (className == "Orator") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Rogue") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Sharpshooter") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Spiritist") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Tinkerer") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Wayferer") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Weaponmaster") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					// High Fantasy Content
+					else if (className == "Darkblade") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+
+
 				});
 
 				//console.log(values,attrs)
