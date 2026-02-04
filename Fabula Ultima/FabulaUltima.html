@@ -16,17 +16,14 @@
 
 	// Attrs = Array of strings and ints representing if there should be a stat bonus and/or the stat bonus multiplier
 	// Stats = Object with hp, mp, ip keys representing current totals
-	function getStatTotals(attrs, stats) {
+	// isMartialOrShield = Boolean representing if the armor being calculated is martial armor or if the user has a shield equipped
+	function getStatTotals(attrs, stats, isMartialOrShield) {
 		for (let idx = 0; idx < attrs.length; idx++) {
 			// Filter values in array in case of class bonuses
 			let bonus = "";
 
-			if (typeof(attrs[idx]) == "string") {
-				if (attrs[idx] == "+1 DEF/M.DEF" || attrs[idx] == "+2 DEF/M.DEF")
-					bonus = attrs[idx];
-				else
-					bonus = attrs[idx].length <= 6 ? attrs[idx] : attrs[idx].substring(0,5);
-			}
+			if (typeof(attrs[idx]) == "string")
+				bonus = attrs[idx];
 			else
 				continue;
 
@@ -71,6 +68,10 @@
 				case "+2 DEF/M.DEF":
 					stats.def += 2;
 					stats.magicDef += 2;
+					break;
+				case "RGDEF":
+					stats.def += isMartialOrShield ? 0 : parseInt(attrs[idx + 1]);
+					idx += 1;
 					break;
 				default:
 					break;
@@ -194,41 +195,28 @@
 		});
 	});
 
-	on('change:hiddencurrentinsight change:addedmagicdefense change:armorresist change:shieldresist sheet:opened', function(){
-		getAttrs(["hiddenCurrentInsight", "addedMagicDefense", "armorResist", "shieldResist"], function(values) {
-			var resist = values.armorResist.startsWith("+") ? parseInt(values.hiddenCurrentInsight) + parseInt(values.armorResist.substring(1)) : parseInt(values.armorResist);
-			var shieldResist = values.shieldResist.startsWith("+") ? values.shieldResist.substring(1) : values.shieldResist;
+	on('change:offWeaponName change:shieldName', function(){
+		getAttrs(["offWeaponName", "shieldName"], function(values) {
+			var equippedOffhand = "N/A";
+			var offhandDisplay = "no-offhand";
+
+			if(values.offWeaponName) {
+				equippedOffhand = values.offWeaponName;
+				offhandDisplay = "offhand-weapon";
+			}
+			else if(values.shieldName) {
+				equippedOffhand = values.shieldName;
+				offhandDisplay = "offhand-shield";
+			}
 
 			setAttrs({
-				hiddenMagicDefense: (resist + values.addedMagicDefense + parseInt(shieldResist))
+				revealOffhandName: equippedOffhand,
+				revealOffhand: offhandDisplay
 			});
 		});
 	});
 
-	on('change:offWeaponName change:shieldName', function(){
-	getAttrs(["offWeaponName", "shieldName"], function(values) {
-		var equippedOffhand = "N/A";
-		var offhandDisplay = "no-offhand";
-
-		if(values.offWeaponName) {
-			equippedOffhand = values.offWeaponName;
-			offhandDisplay = "offhand-weapon";
-		}
-		else if(values.shieldName) {
-			equippedOffhand = values.shieldName;
-			offhandDisplay = "offhand-shield";
-		}
-
-		setAttrs({
-			revealOffhandName: equippedOffhand,
-			revealOffhand: offhandDisplay
-		});
-	});
-});
-
-	// Update stats when class levels or bonuses change
-	// Class Updates
-	on('change:repeating_charclasses remove:repeating_charclasses', function() {
+	on('change:repeating_charclasses:className', function() {
 		// Skill Description Update
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
@@ -246,6 +234,7 @@
 
 					if (className == "Arcanist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Arcane Circle';
 						attrs[`${classRow}_firstSkillDescription`] = 'After you willingly dismiss an Arcanum on your turn during a conflict (see next page), if that Arcanum had not been summoned during this same turn and you have an arcane weapon equipped, you may perform the Spell action for free (after resolving the dismiss effect). The spell you cast this way must have a total Mind Point cost of (SL × 5) or lower (you must still pay the spell’s MP cost).';
@@ -269,6 +258,7 @@
 					}
 					else if (className == "Chimerist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Consume';
 						attrs[`${classRow}_firstSkillDescription`] = 'After you deal damage to one or more creatures with a spell, if you have an arcane, dagger or flail weapon equipped, you recover (SL × 2) Mind Points.';
@@ -292,6 +282,7 @@
 					}
 					else if (className == "Darkblade") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial armor.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Agony';
 						attrs[`${classRow}_firstSkillDescription`] = 'Once per turn (including other creatures’ turns), after you deal damage to one or more enemies you have a Bond towards, you may recover (SL × 2) Hit Points and (SL × 2) Mind Points.';
@@ -315,6 +306,7 @@
 					}
 					else if (className == "Elementalist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Cataclysm';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you cast a spell with a duration of “Instantaneous”, if you have an arcane weapon equipped, you may increase the spell’s total MP cost by up to (SL × 10) Mind Points. If you do so, the spell deals 5 extra damage for every 10 Mind Points by which you increased its cost this way.';
@@ -338,6 +330,7 @@
 					}
 					else if (className == "Entropist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Absorb MP';
 						attrs[`${classRow}_firstSkillDescription`] = 'After you suffer damage, you may recover (SL × 2) Mind Points.';
@@ -361,6 +354,7 @@
 					}
 					else if (className == "Fury") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial armor.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Adrenaline';
 						attrs[`${classRow}_firstSkillDescription`] = 'As long as you are in Crisis, you deal (SL × 2) extra damage (be it with attacks, spells, Arcana, items or any other method).';
@@ -384,6 +378,7 @@
 					}
 					else if (className == "Guardian") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial armor and martial shields.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Bodyguard';
 						attrs[`${classRow}_firstSkillDescription`] = 'If you perform the Guard action and choose to provide cover to an ally, that creature gains Resistance to all damage types until the start of your next turn.';
@@ -407,6 +402,7 @@
 					}
 					else if (className == "Loremaster") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Flash of Insight';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you get a Result of 13 or higher on a Check performed to investigate a creature, item or location — this includes using the Study action during a conflict — you may ask the Game Master up to (SL) questions concerning the subject of your investigation. You may ask these questions immediately or save them for later; whenever you ask one of these questions, the Game Master will answer truthfully and you will describe your character’s deductive process. \n\nThis Skill may only be used once on the same creature, item or location.';
@@ -430,6 +426,7 @@
 					}
 					else if (className == "Orator") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Condemn';
 						attrs[`${classRow}_firstSkillDescription`] = 'You may use an action and spend 5 Mind Points to perform an Opposed (INS + WLP) Check against an enemy that can hear and understand you. If you succeed, that enemy loses (SL × 5) Mind Points, suffers a status effect of your choice between dazed and shaken, and all sources deal (SL) extra damage to them until the start of your next turn. \n\nYou gain a bonus equal to (SL) to your (INS + WLP) Checks for this Skill.';
@@ -453,6 +450,7 @@
 					}
 					else if (className == "Rogue") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Cheap Shot';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you hit a creature with an attack, if the attack only targeted that creature and they are suffering from one or more status effects, you may have it deal extra damage equal to (SL + the number of status effects on the creature).';
@@ -476,6 +474,7 @@
 					}
 					else if (className == "Sharpshooter") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial ranged weapons and martial shields.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Barrage';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you perform a ranged attack, you may spend 10 Mind Points to choose one option: the attack gains multi (2); or you increase the attack’s multi property by one, up to a maximum of multi (3).';
@@ -499,6 +498,7 @@
 					}
 					else if (className == "Spiritist") {
 						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Healing Power';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you cast a spell that targets one or more allies, if you have an arcane weapon equipped, you may have each of those allies recover an amount of Hit Points equal to (3 + (SL, multiplied by the number of Bonds you have)). \n\nThis healing is separate from any healing caused by the effects of the spell.';
@@ -522,6 +522,7 @@
 					}
 					else if (className == "Tinkerer") {
 						attrs[`${classRow}_classBonus`] = '+2 IP; May initiate Projects.';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Emergency Item';
 						attrs[`${classRow}_firstSkillDescription`] = 'Once per conflict scene, if you are in Crisis, you may perform an additional action on your turn. This action must be the Inventory action.';
@@ -545,6 +546,7 @@
 					}
 					else if (className == "Wayferer") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Faithful Companion';
 						attrs[`${classRow}_firstSkillDescription`] = 'Together with your group, create a level 5 beast, construct, elemental or plant NPC (page 302) that becomes your companion: this creature has no initiative score and does not level up, can have a maximum of two basic attacks, gains a bonus equal to (SL) to Accuracy Checks and Magic Checks, and their maximum Hit Points are equal to ((SL, multiplied by the companion’s base Might size) + half your level). \n\n Your companion doesn’t get an independent turn during conflicts, but you can use an action to have them perform an action (once per turn). If your companion is affected by any turn-related effects (page 77), these are based on your turn. \n\nYour companion joins and leaves scenes when you do, and gains your same benefits for rests. If reduced to 0 HP, your companion flees the scene and rejoins you at the start of the next scene in which you are present, with current HP equal to their Crisis score.';
@@ -568,6 +570,7 @@
 					}
 					else if (className == "Weaponmaster") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial shields.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Bladestorm';
 						attrs[`${classRow}_firstSkillDescription`] = 'When you perform a melee attack, you may spend 10 Mind Points to choose one option: the attack gains multi (2); or you increase the attack’s multi property by one, up to a maximum of multi (3).';
@@ -592,6 +595,7 @@
 					// High Fantasy Atlas Content
 					else if (className == "Chanter") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Magichant';
 						attrs[`${classRow}_firstSkillDescription`] = 'On your turn during a conflict scene, you may use an action and spend a variable amount of MP to weave voice and music into a magical effect known as a verse. \n\nYou may only sing one verse per turn, even if you have access to multiple actions; the full rules for verses can be found starting on the next page. \n\nWhen you first acquire this Skill, you learn all three volumes, plus one key and one tone (see next page). Whenever you acquire this Skill again, you may learn one key or one tone (your choice).';
@@ -615,6 +619,7 @@
 					}
 					else if (className == "Commander") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
 						attrs[`${classRow}_firstSkillName`] = 'Bishop\'s Edict';
 						attrs[`${classRow}_firstSkillDescription`] = 'During a conflict, you may use an action and spend 10 Mind Points to choose one option: all MP costs are doubled; or all sources of damage deal (SL × 3) extra damage. The chosen effect lasts until the start of your next turn.';
@@ -625,7 +630,7 @@
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
 						attrs[`${classRow}_thirdSkillName`] = 'Crushing Chariot';
-						attrs[`${classRow}_thirdSkillDescription`] = 'After you use Bishop’s Edict, Charging Cavalry or King’s Castle, you may choose another Player Character that can hear you who has yet to take a turn during this round. That character may take their turn immediately after yours during this round.';
+						attrs[`${classRow}_thirdSkillDescription`] = 'After you use Bishop’s Edict, Charging Cavalry, or King’s Castle, you may choose another Player Character that can hear you who has yet to take a turn during this round. That character may take their turn immediately after yours during this round.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'King\'s Castle';
@@ -637,54 +642,57 @@
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Dancer") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Dance';
+						attrs[`${classRow}_firstSkillDescription`] = 'Each time you take this Skill, you learn a dance (see next page). \n\nOn your turn during a conflict scene, if you have no martial armor equipped, you may spend 10 Mind Points to perform a dance you have learned. This doesn’t require an action, but it can only be done once per turn, while no other effect is being resolved. If you already performed a different dance during your previous turn in this scene, the cost of the new dance is reduced to 5 Mind Points. \n\nSome dances are instantaneous and resolve immediately, while others have effects that last until the start of your next turn.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Follow My Lead';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you perform a dance with a duration of “Until the start of your next turn”, you may spend 10 Mind Points. If you do, choose one ally you can see towards whom you have a Bond of affection: apply the benefits of the dance to that ally as well as yourself (the benefits still last until the start of your next turn).';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Frenetic Footwork';
+						attrs[`${classRow}_thirdSkillDescription`] = 'After you perform a dance with a duration of “Until the start of your next turn”, you gain a bonus equal to (SL × 2) to all Opposed Checks that rely on acrobatics, coordination or speed until the start of your next turn.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Quick-Change';
+						attrs[`${classRow}_fourthSkillDescription`] = 'After you perform a dance, you may perform the Equipment action for free.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Wardancer';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After you perform a dance, your attacks with brawling, dagger, flail, sword, and thrown weapons deal (SL) extra damage until the start of your next turn. If you have an arcane weapon equipped, offensive spells you cast also deal (SL) extra damage until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Symbolist") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+2 IP';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Magic Symbols';
+						attrs[`${classRow}_firstSkillDescription`] = 'If an ally bears one of your symbols, that ally may perform the Spell action and destroy that symbol to cast a single spell among those you know, as long as it has a total Mind Point cost equal to or lower than (SL × 10) (that ally must still pay the MP cost).';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Mirage';
+						attrs[`${classRow}_secondSkillDescription`] = 'You gain the ability to perform Rituals of the Ritualism discipline; additionally, you may use Ritualism to create sight-based illusions.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Personal Touch';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When a creature you can see that is bearing one of your symbols suffers damage or recovers Hit Points and/or Mind Points, you may have that creature suffer (SL) extra damage or recover (SL) additional Hit Points and/or Mind Points, respectively.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Symbolic Connection';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You always know the exact direction in which to find any creature bearing one of your symbols, as long as that creature is within 2 travel days of your position.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Symbolism';
+						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn two symbols (see next page). You may have up to (SL + 1) symbols active at the same time; if you create more while at your limit, you must first choose and destroy some of your previous symbols. You may perform the Inventory action and spend 2 Inventory Points to create a symbol you have learned and choose one option: apply that symbol to yourself; or apply that symbol to an ally you can see; or perform a free attack with a weapon you have equipped. This attack deals no damage, but you apply a copy of the chosen symbol to each enemy hit by the attack (each copy counts as a separate symbol towards your limit or (SL + 1) active symbols).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					// Techno Fantasy Content
 					else if (className == "Darkblade") {
 						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonusPreference`] = '';
 
 						attrs[`${classRow}_firstSkillName`] = '';
 						attrs[`${classRow}_firstSkillDescription`] = '';
@@ -708,6 +716,7 @@
 					}
 					else if (className == "Darkblade") {
 						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonusPreference`] = '';
 
 						attrs[`${classRow}_firstSkillName`] = '';
 						attrs[`${classRow}_firstSkillDescription`] = '';
@@ -731,6 +740,7 @@
 					}
 					else if (className == "Darkblade") {
 						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonusPreference`] = '';
 
 						attrs[`${classRow}_firstSkillName`] = '';
 						attrs[`${classRow}_firstSkillDescription`] = '';
@@ -760,6 +770,11 @@
 				setAttrs(attrs);
 			});
 		});
+	});
+
+	// Update stats when class levels or bonuses change
+	// Class Updates
+	on('change:repeating_charclasses remove:repeating_charclasses', function() {
 		// Level Update
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
@@ -780,54 +795,12 @@
 				});
 			});
 		});
-		// HP-MP-IP Bonus Update
-		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus'], function(cq) {
+		// HP-MP-IP-DEF Bonus Update
+		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus', 'armorMartial', 'shieldName'], function(c) {
 			getSectionIDs("charClasses", function(idArray) {
 				var attributesToGet = [];
 				idArray.forEach(id => {
-					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
-				});
-				getAttrs(attributesToGet, function(values) {
-					var stats = {
-						hp: 0,
-						mp: 0,
-						ip: 0
-					};
-
-					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					stats = getStatTotals(Object.values(values), stats);
-					stats = getStatTotals(Object.values(cq), stats);
-
-					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip);
-
-					setAttrs({
-						hiddenBonusHitPoints: stats.hp,
-						hiddenBonusMindPoints: stats.mp,
-						hiddenBonusInventoryPoints: stats.ip
-					});
-				});
-			});
-		});
-	});
-
-	// Sheet Updates
-	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus', function() {
-		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus'], function(cq) {
-			getSectionIDs("charClasses", function(idArray) {
-				var attributesToGet = [];
-				idArray.forEach(id => {
-					attributesToGet.push(`repeating_charClasses_${id}_classBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_classBonusPreference`);
 					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
 					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
 					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
@@ -849,9 +822,59 @@
 						magicDef: 0
 					};
 
+					var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+
 					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					stats = getStatTotals(Object.values(values), stats);
-					stats = getStatTotals(Object.values(cq), stats);
+					stats = getStatTotals(Object.values(values), stats, martialBool);
+					stats = getStatTotals(Object.values(c), stats, martialBool);
+
+					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
+
+					setAttrs({
+						hiddenBonusHitPoints: stats.hp,
+						hiddenBonusMindPoints: stats.mp,
+						hiddenBonusInventoryPoints: stats.ip,
+						addedDefense: stats.def,
+						addedMagicDefense: stats.magicDef
+					});
+				});
+			});
+		});
+	});
+
+	// Sheet Updates
+	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus change:armorMartial change:shieldName', function() {
+		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus', 'armorMartial', 'shieldName'], function(c) {
+			getSectionIDs("charClasses", function(idArray) {
+				var attributesToGet = [];
+				idArray.forEach(id => {
+					attributesToGet.push(`repeating_charClasses_${id}_classBonusPreference`);
+					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
+				});
+				getAttrs(attributesToGet, function(values) {
+					var stats = {
+						hp: 0,
+						mp: 0,
+						ip: 0,
+						def: 0,
+						magicDef: 0
+					};
+
+					var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+
+					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
+					stats = getStatTotals(Object.values(values), stats, martialBool);
+					stats = getStatTotals(Object.values(c), stats, martialBool);
 
 					console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
 
@@ -2620,6 +2643,13 @@
 				</div>
 				<div>
 					Class Bonus <input type="text" name="attr_classBonus" value="" readonly />
+					<input class="dancer-bonus-toggle" type="checkbox" name="attr_className" value="Dancer" style="display: none" />
+					<div class="char-class-preference">
+						Preference? <select name="attr_classBonusPreference">
+						<option value="" selected="selected">---Select---</option>
+						<option value="+5 HP">+5 HP</option>
+						<option value="+5 MP">+5 MP</option>
+					</div>
 				</div>
 				<div class="skills indent-left indent-right sheet-hidden-content">
 					<br />
