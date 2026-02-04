@@ -205,6 +205,27 @@
 		});
 	});
 
+	on('change:offWeaponName change:shieldName', function(){
+	getAttrs(["offWeaponName", "shieldName"], function(values) {
+		var equippedOffhand = "N/A";
+		var offhandDisplay = "no-offhand";
+
+		if(values.offWeaponName) {
+			equippedOffhand = values.offWeaponName;
+			offhandDisplay = "offhand-weapon";
+		}
+		else if(values.shieldName) {
+			equippedOffhand = values.shieldName;
+			offhandDisplay = "offhand-shield";
+		}
+
+		setAttrs({
+			revealOffhandName: equippedOffhand,
+			revealOffhand: offhandDisplay
+		});
+	});
+});
+
 	// Update stats when class levels or bonuses change
 	// Class Updates
 	on('change:repeating_charclasses remove:repeating_charclasses', function() {
@@ -1695,17 +1716,28 @@
 							</div>
 
 							<div class="grid-offhand">
-								<div><input type="text" name="attr_offWeaponShortName" value="@{offWeaponName}" class="text-center" placeholder="N/A" disabled /></div>
+								<input type="hidden" name="attr_revealOffhandName" value="N/A" />
+								<div><input type="text" name="attr_offhandName" value="@{revealOffhandName}" class="text-center" placeholder="N/A" disabled /></div>
 								<div class="text-center">Off-Hand</div>
 							</div>
 							<div class="grid-offhand-roll inline-display">
-								<div class="offhand-attack">
-									<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">TWF Attack</button>
+								<input type="hidden" name="attr_revealOffhand" value="no-offhand" />
+								<div class="offhand">
+									<div class="inline-display">
+										<button type="roll" value="&{template:Attack} [[ [[d@{offWeaponFirstAttribute}]][d@{offWeaponFirstAttribute}] + [[d@{offWeaponSecondAttribute}]][d@{offWeaponSecondAttribute}] + [[@{offWeaponAccuracy}]][Acc.Bonus] ]] {{charName=@{character_name}}} {{weaponName=@{offWeaponName}}} {{weaponCategory=@{offWeaponCategory}}} {{weaponRange=@{offWeaponRange}}} {{weaponGrip=@{offWeaponGrip}}} {{weaponMartial=@{offWeaponMartial}}} {{dice1=$[[0]]}} {{dice2=$[[1]]}} {{attack=$[[3]]}} {{weaponDamage=@{offWeaponDamage}}} {{damageType=@{offWeaponDamageType}}} {{desc=@{offWeaponDescription}}}">TWF Attack</button>
+										Desc: <input type="text" name="attr_offWeaponShortDescription" value="@{offWeaponDescription}" placeholder="N/A" disabled />
+									</div>
+								</div>
+								<div class="shield-offhand">
+									<div class="inline-display">
+										DEF <input type="text" name="attr_shieldShortDefense" value="@{shieldDefense}" disabled />
+										M.DEF <input type="text" name="attr_shieldShortResist" value="@{shieldResist}" disabled />
+										Desc: <input type="text" name="attr_shieldShortDescription" value="@{shieldDescription}" placeholder="N/A" disabled />
+									</div>
 								</div>
 								<div class="empty-offhand">
-									N/A
+									<div class="inline-display">Desc: <input type="text" name="attr_shortDescription" value="" placeholder="N/A" disabled /></div>
 								</div>
-								Desc: <input type="text" name="attr_offWeaponShortDescription" value="@{offWeaponDescription}" placeholder="N/A" disabled />
 							</div>
 						</div>
 					</div>
@@ -2295,6 +2327,38 @@
 							</div>
 							<div class="sheet-hidden-flex">
 								<textarea name="attr_baseSpellEffect"></textarea>
+							</div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="spells tab frame">
+					<label>Arcana</label>
+					<fieldset class="repeating_boundArcana">
+						<div>
+							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
+							<div class="inline-display">
+								Name <input type="text" name="attr_arcanaName" />
+								<button type="roll" value="&{template:Magic} {{charName=@{character_name}}} {{magicTitle=Arcana Stats}} {{arcanaName=@{arcanaName}}} {{cost=@{arcanaCost}}} {{mergeEffect=@{arcanaMergeEffect}}} {{dismissEffect=@{arcanaDismissEffect}}}"></button>
+							</div>
+							<div class="sheet-hidden-flex">
+								Cost <input class="small-width" type="text" name="attr_arcanaCost" />
+								Stat Bonus <select name="attr_arcanaBonus">
+									<option value="" selected="selected">---Select---</option>
+									<option value="DEF">+1 DEF</option>
+									<option value="M.DEF">+1 M.DEF</option>
+								</select>
+							</div>
+							<div class="sheet-hidden-flex">
+								Merge
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<textarea name="attr_arcanaMergeEffect" placeholder="Any effects entered here are active the moment that the Arcanum is summoned."></textarea>
+							</div>
+							<div class="sheet-hidden-flex">
+								Dismissal
+							</div>
+							<div class="inline-display sheet-hidden-flex">
+								<textarea name="attr_arcanaDismissEffect" placeholder="Any effects entered here trigger the moment that the Arcanum leaves the scene via the dismissal or either related effects."></textarea>
 							</div>
 						</div>
 					</fieldset>

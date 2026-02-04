@@ -264,15 +264,15 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 }
 
 /* Shows selected tab for upper tabs*/
-.charsheet .sheet-tabstoggle[value="character"]~div.sheet-character,
-.charsheet .sheet-tabstoggle[value="classes"]~div.sheet-classes,
-.charsheet .sheet-tabstoggle[value="combat"]~div.sheet-combat,
-.charsheet .sheet-tabstoggle[value="journal"]~div.sheet-journal,
-.charsheet .sheet-tabstoggle[value="rolls"]~div.sheet-rolls{
+.charsheet .sheet-tabstoggle[value="character"] ~ div.sheet-character,
+.charsheet .sheet-tabstoggle[value="classes"] ~ div.sheet-classes,
+.charsheet .sheet-tabstoggle[value="combat"] ~ div.sheet-combat,
+.charsheet .sheet-tabstoggle[value="journal"] ~ div.sheet-journal,
+.charsheet .sheet-tabstoggle[value="rolls"] ~ div.sheet-rolls {
 	display: block;
 }
 
-/* Shows selected tab for upper tabs*/
+/* Shows selected tab for lower tabs*/
 .charsheet .sheet-subtabstoggle[value="backpack"] ~ div.sheet-backpack,
 .charsheet .sheet-subtabstoggle[value="equipment"] ~ div.sheet-equipment,
 .charsheet .sheet-subtabstoggle[value="magic"] ~ div.sheet-magic {
@@ -502,14 +502,16 @@ select[name="attr_willpower"] {
 	text-align: center;
 }
 
-.empty-offhand,
-input[name="attr_offWeaponShortName"][value="N/A"] ~ .offhand-attack {
-	display: block;
+.offhand,
+.shield-offhand,
+.empty-offhand {
+	display: none;
 }
 
-.offhand-attack,
-input[name="attr_offWeaponShortName"][value="N/A"] ~ .empty-offhand {
-	display: none;
+input[value="offhand-weapon"] ~ .offhand,
+input[value="offhand-shield"] ~ .shield-offhand,
+input[value="no-offhand"] ~ .empty-offhand {
+	display: block;
 }
 
 .repeating_weapons.grid {
@@ -664,6 +666,7 @@ input[name="attr_offWeaponShortName"][value="N/A"] ~ .empty-offhand {
 .small-width { width: 45px !important; }
 .medium-width { width: 50px !important; }
 .quarter-width { width: 25% !important; }
+.third-width { width: 33% !important; }
 .threequarter-width { width: 75% !important; }
 .full-width { width: 100% !important; }
 .w9p{ width: 9% !important; }
