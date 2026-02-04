@@ -321,7 +321,7 @@
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
 						attrs[`${classRow}_secondSkillName`] = 'Elemental Magic';
-						attrs[`${classRow}_secondSkillDescription`] = 'Each time you acquire this Skill, learn one Elementalist spell (see next two pages). Offensive Elementalist spells use (INS + WLP) for the Magic Check.';
+						attrs[`${classRow}_secondSkillDescription`] = 'Each time you acquire this Skill, learn one Elementalist spell (see next two pages). \n\nOffensive Elementalist spells use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
 						attrs[`${classRow}_thirdSkillName`] = 'Magical Artillery';
@@ -329,7 +329,7 @@
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Ritual Elementalism';
-						attrs[`${classRow}_fourthSkillDescription`] = 'You may perform Rituals whose effects fall within the Elementalism discipline. Elementalism Rituals use (INS + WLP) for the Magic Check.';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may perform Rituals whose effects fall within the Elementalism discipline. \n\nElementalism Rituals use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
 						attrs[`${classRow}_fifthSkillName`] = 'Spellblade';
@@ -337,236 +337,306 @@
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Entropist") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Absorb MP';
+						attrs[`${classRow}_firstSkillDescription`] = 'After you suffer damage, you may recover (SL × 2) Mind Points.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Entropic Magic';
+						attrs[`${classRow}_secondSkillDescription`] = 'Each time you acquire this Skill, learn one Entropist spell (see next two pages). \n\nOffensive Entropist spells use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Lucky Seven';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You have a lucky number; at the start of each session, that number is 7. Once per scene after you roll dice for a Check, you may replace the value shown on one of those dice with your lucky number (even if this would give an impossible value, such as a value of 7 on a d6). If you do, the replaced value becomes your new lucky number.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Ritual Entropism';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may perform Rituals whose effects fall within the Entropism discipline. \n\nEntropism Rituals use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Stolen Time';
+						attrs[`${classRow}_fifthSkillDescription`] = 'During a conflict, you may use an action to interfere with the flow of time by spending up to (SL × 5) Mind Points. For every 5 Mind Points you spend this way, choose one option: one creature you can see suffers slow; or one creature you can see recovers from slow; or one enemy you can see that is suffering from slow loses (10 + (SL × 5)) Hit Points; or one creature you can see may perform the Equipment action for free; or choose one ally you can see that has yet to take a turn during this round: that ally may take their turn immediately after yours during this round. \n\nEach option can only be chosen once per use of this Skill.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Fury") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial armor.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Adrenaline';
+						attrs[`${classRow}_firstSkillDescription`] = 'As long as you are in Crisis, you deal (SL × 2) extra damage (be it with attacks, spells, Arcana, items or any other method).';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Frenzy';
+						attrs[`${classRow}_secondSkillDescription`] = 'Your Accuracy Checks with brawling, dagger, flail and thrown weapons trigger a critical success if both dice show the same number (and the Check is not a fumble).';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Indomitable Spirit';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you spend one or more Fabula Points, you get an additional benefit — choose one option: you recover (SL × 5) Hit Points; or you recover (SL × 5) Mind Points; or you recover from a single status effect of your choice.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Provoke';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may use an action and spend 5 Mind Points to perform an Opposed (MIG + WLP) Check against an enemy you can see — describe how you taunt them! If you succeed, the target suffers enraged, is compelled to focus their attention on you, and must include you among the targets of their attacks and offensive spells if able. This compulsion ends if you fall unconscious or leave the scene, if the creature is no longer enraged, or if they are successfully provoked by someone else. \n\nYou gain a bonus equal to (SL) to your (MIG + WLP) Checks for this Skill.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Withstand';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform the Guard action, if you choose not to provide cover to another creature, you recover Hit Points equal to (5 + (SL, multiplied by the highest strength among your Bonds)) and choose Might or Willpower: you treat the chosen Attribute as being one die size higher (up to a maximum of d12) until the end of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Guardian") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial armor and martial shields.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Bodyguard';
+						attrs[`${classRow}_firstSkillDescription`] = 'If you perform the Guard action and choose to provide cover to an ally, that creature gains Resistance to all damage types until the start of your next turn.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Defensive Mastery';
+						attrs[`${classRow}_secondSkillDescription`] = 'As long as you have a shield or martial armor equipped, all damage you suffer is reduced by (SL) (applied before damage Affinities).';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Dual Shieldbearer';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You may now equip a shield in your main hand slot. As long as you have two shields equipped, you gain the benefits of both items and may treat them as the following combined two-handed melee brawling weapon';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Fortress';
 						attrs[`${classRow}_fourthSkillDescription`] = 'Permanently increase your maximum Hit Points by (SL × 3).';
 						attrs[`${classRow}_fourthSkillBonus`] = 'HP*';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Protect';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When another creature is threatened by an attack, spell or other danger, you may take their place (any Checks that are part of the danger will be performed against you; you may declare the use of this Skill before or after the Checks have been made). If the danger already affected you, it affects you twice (resolve both instances separately); you also cannot protect multiple creatures from the same danger. If you use this Skill during a conflict, you cannot use it again until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Loremaster") {
 						attrs[`${classRow}_classBonus`] = '+5 MP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Flash of Insight';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you get a Result of 13 or higher on a Check performed to investigate a creature, item or location — this includes using the Study action during a conflict — you may ask the Game Master up to (SL) questions concerning the subject of your investigation. You may ask these questions immediately or save them for later; whenever you ask one of these questions, the Game Master will answer truthfully and you will describe your character’s deductive process. \n\nThis Skill may only be used once on the same creature, item or location.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
-						attrs[`${classRow}_secondSkillBonus`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Focused';
+						attrs[`${classRow}_secondSkillDescription`] = 'Permanently increase your maximum Mind Points by (SL × 3). \n\nWhen you perform an Open Check using (INS + INS), you gain a bonus equal to (SL) on that Check (this only applies to Open Checks).';
+						attrs[`${classRow}_secondSkillBonus`] = 'MP*';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Knowledge Is Power';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you perform an Accuracy Check, you may replace one of the Attribute dice with Insight (such as (INS + INS) for a pistol or (INS + MIG) for a waraxe).';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
 						attrs[`${classRow}_fourthSkillName`] = 'Quick Assessment';
 						attrs[`${classRow}_fourthSkillDescription`] = 'At the start of a conflict, you may spend up to (SL × 5) Mind Points. For every 5 Mind Points you spend this way, choose one option: choose a creature you can see and the GM reveals one of their Traits; or name a damage type and choose a creature you can see, and the GM reveals that creature’s Affinity towards that damage type.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Trained Memory';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You may perfectly recall the details of any scene you have visited within the past week. You can \“go back in time\” within your mind in order to examine and investigate such scenes again — your Flash of Insight Skill will apply to these memories as well.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Orator") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 MP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Condemn';
+						attrs[`${classRow}_firstSkillDescription`] = 'You may use an action and spend 5 Mind Points to perform an Opposed (INS + WLP) Check against an enemy that can hear and understand you. If you succeed, that enemy loses (SL × 5) Mind Points, suffers a status effect of your choice between dazed and shaken, and all sources deal (SL) extra damage to them until the start of your next turn. \n\nYou gain a bonus equal to (SL) to your (INS + WLP) Checks for this Skill.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Encourage';
+						attrs[`${classRow}_secondSkillDescription`] = 'You may use an action and spend 5 Mind Points to choose an ally that can hear and understand you. That ally recovers (SL × 10) Hit Points and chooses Dexterity, Insight, Might, or Willpower: they treat the chosen Attribute as being one die size higher (up to a maximum of d12) until the start of your next turn.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'My Trust In You';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When another Player Character who is able to hear you rolls dice for a Check, you may spend 1 Fabula Point and invoke one of their Traits or Bonds in order to let them reroll dice or improve the Result of the Check (following the normal rules). Then, if you have a Bond towards that character, they recover (SL × 10) Mind Points.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Persuasive';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you successfully perform a Check to fill or erase sections of a Clock, if your approach relied on charm, diplomacy, deception or intimidation, you may spend up to (SL × 20) Mind Points. If you do, fill or erase an additional section of that Clock for every 20 Mind Points you spend this way.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Unexpected Ally';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You may use an action and spend 1 Fabula Point to choose a non-hostile creature able to hear and understand you. If you do, that creature becomes helpful towards you so long as you are kind and respectful to them and your requests are reasonable.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Rogue") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+2 IP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Cheap Shot';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you hit a creature with an attack, if the attack only targeted that creature and they are suffering from one or more status effects, you may have it deal extra damage equal to (SL + the number of status effects on the creature).';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
-						attrs[`${classRow}_secondSkillBonus`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Dodge';
+						attrs[`${classRow}_secondSkillDescription`] = 'As long as you have no shields and no martial armor equipped, your Defense score is increased by (SL).';
+						attrs[`${classRow}_secondSkillBonus`] = 'RGDEF';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'High Speed';
+						attrs[`${classRow}_thirdSkillDescription`] = 'At the start of a conflict, you may spend 10 Mind Points. If you do, choose one option and apply it before the start of the first round: perform a free attack with a weapon you have equipped; or perform the Hinder or Objective action for free. You also gain a bonus equal to (SL) to all Checks you perform as part of the chosen option.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'See You Later!';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You may use an action and spend 1 Fabula Point to vanish from the current scene, reappearing whenever you want during a different scene in which another Player Character is present. Describe how you escaped and miraculously got here!';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Soul Steal';
+						attrs[`${classRow}_fifthSkillDescription`] = 'During a conflict, you may use an action to perform a (DEX + WLP) Check against the Magic Defense of an enemy you can see. If you succeed and the target is a soldier, you regain (SL) Inventory Points; if they are an elite or champion, the GM gives you their soul treasure, an item worth an amount of zenit equal to or lower than (the target’s level multiplied by 30, or by 50 if they are a Villain). This soul treasure appears in your backpack; a creature can be successfully stolen from with this Skill only once. \n\nYou gain a bonus equal to (SL) to your (DEX + WLP) Checks for this Skill.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Sharpshooter") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial ranged weapons and martial shields.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Barrage';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you perform a ranged attack, you may spend 10 Mind Points to choose one option: the attack gains multi (2); or you increase the attack’s multi property by one, up to a maximum of multi (3).';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Crossfire';
+						attrs[`${classRow}_secondSkillDescription`] = 'After a creature you can see performs a ranged attack, you may spend an amount of Mind Points equal to (5 + the Result of their Accuracy Check) to have the attack fautomatically miss all targets. You can only use this Skill if you have a ranged weapon equipped, and it has no effect if the Accuracy Check was a critical success.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Hawkeye';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you perform the Guard action, if you choose not to provide cover to another creature, you may choose one option: the next ranged attack you perform before the end of the current scene will deal (SL × 3) extra damage; or you may perform a free attack with a bow or firearm you have equipped, treating your High Roll as 0 when calculating damage dealt by this attack.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Ranged Weapon Mastery';
+						attrs[`${classRow}_fourthSkillDescription`] = 'You gain a bonus equal to (SL) to all Accuracy Checks with ranged weapons.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Warning Shot';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you hit one or more targets with a ranged attack that would deal damage, you may have the attack deal no damage. If you do, choose one option: inflict shaken on each target hit by the attack; or inflict slow on each target hit by the attack; or each target hit by the attack loses (SL × 10) Mind Points. Describe your maneuver!';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Spiritist") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+5 MP; May perform Rituals whose effects fall within the Ritualism discipline.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Healing Power';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you cast a spell that targets one or more allies, if you have an arcane weapon equipped, you may have each of those allies recover an amount of Hit Points equal to (3 + (SL, multiplied by the number of Bonds you have)). \n\nThis healing is separate from any healing caused by the effects of the spell.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Ritual Spiritism';
+						attrs[`${classRow}_secondSkillDescription`] = 'You may perform Rituals whose effects fall within the Spiritism discipline. \n\nSpiritism Rituals use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Spiritual Magic';
+						attrs[`${classRow}_thirdSkillDescription`] = 'Each time you acquire this Skill, learn one Spiritist spell (see next two pages). \n\nOffensive Spiritist spells use (INS + WLP) for the Magic Check.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Support Magic';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you cast a spell that targets one or more allies, if you have an arcane weapon equipped, you may choose one of those allies you have a Bond towards. If you do, that ally gains a bonus to the next Check they perform during the current scene; this bonus is equal to the strength of your Bond towards them.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Vismagus';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you cast a spell, if you don’t have enough Mind Points to pay for its total cost, you may choose to spend an amount of Hit Points equal to (10 + the spell’s total MP cost) instead. If a spell cast this way would cause you to recover Hit Points, you instead recover no Hit Points (the spell functions normally on any other target).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Tinkerer") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+2 IP; May initiate Projects.';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Emergency Item';
+						attrs[`${classRow}_firstSkillDescription`] = 'Once per conflict scene, if you are in Crisis, you may perform an additional action on your turn. This action must be the Inventory action.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Gadgets';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you first acquire this Skill, choose a gadget type: alchemy, infusions or magitech (see next four pages). You gain its basic benefits. \n\nWhenever you take this Skill again, choose one option: you gain the basic benefits of a new gadget type; or you gain the advanced benefits of a gadget type whose basic benefits you already obtained; or you gain the superior benefits of a gadget type whose advanced benefits you already obtained.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Potion Rain';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you create a potion that restores a single creature’s HP and/or MP, you may have it affect up to (SL) additional creatures. If you do, the potion only restores half the normal amount of HP and MP to each creature.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Secret Formula';
+						attrs[`${classRow}_fourthSkillDescription`] = 'Magispheres and potions you create that restore HP and/or MP restore(SL × 5) additional HP and/or MP, respectively. \n\nElemental shards, magispheres, and potions you create deal (SL) extra damage.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Visionary';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you work on a Project, up to (SL × 100) zenit of material costs are automatically paid; additionally, you generate an additional (SL) progress every day. If multiple characters with this Skill work on the same Project, the effects will be cumulative.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Wayferer") {
-						attrs[`${classRow}_classBonus`] = '';
+						attrs[`${classRow}_classBonus`] = '+2 IP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Faithful Companion';
+						attrs[`${classRow}_firstSkillDescription`] = 'Together with your group, create a level 5 beast, construct, elemental or plant NPC (page 302) that becomes your companion: this creature has no initiative score and does not level up, can have a maximum of two basic attacks, gains a bonus equal to (SL) to Accuracy Checks and Magic Checks, and their maximum Hit Points are equal to ((SL, multiplied by the companion’s base Might size) + half your level). \n\n Your companion doesn’t get an independent turn during conflicts, but you can use an action to have them perform an action (once per turn). If your companion is affected by any turn-related effects (page 77), these are based on your turn. \n\nYour companion joins and leaves scenes when you do, and gains your same benefits for rests. If reduced to 0 HP, your companion flees the scene and rejoins you at the start of the next scene in which you are present, with current HP equal to their Crisis score.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Resourceful';
+						attrs[`${classRow}_secondSkillDescription`] = 'You regain (SL) Inventory Points after each travel roll (page 106).';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Tavern Talk';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you rest inside an inn or tavern, you may ask the Game Master up to (SL) questions about your surroundings and the people who live here; the Game Master will answer truthfully and you describe how you gathered the information.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Treasure Hunter';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When your group journeys on the world map, you will make a discovery on a roll of (SL + 1) or lower on the travel roll (instead of only on a 1).';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Well-Traveled';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You reduce the die rolled for your travel rolls by one size (to a minimum of d6). If multiple characters have this Skill, the effects are not cumulative.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Weaponmaster") {
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial shields.';
+
+						attrs[`${classRow}_firstSkillName`] = 'Bladestorm';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you perform a melee attack, you may spend 10 Mind Points to choose one option: the attack gains multi (2); or you increase the attack’s multi property by one, up to a maximum of multi (3).';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Bone Crusher';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you hit one or more targets with a melee attack that would deal damage, you may have the attack deal no damage. If you do, choose one option: inflict dazed on each target hit by the attack; or inflict weak on each target hit by the attack; or each target hit by the attack loses (SL × 10) Mind Points. Describe your maneuver!';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Breach';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You may use an action and spend 5 Mind Points to perform a free attack with a melee weapon you have equipped. This attack must target a single creature. If the attack is successful, it deals no damage and you choose one option: you destroy one shield equipped by the target; or you destroy the target’s equipped armor; or all sources deal (SL × 2) extra damage to the target until the start of your next turn.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Counterattack';
+						attrs[`${classRow}_fourthSkillDescription`] = 'After an enemy hits or misses you with a melee attack, if the Result of their Accuracy Check was an even number, you may perform a free attack against that enemy (after their attack has been fully resolved). This attack must be a melee attack and must have that enemy as its only target; treat your High Roll as 0 when calculating damage dealt by this attack.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Melee Weapon Mastery';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You gain a bonus equal to (SL) to all Accuracy Checks with melee weapons.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					// High Fantasy Atlas Content
+					else if (className == "Chanter") {
+						attrs[`${classRow}_classBonus`] = '+5 MP';
+
+						attrs[`${classRow}_firstSkillName`] = 'Magichant';
+						attrs[`${classRow}_firstSkillDescription`] = 'On your turn during a conflict scene, you may use an action and spend a variable amount of MP to weave voice and music into a magical effect known as a verse. \n\nYou may only sing one verse per turn, even if you have access to multiple actions; the full rules for verses can be found starting on the next page. \n\nWhen you first acquire this Skill, you learn all three volumes, plus one key and one tone (see next page). Whenever you acquire this Skill again, you may learn one key or one tone (your choice).';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Resonance';
+						attrs[`${classRow}_secondSkillDescription`] = 'After you affect one or more enemies with a verse, if you have an arcane weapon equipped, you may choose one option: until the start of your next turn, your allies deal (SL) extra damage to those enemies; or until the start of your next turn, you recover (SL) Mind Points every time one of those enemies suffers damage (if the same source deals damage to two or more of those enemies at the same time, you recover (SL) MP for each damaged enemy).';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Siren\'s Song';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You gain the ability to perform Rituals of the Ritualism discipline; additionally, you may use Ritualism to create hearing-based illusions.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Sound Barrier';
+						attrs[`${classRow}_fourthSkillDescription`] = 'After you sing a verse with medium or high volume, all physical damage you suffer until the start of your next turn is reduced by (SL) (applied before Affinities).';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Vibrato';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After you sing a verse with low or medium volume, you may perform a free attack with a weapon you have equipped; treat your High Roll (HR) as 0 when calculating damage dealt by this attack.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Commander") {
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
+
+						attrs[`${classRow}_firstSkillName`] = 'Bishop\'s Edict';
+						attrs[`${classRow}_firstSkillDescription`] = 'During a conflict, you may use an action and spend 10 Mind Points to choose one option: all MP costs are doubled; or all sources of damage deal (SL × 3) extra damage. The chosen effect lasts until the start of your next turn.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Charging Cavalry';
+						attrs[`${classRow}_secondSkillDescription`] = 'During a conflict, you may use an action and spend 10 MP to choose one ally that can hear you. That ally may perform a free attack with a weapon they have equipped (or with a basic attack if they are an NPC). They gain a bonus equal to (SL) to the Accuracy Check, but treat their High Roll as 0 when calculating damage.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Crushing Chariot';
+						attrs[`${classRow}_thirdSkillDescription`] = 'After you use Bishop’s Edict, Charging Cavalry or King’s Castle, you may choose another Player Character that can hear you who has yet to take a turn during this round. That character may take their turn immediately after yours during this round.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'King\'s Castle';
+						attrs[`${classRow}_fourthSkillDescription`] = 'During a conflict, you may use an action and spend 10 Mind Points to choose one option: no creature can recover Hit Points or Mind Points; or all effects that restore Mind Points restore (SL × 5) additional Mind Points. The chosen effect lasts until the start of your next turn.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Queen\'s Gambit';
+						attrs[`${classRow}_fifthSkillDescription`] = 'During a conflict, you may use an action to perform a free attack with a weapon you have equipped, treating your High Roll as 0 when calculating damage. After this attack has been resolved, you may choose one option: one ally who is able to hear you recovers (5 + (SL × 5)) Hit Points; or you use a Skill you acquired among Bishop’s Edict, Charging Cavalry or King’s Castle for free (spending the appropriate MP).';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Dancer") {
 						attrs[`${classRow}_classBonus`] = '';
 
 						attrs[`${classRow}_firstSkillName`] = '';
@@ -589,7 +659,76 @@
 						attrs[`${classRow}_fifthSkillDescription`] = '';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					// High Fantasy Content
+					else if (className == "Symbolist") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					// Techno Fantasy Content
+					else if (className == "Darkblade") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Darkblade") {
+						attrs[`${classRow}_classBonus`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = '';
+						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = '';
+						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = '';
+						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = '';
+						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = '';
+						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
 					else if (className == "Darkblade") {
 						attrs[`${classRow}_classBonus`] = '';
 
