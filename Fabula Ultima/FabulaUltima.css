@@ -470,11 +470,13 @@ select[name="attr_willpower"] {
 .charStatusImmunities { margin-top: 10px; }
 
 /**** CLASSES ***/
-.char-class-preference {
-	display: none;
-}
+.char-class-preference { display: none; }
 
-input.dancer-bonus-toggle:checked ~ .char-class-preference {
+input.dancer-bonus-toggle:checked ~ .char-class-preference,
+input.floralist-bonus-toggle:checked ~ .char-class-preference,
+input.invoker-bonus-toggle:checked ~ .char-class-preference,
+input.aoc-bonus-toggle:checked ~ .char-class-preference,
+input.necromancer-bonus-toggle:checked ~ .char-class-preference {
 	display: block;
 }
 

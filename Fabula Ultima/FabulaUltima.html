@@ -642,7 +642,7 @@
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
 					else if (className == "Dancer") {
-						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP';
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
 						attrs[`${classRow}_classBonusPreference`] = '';
 
 						attrs[`${classRow}_firstSkillName`] = 'Dance';
@@ -689,81 +689,225 @@
 						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn two symbols (see next page). You may have up to (SL + 1) symbols active at the same time; if you create more while at your limit, you must first choose and destroy some of your previous symbols. You may perform the Inventory action and spend 2 Inventory Points to create a symbol you have learned and choose one option: apply that symbol to yourself; or apply that symbol to an ally you can see; or perform a free attack with a weapon you have equipped. This attack deals no damage, but you apply a copy of the chosen symbol to each enemy hit by the attack (each copy counts as a separate symbol towards your limit or (SL + 1) active symbols).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					// Techno Fantasy Content
-					else if (className == "Darkblade") {
-						attrs[`${classRow}_classBonus`] = '';
-						attrs[`${classRow}_classBonusPreference`] = '';
+					// Techno Fantasy Atlas Content
+					else if (className == "Esper") {
+						attrs[`${classRow}_classBonus`] = '+5 MP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 MP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Cognitive Focus';
+						attrs[`${classRow}_firstSkillDescription`] = 'At the start of your turn during a conflict, you may choose one ally who is able to hear you or one enemy you can see that is suffering from dazed, enraged, and/or shaken. Until the start of your next turn, the chosen creature becomes your focus. \n\nYou gain a bonus equal to (SL) to Checks you perform to examine your focus, as well as to your Accuracy Checks and Magic Checks for attacks and offensive spells that include your focus among the targets. When you cause your focus to recover Hit Points and/or Mind Points, they recover (SL × 2) additional HP and/or MP, respectively.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Hypercognition';
+						attrs[`${classRow}_secondSkillDescription`] = 'The Mind Point cost of your spells and verses (High Fantasy Atlas, page 138) that include your focus among their targets is reduced by (SL), or by (SL × 2) if your focus is the only target (to a minimum cost of 0 Mind Points).';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Navigator';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You can communicate telepathically with any conscious ally within 1 travel day of you; you are able to hear each other for the sake of Skills and effects. \n\nYou gain the ability to perform Rituals of the Ritualism discipline. Additionally, you may use Ritualism to transport creatures in and out of the soul network, and to gain information and track entities while inside the soul network.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Psychic Gift';
+						attrs[`${classRow}_fourthSkillDescription`] = 'Each time you take this Skill, you gain a gift. The rules for gifts and for the Brainwave Clock can be found on the next page.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Psychokinesis';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check, you may replace one of the Attribute dice with Willpower (such as (DEX + WLP) for a shortbow). Additionally, your melee attacks with weapons belonging to the arcane or sword Categories may target flying creatures.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					else if (className == "Darkblade") {
-						attrs[`${classRow}_classBonus`] = '';
-						attrs[`${classRow}_classBonusPreference`] = '';
+					else if (className == "Mutant") {
+						attrs[`${classRow}_classBonus`] = '+5 HP';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Akromorphosis';
+						attrs[`${classRow}_firstSkillDescription`] = 'Your unarmed strikes deal (6 + (SL × 2)) extra damage, and you gain a bonus equal to (SL) to your Accuracy Checks with them. \n\nAt the start of your turn during a conflict, you may choose a weapon Category other than brawling. If you do, your unarmed strikes now belong to the chosen Category. If you choose bow, firearm or thrown, they become ranged weapons instead of melee. If you choose dagger or sword, they cannot be used with Triple Slash (High Fantasy Atlas, page 161). These changes last until the start of your next turn.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Biophagy';
+						attrs[`${classRow}_secondSkillDescription`] = 'After one of your attacks or offensive spells causes one or more enemies to lose Hit Points, if you are in Crisis, you may recover (SL × 5) Hit Points.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Ecdysis';
+						attrs[`${classRow}_thirdSkillDescription`] = 'After you lose Hit Points due to damage, if that damage had a type other than physical, you may spend 10 Hit Points to gain Resistance to that damage type until you use this Skill again.';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Genoclepsis';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you deal damage to one or more NPCs, you learn their Species and the GM chooses (SL) therioforms appropriate to those NPCs (see next page): if you have acquired the Theriomorphosis Skill, you may immediately pay its HP cost and use it to manifest those therioforms (even if they are not among those you have learned).';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Theriomorphosis';
+						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn a therioform (see next page). \n\nYou may use an action and spend one third of your current Hit Points (rounded down) to manifest the effects of up to two therioforms from those you have learned. The details of this transformation are explained on the next page.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
-					else if (className == "Darkblade") {
-						attrs[`${classRow}_classBonus`] = '';
-						attrs[`${classRow}_classBonusPreference`] = '';
+					else if (className == "Pilot") {
+						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
+						attrs[`${classRow}_classBonusPreference`] = '+5 HP';
 
-						attrs[`${classRow}_firstSkillName`] = '';
-						attrs[`${classRow}_firstSkillDescription`] = '';
+						attrs[`${classRow}_firstSkillName`] = 'Compression Tech';
+						attrs[`${classRow}_firstSkillDescription`] = 'As long as there is no one aboard your personal vehicle, you may have it safely disappear from the game world at any time. What magic or technology allows it? \n\nIf your personal vehicle is not present in the game world and you are in a space big enough to contain it, you may perform the Inventory action and spend 2 Inventory Points to have the vehicle appear near you, and enter it for free.';
 						attrs[`${classRow}_firstSkillBonus`] = '';
 
-						attrs[`${classRow}_secondSkillName`] = '';
-						attrs[`${classRow}_secondSkillDescription`] = '';
+						attrs[`${classRow}_secondSkillName`] = 'Flexible Configuration';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you perform the Equipment or Guard action while driving your personal vehicle, you may choose up to (SL) of its enabled modules and disable them. If you do, choose up to (SL) among its disabled modules and enable them.';
 						attrs[`${classRow}_secondSkillBonus`] = '';
 
-						attrs[`${classRow}_thirdSkillName`] = '';
-						attrs[`${classRow}_thirdSkillDescription`] = '';
+						attrs[`${classRow}_thirdSkillName`] = 'Heart in the Engine';
+						attrs[`${classRow}_thirdSkillDescription`] = 'At the start of your turn during a conflict, if you are driving your personal vehicle, you may spend 10 Mind Points. If you do, choose one option: the next time you deal damage during this turn, deal (SL × 2) extra damage; or, the next time you suffer damage before the start of your next turn, that damage is reduced by (SL × 2) (applied before damage Affinities); or, you recover from either slow or weak (your choice).';
 						attrs[`${classRow}_thirdSkillBonus`] = '';
 
-						attrs[`${classRow}_fourthSkillName`] = '';
-						attrs[`${classRow}_fourthSkillDescription`] = '';
+						attrs[`${classRow}_fourthSkillName`] = 'Personal Vehicle';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you acquire this Skill, you gain a personal vehicle with a frame of your choice and three different modules of your choice (see next page). \n\nWhenever you acquire this Skill again, you acquire two additional modules of your choice.';
 						attrs[`${classRow}_fourthSkillBonus`] = '';
 
-						attrs[`${classRow}_fifthSkillName`] = '';
-						attrs[`${classRow}_fifthSkillDescription`] = '';
+						attrs[`${classRow}_fifthSkillName`] = 'Strong Grip';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check with a weapon module, you may replace one of the Attributes with Might (such as (MIG + WLP) for an arcane module).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
 					}
+					// Natural Fantasy Atlas Content
+					else if (className == "Floralist") {
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
+						attrs[`${classRow}_classBonusPreference`] = '';
 
+						attrs[`${classRow}_firstSkillName`] = 'Battle Gardening';
+						attrs[`${classRow}_firstSkillDescription`] = 'After you plant a magiseed through the Chloromancy Skill (not when using Graft), you may choose one option: perform a free attack with an equipped weapon; or perform the Spell action for free, casting a spell with a total Mind Point cost equal to or lower than (5 + (SL × 5)) (you must still pay its MP cost). Treat the High Roll (HR) of your Accuracy Check or Magic Check as being equal to 0 when determining damage dealt by this attack or spell.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
 
+						attrs[`${classRow}_secondSkillName`] = 'Chloromancy';
+						attrs[`${classRow}_secondSkillDescription`] = 'Each time you acquire this Skill, you discover a new type of magiseed from the list found in the next pages. \n\nDuring a conflict, if there are no magiseeds in your garden, you may use an action and spend 20 Mind Points to plant a magiseed of a type you have discovered. The rules for the garden and for magiseed growth can be found in the next pages.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Graft';
+						attrs[`${classRow}_thirdSkillDescription`] = 'As long as there is a magiseed in your garden and 1 or more sections of your Growth Clock are filled, you may use an action to remove that magiseed from your garden: if you do, plant a different magiseed among those you have discovered (keep the current filled sections of your Growth Clock unchanged).';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Tree of Life';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When a magiseed is removed from your garden, you may choose one creature you can see: if that creature is in Crisis, they recover (5 + (SL × 5)) Hit Points.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Verdant Sway';
+						attrs[`${classRow}_fifthSkillDescription`] = 'You gain the ability to perform Rituals of the Ritualism discipline; additionally, you may use Ritualism to create, animate, and/or control vegetation, pollen, spores, and toxins (but you cannot create nor control plant-Species NPCs this way).';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Gourmet") {
+						attrs[`${classRow}_classBonus`] = '+2 IP; May start Projects to create unique foods and drinks. They are always consumable and their area is based on the number and type of creatures you need to nourish.';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
+
+						attrs[`${classRow}_firstSkillName`] = 'Cooking';
+						attrs[`${classRow}_firstSkillDescription`] = 'When you rest inside a settlement, you gain (SL) ingredients (see next page). \n\nYou may use an action and combine 2 or 3 ingredients to prepare a delicacy (see next page) and choose one option: you apply its effects to yourself or an ally you can see; or you perform a free attack with a weapon you have equipped. This attack deals no damage, but you apply the delicacy’s effects to each enemy hit by the attack. \n\nYou may carry up to 10 + (SL × 5) ingredients, and they will never spoil until you use them; if you take this Skill during character creation, you begin play with ten ingredients with random tastes.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Knife and Fork';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you perform the free attack granted by the Cooking Skill, if you combined no more than 2 ingredients, you may have the attack deal damage as normal. If you do, you treat your High Roll (HR) as 0 when calculating damage dealt by this attack.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Made with Love';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you use the Cooking Skill and choose to apply the effects of the delicacy to yourself or an ally you can see, you may spend up to (SL × 10) MP. For every 10 MP you spend this way, apply the delicacy’s effects to an additional ally you can see.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Salt and Pepper';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you prepare a delicacy, you may spend 2 Inventory Points: if you do, change the taste of one ingredient to a different taste of your choice.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Traveling Cook';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After each travel roll, if you acquired the Cooking Skill, you gain (SL × 2) ingredients.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Invoker") {
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
+						attrs[`${classRow}_classBonusPreference`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = 'Elemental Harmony';
+						attrs[`${classRow}_firstSkillDescription`] = 'You may always communicate with creatures of the elemental Species. When you restore a creature’s Hit Points with an invocation or spell, if an elemental is present on the scene, the restored amount is increased by (SL × 5).';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Invocation';
+						attrs[`${classRow}_secondSkillDescription`] = 'You may use an action and spend 5 Mind Points to perform an invocation, drawing energy from one of the wellsprings present on the scene (see next page). Your (SL) in this Skill determines which invocations you have access to.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Linked Invocation';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you perform an invocation, you may spend up to (SL × 10) additional Mind Points. For every 10 Mind Points you spend this way, the invocation may target an additional creature you can see.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Ripples';
+						attrs[`${classRow}_fourthSkillDescription`] = 'After an enemy you can see loses Hit Points due to damage dealt by one of your allies, if that damage was increased by one or more of your “hex” invocations, you may perform a free attack with a weapon you have equipped. This attack may only target that enemy, and receives a bonus equal to (SL) to its Accuracy Check; if it is successful, all its damage becomes of the same type dealt by your ally, and all “hex” invocations present on its target end immediately after the attack has been resolved. \n\nIf two or more enemies trigger this Skill at the same time, you can perform a free attack against each of them, in whatever order you prefer.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Wellspring Expansion';
+						attrs[`${classRow}_fifthSkillDescription`] = 'As long as you have a weapon belonging to the arcane, bow, brawling, flail, sword, or thrown Category equipped, your “blast” invocations deal (SL) extra damage, and the extra damage granted by your “hex” invocations is increased by (SL).';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Merchant") {
+						attrs[`${classRow}_classBonus`] = '+2 IP';
+						attrs[`${classRow}_classBonusPreference`] = '+2 IP';
+
+						attrs[`${classRow}_firstSkillName`] = 'Expiration Date';
+						attrs[`${classRow}_firstSkillDescription`] = 'When a potion or delicacy (see page 151) you created that does not deal damage causes one or more creatures to recover Hit Points, you may instead have it deal poison damage equal to (half your level + (SL × 10)) to each of those creatures. This damage’s type cannot change, and it is halved if you are dealing damage to two or more creatures.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'I\'ve Heard of It!';
+						attrs[`${classRow}_secondSkillDescription`] = 'After you or an ally who is able to hear and understand you roll dice for a Check to examine a creature, item, or location, you may spend 1 Trade Point to grant a bonus equal to (SL × 2) to the Result of that Check.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Private Stock';
+						attrs[`${classRow}_thirdSkillDescription`] = 'When you or another Player Character spend (SL + 2) or fewer Inventory Points, you may spend 1 Trade Point to ignore that cost.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Real Treasure';
+						attrs[`${classRow}_fourthSkillDescription`] = 'Once per session, when you help an NPC or community defeat greed and corruption, improve their quality of life, or coexist with other creatures, if you have acquired the Winds of Trade Skill, you gain (SL + 1) Trade Points.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Winds of Trade';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After you rest in an area where commerce is possible, you gain (SL + 1) Trade Points. You may never have more than (SL + 3) Trade Points; if you acquire this Skill during character creation, you begin play with 2 Trade Points. \n\nDuring a non-conflict scene, you may spend 2 Trade Points to choose one option: you create a material or rare item approved by the Game Master whose value in zenit is equal to or lower than (your level, multiplied by 30); or you create an NPC that lives nearby and explain their occupation as well as how you met them, then the Game Master tells you what they require in exchange for their services.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					// Bonus Collection Content
+					else if (className == "Ace-of-Cards") {
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
+						attrs[`${classRow}_classBonusPreference`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = 'Double or Nothing';
+						attrs[`${classRow}_firstSkillDescription`] = 'Before you perform a Check, you may declare double or nothing. If you do, until the end of that Check, any dice you roll that show an even number are treated as if that number was doubled, and other dice you roll are treated as showing a 1.';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'High or Low';
+						attrs[`${classRow}_secondSkillDescription`] = 'When you resolve a set with Magic Cards, if it includes a joker and/or a 7, you deal (SL) extra damage until the start of your next turn; if it includes a joker and/or a 1, all damage you suffer is reduced by (SL) until the start of your next turn (before Affinities); if it doesn\'t include any joker, 1, or 7, you recover (SL × 2) Hit Points.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Magic Cards';
+						attrs[`${classRow}_thirdSkillDescription`] = 'You gain a deck, a hand and a discard pile (see next page). \n\nDuring a conflict, you may use an action and spend up to (10 + (SL × 5)) Mind Points (minimum 10). If you do, discard and resolve 1 card from your hand for every 5 MP spent this way (to a maximum of 5 cards; these cards form a set). After you resolve the effect of the set (if any), draw that many cards.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'Mulligan';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you hit one or more enemies with an attack during your turn, you may discard up to (SL + 1) cards. If you do, draw that many cards.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Trap Card';
+						attrs[`${classRow}_fifthSkillDescription`] = 'After an enemy you can see resolves an Attack, Objective, Skill, or Spell action, you may discard up to (SL + 1) cards that are jokers or whose suit corresponds to a damage type based on the enemy action: ice (Attack), fire (Objective), earth (Skill), or air (Spell). If you do, draw that many cards; then you may perform the Spell action for free, casting a spell with a total Mind Point cost equal to or lower than (SL × 5) (you must still pay its MP cost) and you cannot use this Skill again until the start of your next turn.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
+					else if (className == "Necromancer") {
+						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
+						attrs[`${classRow}_classBonusPreference`] = '';
+
+						attrs[`${classRow}_firstSkillName`] = 'Beyond the Realms of Death';
+						attrs[`${classRow}_firstSkillDescription`] = 'After another creature you can see loses Hit Points, if they are in Crisis and are not undead, you gain 1 Grave Point. You may never have more than【 SL + 1】 Grave Points. \n\nWhen you are reduced to 0 Hit Points, you lose all Grave Points; then, if you lost at least 1 Grave Point this way and this is the first time you are reduced to 0 HP during this scene, your current Hit Points instead become equal to 【SL, multiplied by the amount of Grave Points you lost this way】';
+						attrs[`${classRow}_firstSkillBonus`] = '';
+
+						attrs[`${classRow}_secondSkillName`] = 'Children of the Grave';
+						attrs[`${classRow}_secondSkillDescription`] = 'You can always communicate with undead creatures. Once per scene, you may ask an undead a single question. They are compelled to answer truthfully.';
+						attrs[`${classRow}_secondSkillBonus`] = '';
+
+						attrs[`${classRow}_thirdSkillName`] = 'Fear is the Key';
+						attrs[`${classRow}_thirdSkillDescription`] = 'After you cause one or more enemies to lose Hit Points, if you have acquired the Beyond the Realms of Death Skill and at least one of them is suffering from shaken and/or weak, you gain 1 Grave Point and recover 【 SL × 2】 Mind Points.';
+						attrs[`${classRow}_thirdSkillBonus`] = '';
+
+						attrs[`${classRow}_fourthSkillName`] = 'For Whom the Bell Tolls';
+						attrs[`${classRow}_fourthSkillDescription`] = 'When you deal damage to one or more enemies with a spell, you may spend 1 Grave Point. If you do, choose one option: choose one of those enemies, and the spell deals extra damage equal to 【SL + the number of status effects the chosen enemy is suffering from】; or each of those enemies suffers shaken after the effects of the spell are resolved.';
+						attrs[`${classRow}_fourthSkillBonus`] = '';
+
+						attrs[`${classRow}_fifthSkillName`] = 'Rondo of Nightmare';
+						attrs[`${classRow}_fifthSkillDescription`] = 'When you cast an offensive spell with a target of "One creature", you may spend 2 Grave Points to have its target become "Every creature present on the scene" (perform a single Magic Check and compare it to the Magic Defense of each target). If you do, all damage dealt by the spell becomes dark and its type cannot change.';
+						attrs[`${classRow}_fifthSkillBonus`] = '';
+					}
 				});
 
 				//console.log(values,attrs)
@@ -842,7 +986,7 @@
 		});
 	});
 
-	// Sheet Updates
+	// Character Updates
 	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus change:armorMartial change:shieldName', function() {
 		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus', 'armorMartial', 'shieldName'], function(c) {
 			getSectionIDs("charClasses", function(idArray) {
@@ -876,7 +1020,7 @@
 					stats = getStatTotals(Object.values(values), stats, martialBool);
 					stats = getStatTotals(Object.values(c), stats, martialBool);
 
-					console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
+					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
 
 					setAttrs({
 						hiddenBonusHitPoints: stats.hp,
@@ -2644,11 +2788,15 @@
 				<div>
 					Class Bonus <input type="text" name="attr_classBonus" value="" readonly />
 					<input class="dancer-bonus-toggle" type="checkbox" name="attr_className" value="Dancer" style="display: none" />
+					<input class="floralist-bonus-toggle" type="checkbox" name="attr_className" value="Floralist" style="display: none" />
+					<input class="invoker-bonus-toggle" type="checkbox" name="attr_className" value="Invoker" style="display: none" />
+					<input class="aoc-bonus-toggle" type="checkbox" name="attr_className" value="Ace-of-Cards" style="display: none" />
+					<input class="necromancer-bonus-toggle" type="checkbox" name="attr_className" value="Necromancer" style="display: none" />
 					<div class="char-class-preference">
 						Preference? <select name="attr_classBonusPreference">
-						<option value="" selected="selected">---Select---</option>
-						<option value="+5 HP">+5 HP</option>
-						<option value="+5 MP">+5 MP</option>
+							<option value="" selected="selected">---Select---</option>
+							<option value="+5 HP">+5 HP</option>
+							<option value="+5 MP">+5 MP</option>
 					</div>
 				</div>
 				<div class="skills indent-left indent-right sheet-hidden-content">
