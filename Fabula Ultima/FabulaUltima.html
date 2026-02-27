@@ -227,6 +227,21 @@
 				// Temporary variable for skill names, descriptions, and bonuses
 				const attrs = {};
 
+				// Temp variable for sheet toggles
+				const toggles =
+				{
+					aocSheet: 0,
+					chanterSheet: 0,
+					dancerSheet: 0,
+					esperSheet: 0,
+					floralistSheet: 0,
+					gourmetSheet: 0,
+					invokerSheet: 0,
+					mutantSheet: 0,
+					pilotSheet: 0,
+					symbolistSheet: 0
+				};
+
 				// We have to reiterate over the IDs to set the correct fields.
 				idArray.forEach(id => {
 					let classRow = 'repeating_charClasses_' + id;
@@ -616,6 +631,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Vibrato';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After you sing a verse with low or medium volume, you may perform a free attack with a weapon you have equipped; treat your High Roll (HR) as 0 when calculating damage dealt by this attack.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`chanterSheet`] = 1;
 					}
 					else if (className == "Commander") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
@@ -664,6 +681,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Wardancer';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After you perform a dance, your attacks with brawling, dagger, flail, sword, and thrown weapons deal (SL) extra damage until the start of your next turn. If you have an arcane weapon equipped, offensive spells you cast also deal (SL) extra damage until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`dancerSheet`] = 1;
 					}
 					else if (className == "Symbolist") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
@@ -688,6 +707,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Symbolism';
 						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn two symbols (see next page). You may have up to (SL + 1) symbols active at the same time; if you create more while at your limit, you must first choose and destroy some of your previous symbols. You may perform the Inventory action and spend 2 Inventory Points to create a symbol you have learned and choose one option: apply that symbol to yourself; or apply that symbol to an ally you can see; or perform a free attack with a weapon you have equipped. This attack deals no damage, but you apply a copy of the chosen symbol to each enemy hit by the attack (each copy counts as a separate symbol towards your limit or (SL + 1) active symbols).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`symbolistSheet`] = 1;
 					}
 					// Techno Fantasy Atlas Content
 					else if (className == "Esper") {
@@ -713,6 +734,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Psychokinesis';
 						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check, you may replace one of the Attribute dice with Willpower (such as (DEX + WLP) for a shortbow). Additionally, your melee attacks with weapons belonging to the arcane or sword Categories may target flying creatures.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`esperSheet`] = 1;
 					}
 					else if (className == "Mutant") {
 						attrs[`${classRow}_classBonus`] = '+5 HP';
@@ -737,6 +760,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Theriomorphosis';
 						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn a therioform (see next page). \n\nYou may use an action and spend one third of your current Hit Points (rounded down) to manifest the effects of up to two therioforms from those you have learned. The details of this transformation are explained on the next page.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`mutantSheet`] = 1;
 					}
 					else if (className == "Pilot") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
@@ -761,6 +786,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Strong Grip';
 						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check with a weapon module, you may replace one of the Attributes with Might (such as (MIG + WLP) for an arcane module).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`pilotSheet`] = 1;
 					}
 					// Natural Fantasy Atlas Content
 					else if (className == "Floralist") {
@@ -786,6 +813,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Verdant Sway';
 						attrs[`${classRow}_fifthSkillDescription`] = 'You gain the ability to perform Rituals of the Ritualism discipline; additionally, you may use Ritualism to create, animate, and/or control vegetation, pollen, spores, and toxins (but you cannot create nor control plant-Species NPCs this way).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`floralistSheet`] = 1;
 					}
 					else if (className == "Gourmet") {
 						attrs[`${classRow}_classBonus`] = '+2 IP; May start Projects to create unique foods and drinks. They are always consumable and their area is based on the number and type of creatures you need to nourish.';
@@ -810,6 +839,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Traveling Cook';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After each travel roll, if you acquired the Cooking Skill, you gain (SL × 2) ingredients.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`gourmetSheet`] = 1;
 					}
 					else if (className == "Invoker") {
 						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
@@ -834,6 +865,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Wellspring Expansion';
 						attrs[`${classRow}_fifthSkillDescription`] = 'As long as you have a weapon belonging to the arcane, bow, brawling, flail, sword, or thrown Category equipped, your “blast” invocations deal (SL) extra damage, and the extra damage granted by your “hex” invocations is increased by (SL).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`invokerSheet`] = 1;
 					}
 					else if (className == "Merchant") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
@@ -883,6 +916,8 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Trap Card';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After an enemy you can see resolves an Attack, Objective, Skill, or Spell action, you may discard up to (SL + 1) cards that are jokers or whose suit corresponds to a damage type based on the enemy action: ice (Attack), fire (Objective), earth (Skill), or air (Spell). If you do, draw that many cards; then you may perform the Spell action for free, casting a spell with a total Mind Point cost equal to or lower than (SL × 5) (you must still pay its MP cost) and you cannot use this Skill again until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
+
+						toggles[`aocSheet`] = 1;
 					}
 					else if (className == "Necromancer") {
 						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
@@ -911,7 +946,10 @@
 				});
 
 				//console.log(values,attrs)
+				console.log(toggles);
+
 				setAttrs(attrs);
+				setAttrs(toggles);
 			});
 		});
 	});
@@ -2087,9 +2125,26 @@
 			<div class="separation-line" />
 			<input type="hidden" class="sheet-subtabstoggle" name="attr_subSheetTab" value="backpack" />
 			<div class="sheet-tab-buttons">
+				<!--We assume a value of 1 is true and 0 is false.-->
+				<input class="aoc-sheet-toggle" type="checkbox" name="attr_aocSheet" value=1 style="display: none" />
+				<input class="chanter-sheet-toggle" type="checkbox" name="attr_chanterSheet" value=1 style="display: none" />
+				<input class="dancer-sheet-toggle" type="checkbox" name="attr_dancerSheet" value=1 style="display: none" />
+				<input class="esper-sheet-toggle" type="checkbox" name="attr_esperSheet" value=1 style="display: none" />
+				<input class="floralist-sheet-toggle" type="checkbox" name="attr_floralistSheet" value=1 style="display: none" />
+				<input class="gourmet-sheet-toggle" type="checkbox" name="attr_gourmetSheet" value=1 style="display: none" />
+				<input class="invoker-sheet-toggle" type="checkbox" name="attr_invokerSheet" value=1 style="display: none" />
+				<input class="mutant-sheet-toggle" type="checkbox" name="attr_mutantSheet" value=1 style="display: none" />
+				<input class="pilot-sheet-toggle" type="checkbox" name="attr_pilotSheet" value=1 style="display: none" />
+				<input class="symbolist-sheet-toggle" type="checkbox" name="attr_symbolistSheet" value=1 style="display: none" />
+
 				<button type="action" class="toggle-button" name="act_backpack">Backpack</button>
 				<button type="action" class="toggle-button" name="act_equipment">Equipment</button>
 				<button type="action" class="toggle-button" name="act_magic">Magic</button>
+				<button type="action" class="toggle-button optional-aoc" name="act_aoc">Ace of Cards</button>
+				<button type="action" class="toggle-button optional-esper" name="act_esper">Esper</button>
+				<button type="action" class="toggle-button optional-floralist" name="act_floralist">Floralist</button>
+				<button type="action" class="toggle-button optional-gourmet" name="act_gourmet">Gourmet</button>
+				<button type="action" class="toggle-button optional-invoker" name="act_invoker">Invoker</button>
 			</div>
 			<div class="sheet-equipment">
 				<h1 class="tabs-title">Equipment</h1>
@@ -2805,61 +2860,61 @@
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_firstSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_firstSkillName" readonly />
+							Name <input type="text" name="attr_firstSkillName" />
 							Level <input type="number" name="attr_firstSkillLevel" value="0" />
 							<input type="hidden" name="attr_firstSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{firstSkillName}}} {{level=@{firstSkillLevel}}} {{desc=@{firstSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_firstSkillDescription" readonly></textarea>
+							Description <textarea name="attr_firstSkillDescription" ></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_secondSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_secondSkillName" readonly />
+							Name <input type="text" name="attr_secondSkillName" />
 							Level <input type="number" name="attr_secondSkillLevel" value="0" />
 							<input type="hidden" name="attr_secondSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{secondSkillName}}} {{level=@{secondSkillLevel}}} {{desc=@{secondSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_secondSkillDescription" readonly></textarea>
+							Description <textarea name="attr_secondSkillDescription" ></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_thirdSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_thirdSkillName" readonly />
+							Name <input type="text" name="attr_thirdSkillName" />
 							Level <input type="number" name="attr_thirdSkillLevel" value="0" />
 							<input type="hidden" name="attr_thirdSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{thirdSkillName}}} {{level=@{thirdSkillLevel}}} {{desc=@{thirdSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_thirdSkillDescription" readonly></textarea>
+							Description <textarea name="attr_thirdSkillDescription" ></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fourthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fourthSkillName" readonly />
+							Name <input type="text" name="attr_fourthSkillName" />
 							Level <input type="number" name="attr_fourthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fourthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fourthSkillName}}} {{level=@{fourthSkillLevel}}} {{desc=@{fourthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_fourthSkillDescription" readonly></textarea>
+							Description <textarea name="attr_fourthSkillDescription" ></textarea>
 						</div>
 					</div>
 					<div class="skill">
 						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_fifthSkillHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Name <input type="text" name="attr_fifthSkillName" readonly />
+							Name <input type="text" name="attr_fifthSkillName" />
 							Level <input type="number" name="attr_fifthSkillLevel" value="0" />
 							<input type="hidden" name="attr_fifthSkillBonus" value="" />
 							<button type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Class Skill}} {{genericType=@{className}}} {{name=@{fifthSkillName}}} {{level=@{fifthSkillLevel}}} {{desc=@{fifthSkillDescription}}}"></button>
 						</div>
 						<div class="sheet-hidden-content">
-							Description <textarea name="attr_fifthSkillDescription" readonly></textarea>
+							Description <textarea name="attr_fifthSkillDescription" ></textarea>
 						</div>
 					</div>
 				</div>

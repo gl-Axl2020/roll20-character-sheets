@@ -258,7 +258,16 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 .charsheet .sheet-classes,
 .charsheet .sheet-magic,
 .charsheet .sheet-journal,
-.charsheet .sheet-ahf,
+.charsheet .optional-aoc,
+.charsheet .optional-chanter,
+.charsheet .optional-dancer,
+.charsheet .optional-esper,
+.charsheet .optional-floralist,
+.charsheet .optional-gourmet,
+.charsheet .optional-invoker,
+.charsheet .optional-mutant,
+.charsheet .optional-pilot,
+.charsheet .optional-symbolist,
 .charsheet .sheet-rolls {
 	display: none;
 }
@@ -273,9 +282,32 @@ input[type="hidden"][value="Shield"].swap-toggle ~  button.swap-btn-shield {
 }
 
 /* Shows selected tab for lower tabs */
+input.aoc-sheet-toggle:checked ~ .optional-aoc,
+input.chanter-sheet-toggle:checked ~ .optional-chanter,
+input.dancer-sheet-toggle:checked ~ .optional-dancer,
+input.esper-sheet-toggle:checked ~ .optional-esper,
+input.floralist-sheet-toggle:checked ~ .optional-floralist,
+input.gourmet-sheet-toggle:checked ~ .optional-gourmet,
+input.invoker-sheet-toggle:checked ~ .optional-invoker,
+input.mutant-sheet-toggle:checked ~ .optional-mutant,
+input.pilot-sheet-toggle:checked ~ .optional-pilot,
+input.symbolist-sheet-toggle:checked ~ .optional-symbolist {
+	display: inline;
+}
+
 .charsheet .sheet-subtabstoggle[value="backpack"] ~ div.sheet-backpack,
 .charsheet .sheet-subtabstoggle[value="equipment"] ~ div.sheet-equipment,
-.charsheet .sheet-subtabstoggle[value="magic"] ~ div.sheet-magic {
+.charsheet .sheet-subtabstoggle[value="magic"] ~ div.sheet-magic,
+.charsheet .sheet-subtabstoggle[value="ace of cards"] ~ div.sheet-aoc,
+.charsheet .sheet-subtabstoggle[value="chanter"] ~ div.sheet-chanter,
+.charsheet .sheet-subtabstoggle[value="dancer"] ~ div.sheet-dancer,
+.charsheet .sheet-subtabstoggle[value="esper"] ~ div.sheet-esper,
+.charsheet .sheet-subtabstoggle[value="floralist"] ~ div.sheet-floralist,
+.charsheet .sheet-subtabstoggle[value="gourmet"] ~ div.sheet-gourmet,
+.charsheet .sheet-subtabstoggle[value="invoker"] ~ div.sheet-invoker,
+.charsheet .sheet-subtabstoggle[value="mutant"] ~ div.sheet-mutant,
+.charsheet .sheet-subtabstoggle[value="pilot"] ~ div.sheet-pilot,
+.charsheet .sheet-subtabstoggle[value="symbolist"] ~ div.sheet-symbolist {
 	display: block;
 }
 
