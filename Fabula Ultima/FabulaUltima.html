@@ -946,7 +946,7 @@
 				});
 
 				//console.log(values,attrs)
-				console.log(toggles);
+				//console.log(toggles);
 
 				setAttrs(attrs);
 				setAttrs(toggles);
@@ -1178,7 +1178,7 @@
     });
 
 	//Tabs Handler
-	const topButtonlist = ["character","classes", "combat","journal","rolls"];
+	const topButtonlist = ["character","classes","combat","journal","rolls"];
 	topButtonlist.forEach(button => {
 		on(`clicked:${button}`, function() {
 			setAttrs({
@@ -1188,7 +1188,11 @@
 	});
 
 	//Tabs Handler
-	const bottomButtonlist = ["equipment","magic","backpack"];
+	const bottomButtonlist =
+	[
+		"equipment","magic","backpack",
+		"aoc","chanter","dancer","esper","floralist","gourmet","invoker","mutant","pilot","symbolist"
+	];
 	bottomButtonlist.forEach(button => {
 		on(`clicked:${button}`, function() {
 			setAttrs({
@@ -2141,10 +2145,15 @@
 				<button type="action" class="toggle-button" name="act_equipment">Equipment</button>
 				<button type="action" class="toggle-button" name="act_magic">Magic</button>
 				<button type="action" class="toggle-button optional-aoc" name="act_aoc">Ace of Cards</button>
+				<button type="action" class="toggle-button optional-chanter" name="act_chanter">Chanter</button>
+				<button type="action" class="toggle-button optional-dancer" name="act_dancer">Dancer</button>
 				<button type="action" class="toggle-button optional-esper" name="act_esper">Esper</button>
 				<button type="action" class="toggle-button optional-floralist" name="act_floralist">Floralist</button>
 				<button type="action" class="toggle-button optional-gourmet" name="act_gourmet">Gourmet</button>
 				<button type="action" class="toggle-button optional-invoker" name="act_invoker">Invoker</button>
+				<button type="action" class="toggle-button optional-mutant" name="act_mutant">Mutant</button>
+				<button type="action" class="toggle-button optional-pilot" name="act_pilot">Pilot</button>
+				<button type="action" class="toggle-button optional-symbolist" name="act_symbolist">Symbolist</button>
 			</div>
 			<div class="sheet-equipment">
 				<h1 class="tabs-title">Equipment</h1>
@@ -2668,7 +2677,7 @@
 					</fieldset>
 				</div>
 				<div class="spells tab frame">
-					<label>Other Spells </label>
+					<label>Defensive/Other Spells </label>
 					<fieldset class="repeating_baseSpells">
 						<div>
 							<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
@@ -2780,6 +2789,146 @@
 							</div>
 							<div class="sheet-hidden-content">Effect: <textarea name="attr_ritualEffect"></textarea></div>
 						</fieldset>
+					</div>
+				</div>
+			</div>
+			<div class="sheet-aoc">
+				<h1 class="tabs-title">Deck Sets</h1>
+				<div class="column left">
+					<div style="display: flex;">
+						<div class="threequarter-width">
+							<!--Add Deck Resolution Here-->
+							<label>Possible Sets</label>
+							<table>
+								<tr>
+									<th class="aoc-header" >Effect</th>
+									<th class="aoc-header" >Set Requirements</th>
+								</tr>
+								<tr>
+									<td><strong>Magic Pair</strong></td>
+									<td><strong>2 cards</strong> of the <strong>same value</strong></td>
+								</tr>
+								<tr>
+									<td colspan="2" >You perform a free attack with a weapon you have equipped. If this attack deals damage, choose a suit among those of the resolved cards; all damage dealt by the attack becomes of the type matching that suit.></td>
+								</tr>
+							</table>
+						</div>
+						<div class="quarter-width">
+							<!--Add Deck Resolution Here-->
+							<label>Suit Elements</label>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="sheet-chanter">
+				<h1 class="tabs-title">Verses</h1>
+				<div class="full-width">
+					<!--Volume Rules-->
+					<table>
+						<tr>
+							<th class="chanter-header" >Volume</th>
+							<th class="chanter-header" >MP</th>
+							<th class="chanter-header" >Effects</th>
+						</tr>
+						<tr>
+							<td>Low</td>
+							<td>10</td>
+							<td>Yourself <strong>or</strong> another creature you can see who can hear you.</td>
+						</tr>
+						<tr>
+							<td>Medium</td>
+							<td>20</td>
+							<td>Every <strong>ally</strong> who can hear you.</td>
+						</tr>
+						<tr>
+							<td>High</td>
+							<td>30</td>
+							<td>Every <strong>enemy</strong> who can hear you.</td>
+						</tr>
+					</table>
+				</div>
+				<fieldset class="repeating_chantKey">
+					<div>
+						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_keyHide" checked /><span class="rightfloat"></span>
+						<div class="inline-display">
+							Key <input type="text" name="attr_keyName" />
+						</div>
+						<div class="sheet-hidden-flex inline-display">
+							Type <input class="small-width" type="text" name="attr_keyDamageType" />
+							Stat Effect <input class="small-width" type="text" name="attr_keyStatus" />
+							Attribute <input class="small-width" type="text" name="attr_keyAttribute" />
+							Recovery <input class="small-width" type="text" name="attr_keyRecovery" />
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<div class="sheet-dancer">
+				<h1 class="tabs-title">Dances</h1>
+				
+			</div>
+			<div class="sheet-esper">
+				<div class="column left">
+					<div style="display: flex;">
+						<div class="threequarter-width">
+							<!--Add Psychic Stuff-->
+							<label>Psychic Gifts</label>
+						</div>
+						<div class="quarter-width">
+							<!--Add Clock Logic and Automation Here-->
+							<label>Brainwave Clock</label>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="sheet-floralist">
+				<h1 class="tabs-title">Deck Sets</h1>
+				<div class="column left">
+					<div style="display: flex;">
+						<div class="threequarter-width">
+							<!--Add Deck Resolution Here-->
+							<label>Magiseed</label>
+						</div>
+						<div class="quarter-width">
+							<!--Add Clock Logic and Automation Here-->
+							<label>Growth Clock</label>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="sheet-gourmet">
+				<h1 class="tabs-title">Cookbook</h1>
+				<div class="column left">
+					<div style="display: flex;">
+						<div class="half-width">
+							<div class="ingredient frame">
+								<div class="inline-display">
+									<h2>Ingredients</h2>
+									<div class="bitterFood frame">
+										<label>Bitter</label>
+										<input type="checkbox" name="attr_ingredientBitter" />
+									</div>
+									<div class="saltyFood frame">
+										<label>Salty</label>
+										<input type="checkbox" name="attr_ingredientBitter" />
+									</div>
+									<div class="sourFood frame">
+										<label>Sour</label>
+										<input type="checkbox" name="attr_ingredientBitter" />
+									</div>
+								</div>
+								<br />
+								<div class="inline-display">
+									<div class="sweetFood frame">
+										<label>Sweet</label>
+										<input type="checkbox" name="attr_ingredientBitter" />
+									</div>
+									<div class="umamiFood frame">
+										<label>Umami</label>
+										<input type="checkbox" name="attr_ingredientBitter" />
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
