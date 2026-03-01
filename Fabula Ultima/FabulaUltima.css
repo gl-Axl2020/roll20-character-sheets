@@ -358,29 +358,7 @@ input.symbolist-sheet-toggle:checked ~ .optional-symbolist {
 	gap: 10px;
 }
 
-select[name="attr_firstBondEmotion1"],
-select[name="attr_firstBondEmotion2"],
-select[name="attr_firstBondEmotion3"],
-select[name="attr_secondBondEmotion1"],
-select[name="attr_secondBondEmotion2"],
-select[name="attr_secondBondEmotion3"],
-select[name="attr_thirdBondEmotion1"],
-select[name="attr_thirdBondEmotion2"],
-select[name="attr_thirdBondEmotion3"],
-select[name="attr_fourthBondEmotion1"],
-select[name="attr_fourthBondEmotion2"],
-select[name="attr_fourthBondEmotion3"],
-select[name="attr_fifthBondEmotion1"],
-select[name="attr_fifthBondEmotion2"],
-select[name="attr_fifthBondEmotion3"],
-select[name="attr_sixthBondEmotion1"],
-select[name="attr_sixthBondEmotion2"],
-select[name="attr_sixthBondEmotion3"] {
-	width: 94px;
-}
-
 /**** Optional Class Fields *****/
-/**** Chanter *****/
 table {
 	font-family: Arial, Helvetica, sans-serif;
 	border-collapse: collapse;
@@ -403,7 +381,26 @@ th {
 
 td.card-text-red { color: red; }
 
-tr.detail {
+td.gourmet-detail {
+	border-bottom: 2px inset #f3debd ;
+	border-top: 2px inset #f3debd;
+	border-collapse: collapse;
+	padding: 8px;
+}
+
+td.gourmet-detail-final {
+	border-bottom: 5px outset #f3debd;
+	border-top: 2px inset #f3debd;
+	border-collapse: collapse;
+	padding: 8px;
+}
+
+tr.gourmet-row {
+	border-left: 10px outset #f3debd;
+	border-right: 10px inset #f3debd;
+}
+
+tr.aoc-detail {
 	background-color: #ddd;
 }
 
@@ -418,6 +415,21 @@ th.aoc-header {
 
 th.chanter-header {
 	background-color: darkred;
+}
+
+th.gourmet-header {
+	border-top: 5px outset #f3debd;
+	text-align: center;
+	background-color: #8d4c24;
+}
+
+table input[type=text].header-text {
+	border: none;
+	border-bottom: 1px solid #2d4c45;
+	border-radius: 0;
+	background-color: lightgray;
+	width: 30%;
+	margin-left: 5px;
 }
 
 /**** FABULA POINT *****/
@@ -767,6 +779,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .full-width { width: 100% !important; }
 .w9p{ width: 9% !important; }
 .w23p{ width: 23% !important; }
+.w44p{ width: 44% !important; }
+.w60p{ width: 60% !important; }
 .w68p{ width: 68% !important; }
 .width150 { width: 150px !important; }
 .width220 { width: 220px !important; }

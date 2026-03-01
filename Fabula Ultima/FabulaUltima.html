@@ -2793,7 +2793,7 @@
 				</div>
 			</div>
 			<div class="sheet-aoc">
-				<h1 class="tabs-title">Deck Sets</h1>
+				<h1 class="tabs-title">Managing a Deck</h1>
 				<div class="column left">
 					<div style="display: flex;">
 						<div class="twothird-width">
@@ -2805,7 +2805,7 @@
 								<tr>
 									<th class="skill-context-header" colspan="3">All items below are available at SL 3 in Magic Cards...</th>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Forbidden Monarch</strong></td>
 									<td><strong>4 cards</strong> of the <strong>same value, none</strong> of which is a <strong>joker</strong> + <strong>1 joker</strong>; Must also have the <strong>Forbidden Rite</strong> Heroic Skill</td>
@@ -2816,7 +2816,7 @@
 										You deal damage 777 damage to every enemy you can see; the type of this damage is <strong>light</strong> if <strong>(the common value of the 4 cards)</strong> is <strong>even</strong>, or <strong>dark</strong> if that value is <strong>odd</strong>. <br /> <br />If there is a joker in your discard pile, the damage dealt by this effect ignores Immunities and Resistances.
 									</td>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Full Status</strong></td>
 									<td><strong>3 cards</strong> of the <strong>same value</strong> + <strong>2 cards</strong> of the <strong>same value</strong></td>
@@ -2830,7 +2830,7 @@
 								<tr>
 									<th class="skill-context-header" colspan="3">All items below are available at SL 2 in Magic Cards...</th>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Jackpot</strong></td>
 									<td><strong>4 cards</strong> of the <strong>same value, none</strong> of which is a <strong>joker</strong></td>
@@ -2841,7 +2841,7 @@
 										Any Player Character who has <strong>surrendered</strong> but is still narratively present on the scene regains consciousness (this does not cancel the effects of their <strong>Surrender</strong>); then, you and every ally you can see recover 777 Hit Points and 777 Mind Points.
 									</td>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Magic Flush</strong></td>
 									<td><strong>4 cards</strong> of <strong>consecutive values</strong> and of the <strong>same suit</strong></td>
@@ -2852,7 +2852,7 @@
 										You deal damage equal to <strong>(25 + the total value of the resolved cards)</strong> to every enemy you can see. The type of this damage matches the <strong>suit</strong> of the resolved cards. This effect deals 10 extra damage if you are <strong>level 20 or higher</strong>, or 20 extra damage if you are <strong>level 40 or higher</strong>.
 									</td>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Blinding Flush</strong></td>
 									<td><strong>4 cards</strong> of <strong>consecutive values</strong></td>
@@ -2863,7 +2863,7 @@
 										You deal damage equal to <strong>(15 + the total value of the resolved cards)</strong> to every enemy you can see. The type of this damage is <strong>light</strong> if the highest value among those cards is <strong>even</strong>, or <strong>dark</strong> if that value is <strong>odd</strong>. This effect deals 10 extra damage if you are <strong>level 20 or higher</strong>, or 20 extra damage if you are <strong>level 40 or higher</strong>.
 									</td>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Double Trouble</strong></td>
 									<td><strong>2 cards</strong> of the <strong>same value</strong> + <strong>2 cards</strong> of the <strong>same value</strong></td>
@@ -2877,7 +2877,7 @@
 								<tr>
 									<th class="skill-context-header" colspan="3">All items below are available at SL 1 in Magic Cards...</th>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Triple Support</strong></td>
 									<td><strong>3 cards</strong> of the <strong>same value</strong></td>
@@ -2888,7 +2888,7 @@
 										You and every ally you can see recover an amount of Hit Points equal to <strong>(the total value of the resolved cards, multiplied by 3)</strong>.
 									</td>
 								</tr>
-								<tr class="detail">
+								<tr class="aoc-detail">
 									<td></td>
 									<td><strong>Magic Pair</strong></td>
 									<td><strong>2 cards</strong> of the <strong>same value</strong></td>
@@ -2903,28 +2903,28 @@
 						</div>
 						<div class="gap-width"></div>
 						<div class="quarter-width">
-                            <table>
-                                <tr>
-                                    <th class="aoc-header">Suit</th>
-                                    <th class="aoc-header">Damage Type</th>
-                                </tr>
-                                <tr>
+							<table>
+								<tr>
+									<th class="aoc-header">Suit</th>
+									<th class="aoc-header">Damage Type</th>
+								</tr>
+								<tr>
 									<td class="card-text-red">♥</td>
-                                    <td>Fire</td>
-                                </tr>
-                                <tr>
+									<td>Fire</td>
+								</tr>
+								<tr>
 									<td class="card-text-red">♦</td>
-                                    <td>Air</td>
-                                </tr>
-                                <tr>
+									<td>Air</td>
+								</tr>
+								<tr>
 									<td>♣</td>
-                                    <td>Earth</td>
-                                </tr>
-                                <tr>
+									<td>Earth</td>
+								</tr>
+								<tr>
 									<td>♠</td>
-                                    <td>Ice</td>
-                                </tr>
-                            </table>
+									<td>Ice</td>
+								</tr>
+							</table>
 						</div>
 					</div>
 				</div>
@@ -3007,38 +3007,124 @@
 			<div class="sheet-gourmet">
 				<h1 class="tabs-title">Cookbook</h1>
 				<div class="column left">
-					<div style="display: flex;">
-						<div class="half-width">
-							<div class="ingredient frame">
-								<div class="inline-display">
-									<h2>Ingredients</h2>
-									<div class="bitterFood frame">
+                    <div style="display: flex;">
+						<div class="w60p">
+							<table>
+								<tr class="gourmet-row">
+									<th class="gourmet-header">Ingredients</th>
+									<th class="gourmet-header">You may carry up to: <input type="text" class="header-text" name="attr_ingredientMax" /></th>
+								</tr>
+							</table>
+							<div class="inline-display" >
+								<div class="bitterFood frame">
+									<div class="inline-display">
 										<label>Bitter</label>
-										<input type="checkbox" name="attr_ingredientBitter" />
+										<input type="text" class="w23p" style="background-color: #efefef;" name="attr_bitterAmount" />
 									</div>
-									<div class="saltyFood frame">
-										<label>Salty</label>
-										<input type="checkbox" name="attr_ingredientBitter" />
-									</div>
-									<div class="sourFood frame">
-										<label>Sour</label>
-										<input type="checkbox" name="attr_ingredientBitter" />
-									</div>
+									<textarea name="attr_bitterIngredients"></textarea>
 								</div>
-								<br />
-								<div class="inline-display">
-									<div class="sweetFood frame">
+								<div class="saltyFood frame">
+									<div class="inline-display">
+										<label>Salty</label>
+										<input type="text" class="w23p" style="background-color: #efefef;" name="attr_saltyAmount" />
+									</div>
+									<textarea name="attr_saltyIngredients"></textarea>
+								</div>
+								<div class="sourFood frame">
+									<div class="inline-display">
+										<label>Sour</label>
+										<input type="text" class="w23p" style="background-color: #efefef;" name="attr_sourAmount" />
+									</div>
+									<textarea name="attr_sourIngredients"></textarea>
+								</div>
+							</div>
+							<br />
+							<div class="inline-display">
+								<div class="sweetFood frame">
+									<div class="inline-display">
 										<label>Sweet</label>
-										<input type="checkbox" name="attr_ingredientBitter" />
+										<input type="text" class="w23p" style="background-color: #efefef;" name="attr_sweetAmount" />
 									</div>
-									<div class="umamiFood frame">
+									<textarea name="attr_sweetIngredients"></textarea>
+								</div>
+								<div class="umamiFood frame">
+									<div class="inline-display">
 										<label>Umami</label>
-										<input type="checkbox" name="attr_ingredientBitter" />
+										<input type="text" class="w23p" style="background-color: #efefef;" name="attr_umamiAmount" />
 									</div>
+									<textarea name="attr_umamiIngredients"></textarea>
 								</div>
 							</div>
 						</div>
-					</div>
+                        <div class="gap-width"></div>
+                        <div class="w44p">
+							<table>
+								<tr class="gourmet-row">
+									<th class="gourmet-header" colspan="2">Combinations and Effects</th>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Bitter + Bitter</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_bitterBitter" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Bitter + Salty</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_bitterSalty" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Bitter + Sour</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_bitterSour" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Bitter + Sweet</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_bitterSweet" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Bitter + Umami</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_bitterUmami" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Salty + Salty</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_saltySalty" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Salty + Sour</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_saltySour" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Salty + Sweet</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_saltySweet" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Salty + Umami</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_saltyUmami" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Sour + Sour</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_sourSour" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Sour + Sweet</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_sourSweet" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Sour + Umami</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_sourUmami" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Sweet + Sweet</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_sweetSweet" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Sweet + Umami</strong></td>
+									<td class="gourmet-detail"><input type="text" name="attr_sweetUmami" /></td>
+								</tr>
+								<tr class="gourmet-row">
+									<td class="gourmet-detail"><strong>Umami + Umami</strong></td>
+									<td class="gourmet-detail-final"><input type="text" name="attr_umamiUmami" /></td>
+								</tr>
+							</table>
+                        </div>
+                    </div>
 				</div>
 			</div>
 		</div>
