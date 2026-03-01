@@ -2935,9 +2935,9 @@
 					<!--Volume Rules-->
 					<table>
 						<tr>
-							<th class="chanter-header" >Volume</th>
-							<th class="chanter-header" >MP</th>
-							<th class="chanter-header" >Effects</th>
+							<th class="chanter-header">Volume</th>
+							<th class="chanter-header">MP</th>
+							<th class="chanter-header">Effects</th>
 						</tr>
 						<tr>
 							<td>Low</td>
@@ -2956,17 +2956,45 @@
 						</tr>
 					</table>
 				</div>
+				<!--Key Selection-->
+				<table>
+					<tr>
+						<th class="chanter-header">Key</th>
+						<th class="chanter-header"></th>
+						<th class="chanter-header"></th>
+						<th class="chanter-header">Type</th>
+						<th class="chanter-header"></th>
+						<th class="chanter-header"></th>
+						<th class="chanter-header">Status Effect</th>
+						<th class="chanter-header">Attribute</th>
+						<th class="chanter-header">Recovery</th>
+					</tr>
+				</table>
 				<fieldset class="repeating_chantKey">
 					<div>
-						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_keyHide" checked /><span class="rightfloat"></span>
 						<div class="inline-display">
-							Key <input type="text" name="attr_keyName" />
+							<input class="w9p" type="text" name="attr_keyName" />
+							<input class="w9p" type="text" name="attr_keyDamageType" />
+							<input class="w9p" type="text" name="attr_keyStatus" />
+							<input class="w9p" type="text" name="attr_keyAttribute" />
+							<input class="w9p" style="margin-right: 90px" type="text" name="attr_keyRecovery" />
 						</div>
-						<div class="sheet-hidden-flex inline-display">
-							Type <input class="small-width" type="text" name="attr_keyDamageType" />
-							Stat Effect <input class="small-width" type="text" name="attr_keyStatus" />
-							Attribute <input class="small-width" type="text" name="attr_keyAttribute" />
-							Recovery <input class="small-width" type="text" name="attr_keyRecovery" />
+					</div>
+				</fieldset>
+				<!--Tone Selection-->
+				<table>
+					<tr>
+						<th class="chanter-header">Tone</th>
+					</tr>
+				</table>
+				<fieldset class="repeating_chantTone">
+					<div>
+						<input type="checkbox" class="sheet-arrow rightfloat" name="attr_keyHide" checked /><span class="rightfloat"></span>
+						<div class="inline-display" style="background-color: #fde4d9;">
+							<input class="half-width" style="background-color: #fde4d9;" type="text" placeholder="Name" name="attr_toneName" />
+						</div>
+						<div class="sheet-hidden-flex">
+							<textarea name="attr_toneDescription"></textarea>
 						</div>
 					</div>
 				</fieldset>
