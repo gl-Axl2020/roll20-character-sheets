@@ -417,6 +417,11 @@ th.chanter-header {
 	background-color: darkred;
 }
 
+th.chanter-subheader {
+	background-color: palevioletred;
+	font-style: italic;
+}
+
 th.gourmet-header {
 	border-top: 5px outset #f3debd;
 	text-align: center;
