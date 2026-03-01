@@ -388,12 +388,10 @@ table {
 }
 
 td, th {
-	border: 1px solid #ddd;
+	border-bottom: 1px #ddd;
+	border-top: 1px #ddd;
+	border-collapse: collapse;
 	padding: 8px;
-}
-
-tr:hover {
-	background-color: #ddd;
 }
 
 th {
@@ -401,6 +399,17 @@ th {
 	padding-bottom: 12px;
 	text-align: left;
 	color: white;
+}
+
+td.card-text-red { color: red; }
+
+tr.detail {
+	background-color: #ddd;
+}
+
+th.skill-context-header {
+	background-color: #333333;
+	font-style: italic;
 }
 
 th.aoc-header {
@@ -750,8 +759,10 @@ input[value="no-offhand"] ~ .empty-offhand {
 /*** Multi-use Classes ***/
 .small-width { width: 45px !important; }
 .medium-width { width: 50px !important; }
+.gap-width { width: 5% !important}
 .quarter-width { width: 25% !important; }
 .third-width { width: 33% !important; }
+.twothird-width { width: 66% !important; }
 .threequarter-width { width: 75% !important; }
 .full-width { width: 100% !important; }
 .w9p{ width: 9% !important; }
