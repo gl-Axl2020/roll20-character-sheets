@@ -216,13 +216,20 @@
 		});
 	});
 
-	on('change:repeating_charclasses:className', function() {
+	on('change:repeating_charclasses:className', function(eventInfo) {
 		// Skill Description Update
 		getSectionIDs("charClasses", function(idArray) {
 			var attributesToGet = [];
+
+			// We have to reiterate over the IDs to find the correct class to update.
 			idArray.forEach(id => {
-				attributesToGet.push(`repeating_charClasses_${id}_className`);
+				var classChange = `repeating_charClasses_${id}_className`;
+				if (classChange.toLowerCase() == eventInfo.sourceAttribute)
+				{
+					attributesToGet.push(classChange);
+				}
 			});
+
 			getAttrs(attributesToGet, function(values) {
 				// Temporary variable for skill names, descriptions, and bonuses
 				const attrs = {};
