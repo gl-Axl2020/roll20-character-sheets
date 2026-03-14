@@ -656,7 +656,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack .sheet-template-nameplate,
 .sheet-rolltemplate-Magic .sheet-template-nameplate,
 .sheet-rolltemplate-Checks .sheet-template-nameplate,
-.sheet-rolltemplate-Generic .sheet-template-nameplate {
+.sheet-rolltemplate-Generic .sheet-template-nameplate,
+.sheet-rolltemplate-Gourmet .sheet-template-nameplate {
 	background-color: white;
 	border: 2px solid #9CACA4;
 	border-bottom: 1px dotted #9CACA4;
@@ -667,7 +668,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack .sheet-frame,
 .sheet-rolltemplate-Magic .sheet-frame,
 .sheet-rolltemplate-Checks .sheet-frame,
-.sheet-rolltemplate-Generic .sheet-frame {
+.sheet-rolltemplate-Generic .sheet-frame,
+.sheet-rolltemplate-Gourmet .sheet-frame {
 	border: 2px solid #9caca4;
 	border-top: 0;
 	border-radius: 0 0 20px 20px;
@@ -682,7 +684,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack .sheet-text-center,
 .sheet-rolltemplate-Magic .sheet-text-center,
 .sheet-rolltemplate-Checks .sheet-text-center,
-.sheet-rolltemplate-Generic .sheet-text-center {
+.sheet-rolltemplate-Generic .sheet-text-center,
+.sheet-rolltemplate-Gourmet .sheet-text-center {
 	text-align: center;
 }
 
@@ -697,7 +700,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack h2,
 .sheet-rolltemplate-Magic h2,
 .sheet-rolltemplate-Checks h2,
-.sheet-rolltemplate-Generic h2 {
+.sheet-rolltemplate-Generic h2,
+.sheet-rolltemplate-Gourmet h2 {
 	line-height: normal !important;
 	font-size: 16px !important;
 	color: #4d4c45;
@@ -706,7 +710,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack h3,
 .sheet-rolltemplate-Magic h3,
 .sheet-rolltemplate-Checks h3,
-.sheet-rolltemplate-Generic h3 {
+.sheet-rolltemplate-Generic h3,
+.sheet-rolltemplate-Gourmet h3 {
 	line-height: normal !important;
 	margin-top: 15px;
 	font-size: 16px !important;
@@ -716,7 +721,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack h4,
 .sheet-rolltemplate-Magic h4,
 .sheet-rolltemplate-Checks h4,
-.sheet-rolltemplate-Generic h4 {
+.sheet-rolltemplate-Generic h4,
+.sheet-rolltemplate-Gourmet h4 {
 	line-height: normal !important;
 	font-weight: normal !important;
 	font-size: 14px !important;
@@ -726,7 +732,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack h5,
 .sheet-rolltemplate-Magic h5,
 .sheet-rolltemplate-Checks h5,
-.sheet-rolltemplate-Generic h5 {
+.sheet-rolltemplate-Generic h5,
+.sheet-rolltemplate-Gourmet h5 {
 	line-height: normal !important;
 	font-weight: normal !important;
 	font-size: 14px !important;
@@ -736,7 +743,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack h6,
 .sheet-rolltemplate-Magic h6,
 .sheet-rolltemplate-Checks h6,
-.sheet-rolltemplate-Generic h6 {
+.sheet-rolltemplate-Generic h6,
+.sheet-rolltemplate-Gourmet h6 {
 	font-weight: normal !important;
 	font-size: 12px !important;
 	color: #777777;
@@ -769,7 +777,8 @@ input[value="no-offhand"] ~ .empty-offhand {
 .sheet-rolltemplate-Attack span.sheet-gray-text,
 .sheet-rolltemplate-Magic span.sheet-gray-text,
 .sheet-rolltemplate-Checks span.sheet-gray-text,
-.sheet-rolltemplate-Generic span.sheet-gray-text {
+.sheet-rolltemplate-Generic span.sheet-gray-text,
+.sheet-rolltemplate-Gourmet span.sheet-gray-text {
 	color: #777777;
 }
 

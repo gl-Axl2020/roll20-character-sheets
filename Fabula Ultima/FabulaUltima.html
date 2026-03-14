@@ -1515,6 +1515,94 @@
 		{{/effect}}
 	</div>
 </rolltemplate>
+<rolltemplate class="sheet-rolltemplate-Gourmet">
+	<div class="sheet-template-nameplate">
+		<h6 class="sheet-text-center"><strong>{{charName}}</strong></h6>
+	</div>
+	<div class="sheet-template-container sheet-frame">
+		<div class="sheet-template-header">
+			<h2>**Delicacy Effect**</h2>
+		</div>
+		<hr />
+		<div class="Attack">
+			**Roll:** {{#dice1}}<span class="sheet-gray-text">**{{/dice1}}{{dice1}}{{#dice1}}**</span>{{/dice1}}
+		</div>
+		<hr />
+		<div class="description"><u>**Effect**</u></div>
+
+		{{#rollTotal() dice1 1}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets recovers from the **(choose one: dazed; enraged; poisoned; shaken; slow; weak)** status effect.
+		</div>
+		{{/rollTotal() dice1 1}}
+
+		{{#rollTotal() dice1 2}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets suffers the **(choose one: dazed; shaken; slow; weak)** status effect.
+		</div>
+		{{/rollTotal() dice1 2}}
+
+		{{#rollTotal() dice1 3}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets recovers 40 Hit Points. This amount increases to 50 if you are **level 30 or higher**.
+		</div>
+		{{/rollTotal() dice1 3}}
+
+		{{#rollTotal() dice1 4}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets recovers 40 Mind Points. This amount increases to 50 if you are **level 30 or higher**.
+		</div>
+		{{/rollTotal() dice1 4}}
+
+		{{#rollTotal() dice1 5}}
+		<div class="sheet-gourmet-notes">
+			This **delicacy** deals 20 **(choose one: air; bolt; earth; fire; ice; poison)** damage to each of its targets. This amount increases to 30 damage if you are **level 30 or higher**.
+		</div>
+		{{/rollTotal() dice1 5}}
+
+		{{#rollTotal() dice1 6}}
+		<div class="sheet-gourmet-notes">
+			Until the end of your next turn, every source that deals **(choose one: air; bolt; earth; fire; ice; poison)** damage deals 5 extra damage to each of this **delicacy’s** targets.
+		</div>
+		{{/rollTotal() dice1 6}}
+
+		{{#rollTotal() dice1 7}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets cannot perform the **Guard** action during their next turn.
+		</div>
+		{{/rollTotal() dice1 7}}
+
+		{{#rollTotal() dice1 8}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets cannot perform the **Spell** action during their next turn.
+		</div>
+		{{/rollTotal() dice1 8}}
+
+		{{#rollTotal() dice1 9}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets cannot perform the **Skill** action during their next turn.
+		</div>
+		{{/rollTotal() dice1 9}}
+
+		{{#rollTotal() dice1 10}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets gains Resistance to **(choose one: air; bolt; earth; fire; ice; poison)** damage until the end of your next turn.
+		</div>
+		{{/rollTotal() dice1 10}}
+
+		{{#rollTotal() dice1 11}}
+		<div class="sheet-gourmet-notes">
+			Each of this **delicacy’s** targets treats their **(choose one: Dexterity; Insight; Might; Willpower)** as if it were one die size higher (up to a maximum of **d12**) until the end of your next turn.
+		</div>
+		{{/rollTotal() dice1 11}}
+
+		{{#rollTotal() dice1 12}}
+		<div class="sheet-gourmet-notes">
+			During the next turn of each of this **delicacy’s** targets, all damage they deal becomes **(choose one: air; bolt; earth; fire; ice; poison)** and its type cannot change.
+		</div>
+		{{/rollTotal() dice1 12}}
+	</div>
+</rolltemplate>
 <div>
 	<input type="hidden" class="sheet-tabstoggle" name="attr_sheetTab" value="character" />
 	<div class="name inline-display">
@@ -3094,7 +3182,8 @@
                         <div class="w44p">
 							<table>
 								<tr class="gourmet-row">
-									<th class="gourmet-header" colspan="2">Combinations and Effects</th>
+									<th class="gourmet-header" >Combinations and Effects</th>
+									<th class="gourmet-header" ><button type="roll" value="&{template:Gourmet} [[ [[d12]][d12] ]] {{charName=@{character_name}}} {{dice1=$[[0]]}} ">Discover New Meal?</button></th>
 								</tr>
 								<tr class="gourmet-row">
 									<td class="gourmet-detail"><strong>Bitter + Bitter</strong></td>
