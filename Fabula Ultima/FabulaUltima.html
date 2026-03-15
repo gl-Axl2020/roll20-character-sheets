@@ -234,21 +234,6 @@
 				// Temporary variable for skill names, descriptions, and bonuses
 				const attrs = {};
 
-				// Temp variable for sheet toggles
-				const toggles =
-				{
-					aocSheet: 0,
-					chanterSheet: 0,
-					dancerSheet: 0,
-					esperSheet: 0,
-					floralistSheet: 0,
-					gourmetSheet: 0,
-					invokerSheet: 0,
-					mutantSheet: 0,
-					pilotSheet: 0,
-					symbolistSheet: 0
-				};
-
 				// We have to reiterate over the IDs to set the correct fields.
 				idArray.forEach(id => {
 					let classRow = 'repeating_charClasses_' + id;
@@ -638,8 +623,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Vibrato';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After you sing a verse with low or medium volume, you may perform a free attack with a weapon you have equipped; treat your High Roll (HR) as 0 when calculating damage dealt by this attack.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`chanterSheet`] = 1;
 					}
 					else if (className == "Commander") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
@@ -688,8 +671,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Wardancer';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After you perform a dance, your attacks with brawling, dagger, flail, sword, and thrown weapons deal (SL) extra damage until the start of your next turn. If you have an arcane weapon equipped, offensive spells you cast also deal (SL) extra damage until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`dancerSheet`] = 1;
 					}
 					else if (className == "Symbolist") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
@@ -714,8 +695,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Symbolism';
 						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn two symbols (see next page). You may have up to (SL + 1) symbols active at the same time; if you create more while at your limit, you must first choose and destroy some of your previous symbols. You may perform the Inventory action and spend 2 Inventory Points to create a symbol you have learned and choose one option: apply that symbol to yourself; or apply that symbol to an ally you can see; or perform a free attack with a weapon you have equipped. This attack deals no damage, but you apply a copy of the chosen symbol to each enemy hit by the attack (each copy counts as a separate symbol towards your limit or (SL + 1) active symbols).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`symbolistSheet`] = 1;
 					}
 					// Techno Fantasy Atlas Content
 					else if (className == "Esper") {
@@ -741,8 +720,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Psychokinesis';
 						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check, you may replace one of the Attribute dice with Willpower (such as (DEX + WLP) for a shortbow). Additionally, your melee attacks with weapons belonging to the arcane or sword Categories may target flying creatures.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`esperSheet`] = 1;
 					}
 					else if (className == "Mutant") {
 						attrs[`${classRow}_classBonus`] = '+5 HP';
@@ -767,8 +744,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Theriomorphosis';
 						attrs[`${classRow}_fifthSkillDescription`] = 'Each time you acquire this Skill, you learn a therioform (see next page). \n\nYou may use an action and spend one third of your current Hit Points (rounded down) to manifest the effects of up to two therioforms from those you have learned. The details of this transformation are explained on the next page.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`mutantSheet`] = 1;
 					}
 					else if (className == "Pilot") {
 						attrs[`${classRow}_classBonus`] = '+5 HP; Gain the ability to equip martial melee weapons and martial ranged weapons.';
@@ -793,8 +768,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Strong Grip';
 						attrs[`${classRow}_fifthSkillDescription`] = 'When you perform an Accuracy Check with a weapon module, you may replace one of the Attributes with Might (such as (MIG + WLP) for an arcane module).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`pilotSheet`] = 1;
 					}
 					// Natural Fantasy Atlas Content
 					else if (className == "Floralist") {
@@ -820,8 +793,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Verdant Sway';
 						attrs[`${classRow}_fifthSkillDescription`] = 'You gain the ability to perform Rituals of the Ritualism discipline; additionally, you may use Ritualism to create, animate, and/or control vegetation, pollen, spores, and toxins (but you cannot create nor control plant-Species NPCs this way).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`floralistSheet`] = 1;
 					}
 					else if (className == "Gourmet") {
 						attrs[`${classRow}_classBonus`] = '+2 IP; May start Projects to create unique foods and drinks. They are always consumable and their area is based on the number and type of creatures you need to nourish.';
@@ -846,8 +817,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Traveling Cook';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After each travel roll, if you acquired the Cooking Skill, you gain (SL × 2) ingredients.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`gourmetSheet`] = 1;
 					}
 					else if (className == "Invoker") {
 						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
@@ -872,8 +841,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Wellspring Expansion';
 						attrs[`${classRow}_fifthSkillDescription`] = 'As long as you have a weapon belonging to the arcane, bow, brawling, flail, sword, or thrown Category equipped, your “blast” invocations deal (SL) extra damage, and the extra damage granted by your “hex” invocations is increased by (SL).';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`invokerSheet`] = 1;
 					}
 					else if (className == "Merchant") {
 						attrs[`${classRow}_classBonus`] = '+2 IP';
@@ -923,8 +890,6 @@
 						attrs[`${classRow}_fifthSkillName`] = 'Trap Card';
 						attrs[`${classRow}_fifthSkillDescription`] = 'After an enemy you can see resolves an Attack, Objective, Skill, or Spell action, you may discard up to (SL + 1) cards that are jokers or whose suit corresponds to a damage type based on the enemy action: ice (Attack), fire (Objective), earth (Skill), or air (Spell). If you do, draw that many cards; then you may perform the Spell action for free, casting a spell with a total Mind Point cost equal to or lower than (SL × 5) (you must still pay its MP cost) and you cannot use this Skill again until the start of your next turn.';
 						attrs[`${classRow}_fifthSkillBonus`] = '';
-
-						toggles[`aocSheet`] = 1;
 					}
 					else if (className == "Necromancer") {
 						attrs[`${classRow}_classBonus`] = '+5 HP or +5 MP, your choice.';
@@ -953,10 +918,8 @@
 				});
 
 				//console.log(values,attrs)
-				//console.log(toggles);
 
 				setAttrs(attrs);
-				setAttrs(toggles);
 			});
 		});
 	});
@@ -1027,6 +990,65 @@
 						addedMagicDefense: stats.magicDef
 					});
 				});
+			});
+		});
+		// Optional Sheet Changes
+		getSectionIDs("charClasses", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				attributesToGet.push(`repeating_charClasses_${id}_className`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				// Temp variable for sheet toggles
+				const toggles =
+				{
+					aocSheet: 0,
+					chanterSheet: 0,
+					dancerSheet: 0,
+					esperSheet: 0,
+					floralistSheet: 0,
+					gourmetSheet: 0,
+					invokerSheet: 0,
+					mutantSheet: 0,
+					pilotSheet: 0,
+					symbolistSheet: 0
+				};
+
+				for (let value of Object.values(values)){
+					switch(value){
+						case "Ace-of-Cards":
+							toggles.aocSheet = 1;
+							break;
+						case "Chanter":
+							toggles.chanterSheet = 1;
+							break;
+						case "Dancer":
+							toggles.dancerSheet = 1;
+							break;
+						case "Esper":
+							toggles.esperSheet = 1;
+							break;
+						case "Floralist":
+							toggles.floralistSheet = 1;
+							break;
+						case "Gourmet":
+							toggles.gourmetSheet = 1;
+							break;
+						case "Invoker":
+							toggles.invokerSheet = 1;
+							break;
+						case "Mutant":
+							toggles.mutantSheet = 1;
+							break;
+						case "Pilot":
+							toggles.pilotSheet = 1;
+							break;
+						case "Symbolist":
+							toggles.symbolistSheet = 1;
+							break;
+					}
+				}
+				setAttrs(toggles);
 			});
 		});
 	});
@@ -3255,6 +3277,225 @@
 							</table>
                         </div>
                     </div>
+				</div>
+			</div>
+			<div class="sheet-pilot">
+				<div class="inline-display">
+					<div class="twothird-width">
+						<div class="charPilotWeapon frame">
+							<label>Weapon Module(s)</label>
+                            <div class="inline-display">
+                                <div class="weapon half-width">
+                                    <label>Main Hand</label>
+                                    <input type="hidden" name="attr_pMainWeaponAttr1Name" value="DEX" />
+                                    <input type="hidden" name="attr_pMainWeaponAttr2Name" value="MIG" />
+                                    <input type="checkbox" class="sheet-arrow rightfloat" name="attr_pMainWeaponHide" checked /><span class="rightfloat"></span>
+                                    <div class="inline-display">
+                                        Name <input type="text" name="attr_pMainWeaponName" value="" />
+                                        <button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{pMainWeaponName}}} {{weaponCategory=@{pMainWeaponCategory}}} {{weaponRange=@{pMainWeaponRange}}} {{weaponGrip=@{pMainWeaponGrip}}} {{weaponMartial=@{pMainWeaponMartial}}} {{attack=[@{pMainWeaponAttr1Name} + @{pMainWeaponAttr2Name}] + @{pMainWeaponAccuracy}}} {{weaponDamage=@{pMainWeaponDamage}}} {{damageType=@{pMainWeaponDamageType}}} {{desc=@{pMainWeaponDescription}}}">Share</button>
+                                    </div>
+                                    <div class="sheet-hidden-flex" style="margin-left: 5px">
+                                        <select name="attr_pMainWeaponOptions">
+                                            <option value="" selected="selected">---Select---</option>
+                                            <option value="Custom-Weapon-Module">&nbsp;Custom</option>
+                                        </select>
+                                    </div>
+                                    <div class="sheet-hidden-flex" style="margin-left: 5px">
+                                        <span class="sheet-gray-text">PROP: </span>
+                                        <input class="subfield" type="text" name="attr_pMainWeaponProperties" placeholder="Category; Grip; Range; Non-Martial / Martial">
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Accuracy</h6>
+                                        <div class="inline-display">
+                                            <select class="third-width" name="attr_pMainWeaponFirstAttribute" value="@{hiddenCurrentMight}">
+                                                <option value="@{hiddenCurrentDexterity}" selected>DEX</option>
+                                                <option value="@{hiddenCurrentInsight}">INS</option>
+                                                <option value="@{hiddenCurrentMight}">MIG</option>
+                                                <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                            </select>
+                                            +
+                                            <select class="third-width" name="attr_pMainWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
+                                                <option value="@{hiddenCurrentDexterity}">DEX</option>
+                                                <option value="@{hiddenCurrentInsight}">INS</option>
+                                                <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+                                                <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                            </select>
+                                            +
+                                            <input type="number" name="attr_pMainWeaponAccuracy" value="0" />
+                                        </div>
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Damage</h6>
+                                        <div class="inline-display">
+                                            [ HR ] + <input type="number" name="attr_pMainWeaponDamage" value="0" />
+                                            <select style="width: 45%" name="attr_pMainWeaponDamageType">
+                                                <option value="Physical" selected="selected">Physical</option>
+                                                <option value="Air">Air</option>
+                                                <option value="Bolt">Bolt</option>
+                                                <option value="Dark">Dark</option>
+                                                <option value="Earth">Earth</option>
+                                                <option value="Fire">Fire</option>
+                                                <option value="Ice">Ice</option>
+                                                <option value="Light">Light</option>
+                                                <option value="Poison">Poison</option>
+                                                <option value="Typeless">Typeless</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Description</h6>
+                                        <textarea name="attr_pMainWeaponDescription"></textarea>
+                                    </div>
+                                </div>
+                                <div class="gap-width"></div>
+                                <div class="weapon half-width">
+                                    <label>Off-Hand</label>
+                                    <input type="hidden" name="attr_pOffWeaponAttr1Name" value="DEX" />
+                                    <input type="hidden" name="attr_pOffWeaponAttr2Name" value="MIG" />
+                                    <input type="checkbox" class="sheet-arrow rightfloat" name="attr_pOffWeaponHide" checked /><span class="rightfloat"></span>
+                                    <div class="inline-display">
+                                        Name <input type="text" name="attr_pOffWeaponName" value="" />
+                                        <button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{pOffWeaponName}}} {{weaponCategory=@{pOffWeaponCategory}}} {{weaponRange=@{pOffWeaponRange}}} {{weaponGrip=@{pOffWeaponGrip}}} {{weaponMartial=@{pOffWeaponMartial}}} {{attack=[@{pOffWeaponAttr1Name} + @{pOffWeaponAttr2Name}] + @{pOffWeaponAccuracy}}} {{weaponDamage=@{pOffWeaponDamage}}} {{damageType=@{pOffWeaponDamageType}}} {{desc=@{pOffWeaponDescription}}}">Share</button>
+                                    </div>
+                                    <div class="sheet-hidden-flex" style="margin-left: 5px">
+                                        <select name="attr_pOffWeaponOptions">
+                                            <option value="" selected="selected">---Select---</option>
+                                            <option value="Custom-Weapon-Module">&nbsp;Custom</option>
+                                        </select>
+                                    </div>
+                                    <div class="sheet-hidden-flex" style="margin-left: 5px">
+                                        <span class="sheet-gray-text">PROP: </span>
+                                        <input class="subfield" type="text" name="attr_pOffWeaponProperties" placeholder="Category; Grip; Range; Non-Martial / Martial">
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Accuracy</h6>
+                                        <div class="inline-display">
+                                            <select class="third-width" name="attr_pOffWeaponFirstAttribute" value="@{hiddenCurrentMight}">
+                                                <option value="@{hiddenCurrentDexterity}" selected>DEX</option>
+                                                <option value="@{hiddenCurrentInsight}">INS</option>
+                                                <option value="@{hiddenCurrentMight}">MIG</option>
+                                                <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                            </select>
+                                            +
+                                            <select class="third-width" name="attr_pOffWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
+                                                <option value="@{hiddenCurrentDexterity}">DEX</option>
+                                                <option value="@{hiddenCurrentInsight}">INS</option>
+                                                <option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+                                                <option value="@{hiddenCurrentWillpower}">WLP</option>
+                                            </select>
+                                            +
+                                            <input type="number" name="attr_pMainWeaponAccuracy" value="0" />
+                                        </div>
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Damage</h6>
+                                        <div class="inline-display">
+                                            [ HR ] + <input type="number" name="attr_pOffWeaponDamage" value="0" />
+                                            <select style="width: 45%" name="attr_pOffWeaponDamageType">
+                                                <option value="Physical" selected="selected">Physical</option>
+                                                <option value="Air">Air</option>
+                                                <option value="Bolt">Bolt</option>
+                                                <option value="Dark">Dark</option>
+                                                <option value="Earth">Earth</option>
+                                                <option value="Fire">Fire</option>
+                                                <option value="Ice">Ice</option>
+                                                <option value="Light">Light</option>
+                                                <option value="Poison">Poison</option>
+                                                <option value="Typeless">Typeless</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="sheet-hidden-content" style="margin-left: 5px">
+                                        <hr />
+                                        <h6>Description</h6>
+                                        <textarea name="attr_pOffWeaponDescription"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+					</div>
+					<div class="gap-width"></div>
+					<div class="third-width">
+						<div class="charPilotArmor frame">
+							<label>Armor Module(s)</label>
+							<div>
+								<fieldset class="repeating_pilotArmor">
+									<input type="hidden" class="equippedflag" name="attr_pArmorEquipped">
+									<div class="items">
+										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_armorHide" checked /><span class="rightfloat"></span>
+										<div class="inline-display">
+											<input class="equipped" type="checkbox" name="attr_pArmorEquipped" value="1" />
+											<span class="sheet-gray-text"> Equipped?</span>
+											<input class="name" style="margin-right: 15px" type="text" name="attr_pArmorName" placeholder="Name">
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<select name="attr_pArmorOptions">
+												<option value="" selected="selected">---Select---</option>
+												<option value="Flexible">&nbsp;Flexible Plating</option>
+												<option value="Heavy">&nbsp;Heavy Plating</option>
+												<option value="Runic">&nbsp;Runic Plating</option>
+												<option value="Standard">&nbsp;Standard Plating</option>
+												<option value="Custom-Armor-Module">&nbsp;Custom</option>
+											</select>
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">PROP: </span>
+											<input class="subfield" type="text" name="attr_pArmorProperties" placeholder="Non-Martial / Martial">
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">MODS: </span>
+											<input class="subfield" type="text" name="attr_pArmorModifiers" placeholder="DEF:   ; M.DEF:   ; Initiative:   ">
+										</div>
+										<div class="sheet-hidden-content" style="margin-left: 15px">
+											<textarea class="subtextarea" name="attr_pArmorDescription"></textarea>
+										</div>
+									</div>
+								</fieldset>
+							</div>
+						</div>
+						<div class="charPilotSupport frame">
+							<div class="inline-display">
+								<label>Support Module(s)</label>
+								<span class="sheet-gray-text">Max </span>
+								<input type="number" name="attr_pSupportSlotMax">
+							</div>
+							<div>
+								<fieldset class="repeating_pilotSupport">
+									<input type="hidden" class="equippedflag" name="attr_pSupportEquipped">
+									<div class="items">
+										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_supportHide" checked /><span class="rightfloat"></span>
+										<div class="inline-display">
+											<input class="equipped" type="checkbox" name="attr_pSupportEquipped" value="1" />
+											<span class="sheet-gray-text"> Equipped?</span>
+											<input class="name" style="margin-right: 15px" type="text" name="attr_pSupportName" placeholder="Name">
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<select name="attr_pSupportOptions">
+												<option value="" selected="selected">---Select---</option>
+												<option value="Custom-Support-Module">&nbsp;Custom</option>
+											</select>
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">PROP: </span>
+											<input class="subfield" type="text" name="attr_pSupportProperties" placeholder="Number of Slots">
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">MODS: </span>
+											<input class="subfield" type="text" name="attr_pSupportModifiers">
+										</div>
+										<div class="sheet-hidden-content" style="margin-left: 15px">
+											<textarea class="subtextarea" name="attr_pSupportDescription"></textarea>
+										</div>
+									</div>
+								</fieldset>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
