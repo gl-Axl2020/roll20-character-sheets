@@ -81,71 +81,8 @@
 		return stats;
 	}
 
-	var getArmorBonuses = function() {
-		var armorBonuses = [];
-		getSectionIDs("armor", function(idArray) {
-			var attributesToGet = [];
-			idArray.forEach(id => {
-				var currArmor = `repeating_armor_${id}_`;
-
-				attributesToGet.push(currArmor + `armorEquipped`);
-				attributesToGet.push(currArmor + `armorMartial`);
-				attributesToGet.push(currArmor + `armorDefense`);
-				attributesToGet.push(currArmor + `armorResist`);
-				attributesToGet.push(currArmor + `armorInitiative`);
-				attributesToGet.push(currArmor + `armorHP`);
-				attributesToGet.push(currArmor + `armorMP`);
-				attributesToGet.push(currArmor + `armorIP`);
-			});
-			getAttrs(attributesToGet, function(values) {
-				var attrs = Object.values(values);
-				for (let idx = 0; idx <= attrs.length; idx+=8) {
-					if (attrs[idx] == 1)
-					{
-						armorBonuses = armorBonuses.concat( attrs.slice(idx+1, idx + 8) );
-						break;
-					}
-				};
-
-				return armorBonuses;
-			});
-		});
-	};
-
-	var getPilotArmorBonuses = function() {
-		var pilotArmorBonuses = [];
-		getSectionIDs("parmor", function(idArray) {
-			var attributesToGet = [];
-			idArray.forEach(id => {
-				var currArmor = `repeating_parmor_${id}_`;
-
-				attributesToGet.push(currArmor + `parmorEquipped`);
-				attributesToGet.push(currArmor + `parmorMartial`);
-				attributesToGet.push(currArmor + `parmorDefense`);
-				attributesToGet.push(currArmor + `parmorResist`);
-				attributesToGet.push(currArmor + `parmorInitiative`);
-				attributesToGet.push(currArmor + `parmorHP`);
-				attributesToGet.push(currArmor + `parmorMP`);
-				attributesToGet.push(currArmor + `parmorIP`);
-			});
-			getAttrs(attributesToGet, function(values) {
-				var attrs = Object.values(values);
-				for (let idx = 0; idx < attrs.length; idx+=8) {
-					if (attrs[idx] == 1)
-					{
-						pilotArmorBonuses = pilotArmorBonuses.concat( attrs.slice(idx+1, idx + 8) );
-						break;
-					}
-				};
-
-				return pilotArmorBonuses;
-			});
-		});
-	};
-
 	const preDefinedBonuses = [
 		"quirkHPBonus", "quirkMPBonus", "quirkIPBonus", "quirkDefBonus",
-	    "arcanaHP", "arcanaMP", "arcanaIP", "arcanaDefense", "arcanaResist",
 		"mainWeaponHP", "mainWeaponMP", "mainWeaponIP", "mainWeaponDefense", "mainWeaponResist",
 		"offWeaponHP", "offWeaponMP", "offWeaponIP", "offWeaponDefense", "offWeaponResist",
 		"pmainWeaponEquipped", "pmainWeaponHP", "pmainWeaponMP", "pmainWeaponIP", "pmainWeaponDefense", "pmainWeaponResist",
@@ -154,53 +91,125 @@
 	var setAllBonuses = function() {
 		getAttrs(preDefinedBonuses, function(c) {
 			getSectionIDs("charClasses", function(classArray) {
-				var attributesToGet = [];
+				// Get class bonuses for each class
+				var classAttrs = [];
 				classArray.forEach(id => {
-					attributesToGet.push(`repeating_charClasses_${id}_classBonusPreference`);
-					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
+					classAttrs.push(`repeating_charClasses_${id}_classBonusPreference`);
+					classAttrs.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_firstSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_firstSkillLevel`);
+					classAttrs.push(`repeating_charClasses_${id}_secondSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_secondSkillLevel`);
+					classAttrs.push(`repeating_charClasses_${id}_thirdSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_thirdSkillLevel`);
+					classAttrs.push(`repeating_charClasses_${id}_fourthSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_fourthSkillLevel`);
+					classAttrs.push(`repeating_charClasses_${id}_fifthSkillBonus`);
+					classAttrs.push(`repeating_charClasses_${id}_fifthSkillLevel`);
 				});
-				getAttrs(attributesToGet, function(values) {
-					var stats = {
-						hp: 0,
-						mp: 0,
-						ip: 0,
-						def: 0,
-						magicDef: 0
-					};
 
-					var armorBonuses = await getArmorBonuses();
+				getAttrs(classAttrs, function(classValues) {
+					getSectionIDs("armor", function(armorArray) {
+						// Get armor bonuses for each piece of armor. We need to filter this soon.
+						var armorAttrs = [];
+						armorArray.forEach(id => {
+							var currArmor = `repeating_armor_${id}_`;
 
-					//console.log("Predefined Bonuses:", Object.values(c));
-					//console.log("Class Bonuses:", Object.values(values));
-					console.log("Armor Bonuses:", armorBonuses);
+							armorAttrs.push(currArmor + `armorEquipped`);
+							armorAttrs.push(currArmor + `armorMartial`);
+							armorAttrs.push(currArmor + `armorDefense`);
+							armorAttrs.push(currArmor + `armorResist`);
+							armorAttrs.push(currArmor + `armorInitiative`);
+							armorAttrs.push(currArmor + `armorHP`);
+							armorAttrs.push(currArmor + `armorMP`);
+							armorAttrs.push(currArmor + `armorIP`);
+						});
 
-					/*
-					var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+						getAttrs(armorAttrs, function(armorValues) {
+							getSectionIDs("parmor", function(pilotArmorArray) {
+								// Get armor bonuses for each piece of pilot armor.
+								var pilotArmorAttrs = [];
+								pilotArmorArray.forEach(id => {
+									var currArmor = `repeating_parmor_${id}_`;
 
-					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					stats = getStatTotals(Object.values(values), stats, martialBool);
-					stats = getStatTotals(Object.values(c), stats, martialBool);
+									pilotArmorAttrs.push(currArmor + `parmorEquipped`);
+									pilotArmorAttrs.push(currArmor + `parmorMartial`);
+									pilotArmorAttrs.push(currArmor + `parmorDefense`);
+									pilotArmorAttrs.push(currArmor + `parmorResist`);
+									pilotArmorAttrs.push(currArmor + `parmorInitiative`);
+									pilotArmorAttrs.push(currArmor + `parmorHP`);
+									pilotArmorAttrs.push(currArmor + `parmorMP`);
+									pilotArmorAttrs.push(currArmor + `parmorIP`);
+								});
 
-					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
+								getAttrs(pilotArmorAttrs, function(pilotArmorValues) {
+									getSectionIDs("accessory", function(accessoryArray) {
+										// Get bonuses for each accessory.
+										var accessoryAttrs = [];
+										accessoryArray.forEach(id => {
+											var currAccessory = `repeating_accessory_${id}_`;
 
-					setAttrs({
-						hiddenBonusHitPoints: stats.hp,
-						hiddenBonusMindPoints: stats.mp,
-						hiddenBonusInventoryPoints: stats.ip,
-						addedDefense: stats.def,
-						addedMagicDefense: stats.magicDef
+											accessoryAttrs.push(currAccessory + `accessoryEquipped`);
+											accessoryAttrs.push(currAccessory + `accessoryHP`);
+											accessoryAttrs.push(currAccessory + `accessoryMP`);
+											accessoryAttrs.push(currAccessory + `accessoryIP`);
+											accessoryAttrs.push(currAccessory + `accessoryDefense`);
+											accessoryAttrs.push(currAccessory + `accessoryResist`);
+										});
+
+										getAttrs(accessoryAttrs, function(accessoryValues) {
+											getSectionIDs("support", function(pilotSupportArray) {
+												// Get bonuses for each pilot support module.
+												var pilotSupportAttrs = [];
+												pilotSupportArray.forEach(id => {
+													var currSupport = `repeating_psupport_${id}_`;
+
+													pilotSupportAttrs.push(currSupport + `psupportEquipped`);
+													pilotSupportAttrs.push(currSupport + `psupportHP`);
+													pilotSupportAttrs.push(currSupport + `psupportMP`);
+													pilotSupportAttrs.push(currSupport + `psupportIP`);
+													pilotSupportAttrs.push(currSupport + `psupportDefense`);
+													pilotSupportAttrs.push(currSupport + `psupportResist`);
+												});
+
+												getAttrs(pilotSupportArray, function(pilotSupportValues) {
+													var stats = {
+														hp: 0,
+														mp: 0,
+														ip: 0,
+														def: 0,
+														magicDef: 0
+													 };
+
+													console.log("Predefined Bonuses:", Object.values(c));
+													console.log("Class Bonuses:", Object.values(classValues));
+													console.log("Armor Bonuses:", Object.values(armorValues));
+													console.log("Pilot Armor Bonuses:", Object.values(pilotArmorValues));
+
+													/*
+													var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+
+													// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
+													stats = getStatTotals(Object.values(classValues), stats, martialBool);
+													stats = getStatTotals(Object.values(c), stats, martialBool);
+													stats = getStatTotals(armorBonuses, stats, martialBool);
+													stats = getStatTotals(pilotArmorBonuses, stats, martialBool);
+
+													//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
+													setAttrs({
+														hiddenBonusHitPoints: stats.hp,
+														hiddenBonusMindPoints: stats.mp,
+														hiddenBonusInventoryPoints: stats.ip
+													});
+													*/
+												});
+											});
+										});
+									});
+								});
+							});
+						});
 					});
-					*/
 				});
 			});
 		});
@@ -3656,7 +3665,7 @@
 						<div class="charPilotArmor frame">
 							<label>Armor Module(s)</label>
 							<div>
-								<fieldset class="repeating_pilotArmor">
+								<fieldset class="repeating_parmor">
 									<input type="hidden" class="equippedflag" name="attr_pArmorEquipped">
 									<div class="items">
 										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_armorHide" checked /><span class="rightfloat"></span>
@@ -3697,7 +3706,7 @@
 								<input type="number" name="attr_pSupportSlotMax">
 							</div>
 							<div>
-								<fieldset class="repeating_pilotSupport">
+								<fieldset class="repeating_psupport">
 									<input type="hidden" class="equippedflag" name="attr_pSupportEquipped">
 									<div class="items">
 										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_supportHide" checked /><span class="rightfloat"></span>
