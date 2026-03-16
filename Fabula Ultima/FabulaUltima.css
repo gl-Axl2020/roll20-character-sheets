@@ -353,7 +353,7 @@ input.symbolist-sheet-toggle:checked ~ .optional-symbolist {
 /**** Weapon Cards *****/
 .charWeapons select {
 	height: 30px !important;
-	max-width: 88px;
+	max-width: 150px;
 	margin: 0 2px !important;
 }
 
@@ -364,7 +364,7 @@ input.symbolist-sheet-toggle:checked ~ .optional-symbolist {
 
 .charPilotWeapon select {
 	height: 30px !important;
-	max-width: 88px;
+	max-width: 150px;
 	margin: 0 2px !important;
 }
 

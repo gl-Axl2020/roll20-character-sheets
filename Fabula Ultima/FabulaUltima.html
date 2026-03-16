@@ -81,6 +81,131 @@
 		return stats;
 	}
 
+	var getArmorBonuses = function() {
+		var armorBonuses = [];
+		getSectionIDs("armor", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				var currArmor = `repeating_armor_${id}_`;
+
+				attributesToGet.push(currArmor + `armorEquipped`);
+				attributesToGet.push(currArmor + `armorMartial`);
+				attributesToGet.push(currArmor + `armorDefense`);
+				attributesToGet.push(currArmor + `armorResist`);
+				attributesToGet.push(currArmor + `armorInitiative`);
+				attributesToGet.push(currArmor + `armorHP`);
+				attributesToGet.push(currArmor + `armorMP`);
+				attributesToGet.push(currArmor + `armorIP`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				var attrs = Object.values(values);
+				for (let idx = 0; idx <= attrs.length; idx+=8) {
+					if (attrs[idx] == 1)
+					{
+						armorBonuses = armorBonuses.concat( attrs.slice(idx+1, idx + 8) );
+						break;
+					}
+				};
+
+				return armorBonuses;
+			});
+		});
+	};
+
+	var getPilotArmorBonuses = function() {
+		var pilotArmorBonuses = [];
+		getSectionIDs("parmor", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				var currArmor = `repeating_parmor_${id}_`;
+
+				attributesToGet.push(currArmor + `parmorEquipped`);
+				attributesToGet.push(currArmor + `parmorMartial`);
+				attributesToGet.push(currArmor + `parmorDefense`);
+				attributesToGet.push(currArmor + `parmorResist`);
+				attributesToGet.push(currArmor + `parmorInitiative`);
+				attributesToGet.push(currArmor + `parmorHP`);
+				attributesToGet.push(currArmor + `parmorMP`);
+				attributesToGet.push(currArmor + `parmorIP`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				var attrs = Object.values(values);
+				for (let idx = 0; idx < attrs.length; idx+=8) {
+					if (attrs[idx] == 1)
+					{
+						pilotArmorBonuses = pilotArmorBonuses.concat( attrs.slice(idx+1, idx + 8) );
+						break;
+					}
+				};
+
+				return pilotArmorBonuses;
+			});
+		});
+	};
+
+	const preDefinedBonuses = [
+		"quirkHPBonus", "quirkMPBonus", "quirkIPBonus", "quirkDefBonus",
+	    "arcanaHP", "arcanaMP", "arcanaIP", "arcanaDefense", "arcanaResist",
+		"mainWeaponHP", "mainWeaponMP", "mainWeaponIP", "mainWeaponDefense", "mainWeaponResist",
+		"offWeaponHP", "offWeaponMP", "offWeaponIP", "offWeaponDefense", "offWeaponResist",
+		"pmainWeaponEquipped", "pmainWeaponHP", "pmainWeaponMP", "pmainWeaponIP", "pmainWeaponDefense", "pmainWeaponResist",
+		"poffWeaponEquipped", "poffWeaponHP", "poffWeaponMP", "poffWeaponIP", "poffWeaponDefense", "poffWeaponResist"
+	];
+	var setAllBonuses = function() {
+		getAttrs(preDefinedBonuses, function(c) {
+			getSectionIDs("charClasses", function(classArray) {
+				var attributesToGet = [];
+				classArray.forEach(id => {
+					attributesToGet.push(`repeating_charClasses_${id}_classBonusPreference`);
+					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
+					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
+				});
+				getAttrs(attributesToGet, function(values) {
+					var stats = {
+						hp: 0,
+						mp: 0,
+						ip: 0,
+						def: 0,
+						magicDef: 0
+					};
+
+					var armorBonuses = await getArmorBonuses();
+
+					//console.log("Predefined Bonuses:", Object.values(c));
+					//console.log("Class Bonuses:", Object.values(values));
+					console.log("Armor Bonuses:", armorBonuses);
+
+					/*
+					var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+
+					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
+					stats = getStatTotals(Object.values(values), stats, martialBool);
+					stats = getStatTotals(Object.values(c), stats, martialBool);
+
+					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
+
+					setAttrs({
+						hiddenBonusHitPoints: stats.hp,
+						hiddenBonusMindPoints: stats.mp,
+						hiddenBonusInventoryPoints: stats.ip,
+						addedDefense: stats.def,
+						addedMagicDefense: stats.magicDef
+					});
+					*/
+				});
+			});
+		});
+	}
+
 	on('clicked:reset-fabula-text', function(eventInfo) {
 		getAttrs(['fabulaPoints'], function(v) {
 			if(v['fabulaPoints']>0){
@@ -1054,51 +1179,8 @@
 	});
 
 	// Character Updates
-	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus change:armorMartial change:shieldName', function() {
-		getAttrs(['quirkHPBonus', 'quirkMPBonus', 'quirkIPBonus', 'quirkDefBonus', 'armorMartial', 'shieldName'], function(c) {
-			getSectionIDs("charClasses", function(idArray) {
-				var attributesToGet = [];
-				idArray.forEach(id => {
-					attributesToGet.push(`repeating_charClasses_${id}_classBonusPreference`);
-					attributesToGet.push(`repeating_charClasses_${id}_heroicSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_firstSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_secondSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_thirdSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fourthSkillLevel`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillBonus`);
-					attributesToGet.push(`repeating_charClasses_${id}_fifthSkillLevel`);
-				});
-				getAttrs(attributesToGet, function(values) {
-					var stats = {
-						hp: 0,
-						mp: 0,
-						ip: 0,
-						def: 0,
-						magicDef: 0
-					};
-
-					var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
-
-					// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
-					stats = getStatTotals(Object.values(values), stats, martialBool);
-					stats = getStatTotals(Object.values(c), stats, martialBool);
-
-					//console.log("HP:", stats.hp, "MP:", stats.mp, "IP:", stats.ip, "Extra Def:", stats.def, "Extra M.Def:", stats.magicDef);
-
-					setAttrs({
-						hiddenBonusHitPoints: stats.hp,
-						hiddenBonusMindPoints: stats.mp,
-						hiddenBonusInventoryPoints: stats.ip,
-						addedDefense: stats.def,
-						addedMagicDefense: stats.magicDef
-					});
-				});
-			});
-		});
+	on('change:quirkHPBonus change:quirkMPBonus change:quirkIPBonus change:quirkDefBonus change:repeating_armor:armorEquipped change:shieldName', function() {
+		setAllBonuses();
 	});
 
 	// Bond Attribute Enforcement
@@ -1230,35 +1312,169 @@
 		});
 	});
 
+	//Populate all hidden weapon attributes on creation.
+	on('change:mainWeaponProperties change:offWeaponProperties change:repeating_weapons:additionalWeaponProperties', function(eventInfo) {
+		var hand = eventInfo.sourceAttribute.split('weaponprop')[0];
+		var weaponProps = hand +"WeaponProperties";
+
+		console.log("Detected event attribute: " + eventInfo.sourceAttribute);
+		console.log("Weapon Properties Attribute: " + weaponProps);
+
+		getAttrs([weaponProps], function(values) {
+			if(values[weaponProps].trim() != ''){
+				var weaponAttrs =
+				{
+					[hand+'WeaponCategory']: '',
+					[hand+'WeaponMartial']: '',
+					[hand+'WeaponGrip']: '',
+					[hand+'WeaponRange']: ''
+				};
+
+				var propertyData = '';
+				var props = values[weaponProps].split(/[,;]+/);
+				props.forEach(function(prop) {
+					propertyData = prop.trim().split(/[\s:]+/);
+					if (propertyData.length == 1 && (propertyData[0].toLowerCase() == "non-martial" || propertyData[0].toLowerCase() == "martial")) {
+						weaponAttrs[hand+'WeaponMartial'] = propertyData[0];
+					} else if (propertyData.length == 2) {
+						switch(propertyData[0].toLowerCase()){
+							case "category":
+								weaponAttrs[hand+'WeaponCategory'] = propertyData[1];
+								break;
+							case "grip":
+								weaponAttrs[hand+'WeaponGrip'] = propertyData[1];
+								break;
+							case "range":
+								weaponAttrs[hand+'WeaponRange'] = propertyData[1];
+								break;
+							default:
+								break;
+						}
+					}
+				});
+
+				console.log("Parsed Weapon Attributes: ", weaponAttrs);
+				setAttrs(weaponAttrs);
+			}
+		});
+	});
+
+	//Populate all hidden equipment attributes based on properties.
+	on('change:repeating_armor:armorProperties ', function(eventInfo) {
+		var equipment = eventInfo.sourceAttribute.split('properties')[0];
+		var equipProps = equipment + "Properties";
+
+		//console.log("Detected event attribute: " + eventInfo.sourceAttribute);
+		//console.log("Equipment Properties Attribute: " + equipProps);
+
+		getAttrs([equipProps], function(values) {
+			var equipAttrs =
+			{
+				[equipment+'Martial']: '',
+			};
+
+			var equipProperty = values[equipProps].split(/[,;]+/);
+			if (equipProperty.length == 1 && (equipProperty[0].toLowerCase() == "non-martial" || equipProperty[0].toLowerCase() == "martial")) {
+							equipAttrs[equipment+'Martial'] = equipProperty[0];
+			}
+
+			//console.log("Parsed Equipment Attributes: ", equipAttrs);
+			setAttrs(equipAttrs);
+		});
+	});
+
+	//Populate all hidden equipment attributes based on modifiers.
+	on('change:repeating_armor:armorModifiers ', function(eventInfo) {
+		var equipment = eventInfo.sourceAttribute.split('modifier')[0];
+		var equipMods = equipment + "Modifiers";
+
+		//console.log("Detected event attribute: " + eventInfo.sourceAttribute);
+		//console.log("Equipment Modifiers Attribute: " + equipMods);
+
+		getAttrs([equipMods], function(values) {
+			var equipAttrs =
+			{
+				[equipment+'Defense']: '',
+				[equipment+'Resist']: '',
+				[equipment+'Initiative']: '',
+				[equipment+'HP']: '',
+				[equipment+'MP']: '',
+				[equipment+'IP']: ''
+			};
+
+			if(values[equipMods].trim() != ''){
+				var modData = '';
+				var mods = values[equipMods].split(/[,;]+/);
+				mods.forEach(function(mod) {
+					modData = mod.trim().split(/[\s:]+/);
+					 if (modData.length == 2) {
+						switch(modData[0].toLowerCase()){
+							case "def":
+								equipAttrs[equipment+'Defense'] = modData[1] + " DEF";
+								break;
+							case "m.def":
+								equipAttrs[equipment+'Resist'] = modData[1] + " M.DEF";
+								break;
+							case "initiative":
+								equipAttrs[equipment+'Initiative'] = modData[1] + " INIT";
+								break;
+							case "hp":
+								equipAttrs[equipment+'HP'] = modData[1] + " HP";
+								break;
+							case "mp":
+								equipAttrs[equipment+'MP'] = modData[1] + " MP";
+								break;
+							case "ip":
+								equipAttrs[equipment+'IP'] = modData[1] + " IP";
+								break;
+							default:
+								break;
+						}
+					}
+				});
+			}
+
+			//console.log("Parsed Equipment Attributes: ", equipAttrs);
+			setAttrs(equipAttrs);
+		});
+	});
+
 	//Swap Spare Weapons
 	on('clicked:repeating_weapons:change-weapon-main clicked:repeating_weapons:change-weapon-off', function(eventInfo) {
 		var rowid = eventInfo.sourceAttribute.split('_')[2];
+		var spare = 'repeating_weapons_'+rowid+'_';
+
 		var hand = eventInfo.sourceAttribute.split('_')[3].split("-")[2];
-		getAttrs([hand+'WeaponName',hand+'WeaponCategory',hand+'WeaponMartial',hand+'WeaponFirstAttribute',hand+'WeaponSecondAttribute',hand+'WeaponAccuracy',hand+'WeaponDamage',hand+'WeaponDamageType',hand+'WeaponGrip',hand+'WeaponRange',hand+'WeaponDescription'], function(i) {
-			getAttrs(['repeating_weapons_'+rowid+'_additionalWeaponName','repeating_weapons_'+rowid+'_additionalWeaponCategory','repeating_weapons_'+rowid+'_additionalWeaponMartial','repeating_weapons_'+rowid+'_additionalWeaponFirstAttribute','repeating_weapons_'+rowid+'_additionalWeaponSecondAttribute','repeating_weapons_'+rowid+'_additionalWeaponAccuracy','repeating_weapons_'+rowid+'_additionalWeaponDamage','repeating_weapons_'+rowid+'_additionalWeaponDamageType','repeating_weapons_'+rowid+'_additionalWeaponGrip','repeating_weapons_'+rowid+'_additionalWeaponRange','repeating_weapons_'+rowid+'_additionalWeaponDescription'], function(j) {
+
+		getAttrs([hand+'WeaponName',hand+'WeaponCategory',hand+'WeaponMartial',hand+'WeaponFirstAttribute',hand+'WeaponSecondAttribute',hand+'WeaponAccuracy',hand+'WeaponDamage',hand+'WeaponDamageType',hand+'WeaponGrip',hand+'WeaponRange',hand+'WeaponDescription',hand+'WeaponProperties',hand+'WeaponModifiers'], function(i) {
+			getAttrs([spare+'additionalWeaponName',spare+'additionalWeaponCategory',spare+'additionalWeaponMartial',spare+'additionalWeaponFirstAttribute',spare+'additionalWeaponSecondAttribute',spare+'additionalWeaponAccuracy',spare+'additionalWeaponDamage',spare+'additionalWeaponDamageType',spare+'additionalWeaponGrip',spare+'additionalWeaponRange',spare+'additionalWeaponDescription',spare+'additionalWeaponProperties',spare+'additionalWeaponModifiers'], function(j) {
 				setAttrs({
-					['repeating_weapons_'+rowid+'_additionalWeaponName']: i[hand+'WeaponName'],
-					['repeating_weapons_'+rowid+'_additionalWeaponCategory']: i[hand+'WeaponCategory'],
-					['repeating_weapons_'+rowid+'_additionalWeaponMartial']: i[hand+'WeaponMartial'],
-					['repeating_weapons_'+rowid+'_additionalWeaponFirstAttribute']: i[hand+'WeaponFirstAttribute'],
-					['repeating_weapons_'+rowid+'_additionalWeaponSecondAttribute']: i[hand+'WeaponSecondAttribute'],
-					['repeating_weapons_'+rowid+'_additionalWeaponAccuracy']: i[hand+'WeaponAccuracy'],
-					['repeating_weapons_'+rowid+'_additionalWeaponDamage']: i[hand+'WeaponDamage'],
-					['repeating_weapons_'+rowid+'_additionalWeaponDamageType']: i[hand+'WeaponDamageType'],
-					['repeating_weapons_'+rowid+'_additionalWeaponGrip']: i[hand+'WeaponGrip'],
-					['repeating_weapons_'+rowid+'_additionalWeaponRange']: i[hand+'WeaponRange'],
-					['repeating_weapons_'+rowid+'_additionalWeaponDescription']: i[hand+'WeaponDescription'],
-					[hand+'WeaponName']: j['repeating_weapons_'+rowid+'_additionalWeaponName'],
-					[hand+'WeaponCategory']: j['repeating_weapons_'+rowid+'_additionalWeaponCategory'],
-					[hand+'WeaponMartial']: j['repeating_weapons_'+rowid+'_additionalWeaponMartial'],
-					[hand+'WeaponFirstAttribute']: j['repeating_weapons_'+rowid+'_additionalWeaponFirstAttribute'],
-					[hand+'WeaponSecondAttribute']: j['repeating_weapons_'+rowid+'_additionalWeaponSecondAttribute'],
-					[hand+'WeaponAccuracy']: j['repeating_weapons_'+rowid+'_additionalWeaponAccuracy'],
-					[hand+'WeaponDamage']: j['repeating_weapons_'+rowid+'_additionalWeaponDamage'],
-					[hand+'WeaponDamageType']: j['repeating_weapons_'+rowid+'_additionalWeaponDamageType'],
-					[hand+'WeaponGrip']: j['repeating_weapons_'+rowid+'_additionalWeaponGrip'],
-					[hand+'WeaponRange']: j['repeating_weapons_'+rowid+'_additionalWeaponRange'],
-					[hand+'WeaponDescription']: j['repeating_weapons_'+rowid+'_additionalWeaponDescription']
+					[spare+'additionalWeaponName']: i[hand+'WeaponName'],
+					[spare+'additionalWeaponCategory']: i[hand+'WeaponCategory'],
+					[spare+'additionalWeaponMartial']: i[hand+'WeaponMartial'],
+					[spare+'additionalWeaponFirstAttribute']: i[hand+'WeaponFirstAttribute'],
+					[spare+'additionalWeaponSecondAttribute']: i[hand+'WeaponSecondAttribute'],
+					[spare+'additionalWeaponAccuracy']: i[hand+'WeaponAccuracy'],
+					[spare+'additionalWeaponDamage']: i[hand+'WeaponDamage'],
+					[spare+'additionalWeaponDamageType']: i[hand+'WeaponDamageType'],
+					[spare+'additionalWeaponGrip']: i[hand+'WeaponGrip'],
+					[spare+'additionalWeaponRange']: i[hand+'WeaponRange'],
+					[spare+'additionalWeaponDescription']: i[hand+'WeaponDescription'],
+					[spare+'additionalWeaponProperties']: i[hand+'WeaponProperties'],
+					[spare+'additionalWeaponModifiers']: i[hand+'WeaponModifiers'],
+					[hand+'WeaponName']: j[spare+'additionalWeaponName'],
+					[hand+'WeaponCategory']: j[spare+'additionalWeaponCategory'],
+					[hand+'WeaponMartial']: j[spare+'additionalWeaponMartial'],
+					[hand+'WeaponFirstAttribute']: j[spare+'additionalWeaponFirstAttribute'],
+					[hand+'WeaponSecondAttribute']: j[spare+'additionalWeaponSecondAttribute'],
+					[hand+'WeaponAccuracy']: j[spare+'additionalWeaponAccuracy'],
+					[hand+'WeaponDamage']: j[spare+'additionalWeaponDamage'],
+					[hand+'WeaponDamageType']: j[spare+'additionalWeaponDamageType'],
+					[hand+'WeaponGrip']: j[spare+'additionalWeaponGrip'],
+					[hand+'WeaponRange']: j[spare+'additionalWeaponRange'],
+					[hand+'WeaponDescription']: j[spare+'additionalWeaponDescription'],
+					[hand+'WeaponProperties']: j[spare+'additionalWeaponProperties'],
+					[hand+'WeaponModifiers']: j[spare+'additionalWeaponModifiers']
 				});
 			});
 		});
@@ -2277,7 +2493,7 @@
 				<div class="inline-display">
 					<div class="twothird-width">
 						<div class="charWeapons frame">
-							<label>Weapons</label>
+							<label>Weapons & Shields</label>
 							<div class="inline-display">
 								<div class="weapon half-width">
 									<label>Main Hand</label>
@@ -2290,6 +2506,13 @@
 									<input type="hidden" name="attr_mainWeaponGrip" value="" />
 									<input type="hidden" name="attr_mainWeaponMartial" value="" />
 
+									<input type="hidden" name="attr_mainWeaponDefense" value="+0">
+									<input type="hidden" name="attr_mainWeaponResist" value="+0">
+									<input type="hidden" name="attr_mainWeaponInitiative" value="+0">
+									<input type="hidden" name="attr_mainWeaponHP" value="+0">
+									<input type="hidden" name="attr_mainWeaponMP" value="+0">
+									<input type="hidden" name="attr_mainWeaponIP" value="+0">
+
 									<input type="checkbox" class="sheet-arrow rightfloat" name="attr_mainWeaponHide" checked /><span class="rightfloat"></span>
 									<div class="inline-display">
 										Name <input type="text" name="attr_mainWeaponName" value="" />
@@ -2298,7 +2521,7 @@
 									<div class="sheet-hidden-flex" style="margin-left: 5px">
 										<select name="attr_mainWeaponOptions">
 											<option value="" selected="selected">---Select---</option>
-											<option value="Custom-Weapon-Module">&nbsp;Custom</option>
+											<option value="Custom-Weapon">&nbsp;Custom</option>
 										</select>
 									</div>
 									<div class="sheet-hidden-flex" style="margin-left: 5px">
@@ -2367,6 +2590,13 @@
 									<input type="hidden" name="attr_offWeaponGrip" value="" />
 									<input type="hidden" name="attr_offWeaponMartial" value="" />
 
+									<input type="hidden" name="attr_offWeaponDefense" value="+0">
+									<input type="hidden" name="attr_offWeaponResist" value="+0">
+									<input type="hidden" name="attr_offWeaponInitiative" value="+0">
+									<input type="hidden" name="attr_offWeaponHP" value="+0">
+									<input type="hidden" name="attr_offWeaponMP" value="+0">
+									<input type="hidden" name="attr_offWeaponIP" value="+0">
+
 									<input type="checkbox" class="sheet-arrow rightfloat" name="attr_offWeaponHide" checked /><span class="rightfloat"></span>
 									<div class="inline-display">
 										Name <input type="text" name="attr_offWeaponName" value="" />
@@ -2375,7 +2605,7 @@
 									<div class="sheet-hidden-flex" style="margin-left: 5px">
 										<select name="attr_offWeaponOptions">
 											<option value="" selected="selected">---Select---</option>
-											<option value="Custom-Weapon-Module">&nbsp;Custom</option>
+											<option value="Custom-Weapon">&nbsp;Custom</option>
 										</select>
 									</div>
 									<div class="sheet-hidden-flex" style="margin-left: 5px">
@@ -2434,85 +2664,91 @@
 								</div>
 							</div>
 							<div class="weapon no-frame">
-								<label>Spare Weapons</label>
+								<label>Spare Weapons / Shields</label>
 								<fieldset class="repeating_weapons">
 									<div>
-										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
+										<!--Store values that we need to abstract from others -->
 										<input type="hidden" name="attr_additionalWeaponAttr1Name" value="DEX" />
 										<input type="hidden" name="attr_additionalWeaponAttr2Name" value="MIG" />
+										<input type="hidden" name="attr_additionalWeaponCategory" value="" />
+										<input type="hidden" name="attr_additionalWeaponRange" value="" />
+										<input type="hidden" name="attr_additionalWeaponGrip" value="" />
+										<input type="hidden" name="attr_additionalWeaponMartial" value="" />
+
+										<input type="hidden" name="attr_additionalWeaponDefense" value="+0">
+										<input type="hidden" name="attr_additionalWeaponResist" value="+0">
+										<input type="hidden" name="attr_additionalWeaponInitiative" value="+0">
+										<input type="hidden" name="attr_additionalWeaponHP" value="+0">
+										<input type="hidden" name="attr_additionalWeaponMP" value="+0">
+										<input type="hidden" name="attr_additionalWeaponIP" value="+0">
+
+										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_classHide" checked /><span class="rightfloat"></span>
 										<div class="inline-display">
 											Name <input type="text" name="attr_additionalWeaponName" value="" />
-											<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{additionalWeaponName}}} {{weaponCategory=@{additionalWeaponCategory}}} {{weaponRange=@{additionalWeaponRange}}} {{weaponGrip=@{additionalWeaponGrip}}} {{weaponMartial=@{additionalWeaponMartial}}} {{attack=[@{additionalWeaponAttr1Name} + @{additionalWeaponAttr2Name}] + @{additionalWeaponAccuracy}}} {{weaponDamage=@{additionalWeaponDamage}}} {{damageType=@{additionalWeaponDamageType}}} {{desc=@{additionalWeaponDescription}}}">Display Info</button>
+											<button class="button-fix" type="roll" value="&{template:Attack} {{charName=@{character_name}}} {{weaponName=@{additionalWeaponName}}} {{weaponCategory=@{additionalWeaponCategory}}} {{weaponRange=@{additionalWeaponRange}}} {{weaponGrip=@{additionalWeaponGrip}}} {{weaponMartial=@{additionalWeaponMartial}}} {{attack=[@{additionalWeaponAttr1Name} + @{additionalWeaponAttr2Name}] + @{additionalWeaponAccuracy}}} {{weaponDamage=@{additionalWeaponDamage}}} {{damageType=@{additionalWeaponDamageType}}} {{desc=@{additionalWeaponDescription}}}">Share</button>
 										</div>
 										<div class="swap-btn-wpn text-center">
 											<button class="swap-button" type="action" name="act_change-weapon-main">Swap Main Hand</button>
 											&nbsp;
 											<button class="swap-button" type="action" name="act_change-weapon-off">Swap Off-Hand</button>
 										</div>
-										<div class="inline-display sheet-hidden-flex">
-											Category <select class="full-width" name="attr_additionalWeaponCategory">
-												<option value="Arcane">Arcane</option>
-												<option value="Brawling" selected="selected">Brawling</option>
-												<option value="Bow">Bow</option>
-												<option value="Dagger">Dagger</option>
-												<option value="Firearm">Firearm</option>
-												<option value="Flail">Flail</option>
-												<option value="Heavy">Heavy</option>
-												<option value="Spear">Spear</option>
-												<option value="Sword">Sword</option>
-												<option value="Thrown">Thrown</option>
-											</select>
-											<select name="attr_additionalWeaponMartial">
-												<option value="" selected="selected">Non-Martial</option>
-												<option value="Martial">Martial</option>
+										<div class="sheet-hidden-flex" style="margin-left: 5px">
+											<select name="attr_additionalWeaponOptions">
+												<option value="" selected="selected">---Select---</option>
+												<option value="Custom-Weapon">&nbsp;Custom</option>
 											</select>
 										</div>
-										<div class="inline-display sheet-hidden-flex">
-											Accuracy: [
-											<select class="quarter-width" name="attr_additionalWeaponFirstAttribute">
-												<option value="@{hiddenCurrentDexterity}" selected="selected">DEX</option>
-												<option value="@{hiddenCurrentInsight}">INS</option>
-												<option value="@{hiddenCurrentMight}">MIG</option>
-												<option value="@{hiddenCurrentWillpower}">WLP</option>
-											</select>
-											] + [
-											<select class="quarter-width" name="attr_additionalWeaponSecondAttribute">
-												<option value="@{hiddenCurrentDexterity}">DEX</option>
-												<option value="@{hiddenCurrentInsight}">INS</option>
-												<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
-												<option value="@{hiddenCurrentWillpower}">WLP</option>
-											</select>
-											] + <input type="number" name="attr_additionalWeaponAccuracy" value="0" />
+										<div class="sheet-hidden-flex" style="margin-left: 5px">
+											<span class="sheet-gray-text">PROP: </span>
+											<input class="subfield" type="text" name="attr_additionalWeaponProperties" placeholder="Category, Grip, Range, Non-Martial / Martial">
 										</div>
-										<div class="inline-display sheet-hidden-flex">
-											<span class="width250">Damage: [ HR ] + <input type="number" name="attr_additionalWeaponDamage" value="0" /></span>
-											Type <select name="attr_additionalWeaponDamageType">
-												<option value="Physical" selected="selected">Physical</option>
-												<option value="Air">Air</option>
-												<option value="Bolt">Bolt</option>
-												<option value="Dark">Dark</option>
-												<option value="Earth">Earth</option>
-												<option value="Fire">Fire</option>
-												<option value="Ice">Ice</option>
-												<option value="Light">Light</option>
-												<option value="Poison">Poison</option>
-												<option value="Typeless">Typeless</option>
-											</select>
+										<div class="sheet-hidden-flex" style="margin-left: 5px">
+											<span class="sheet-gray-text">MODS: </span>
+											<input class="subfield" type="text" name="attr_additionalWeaponModifiers" placeholder="DEF:   , M.DEF:    ">
 										</div>
-										<div class="inline-display sheet-hidden-flex">
-											Grip <select class="full-width" name="attr_additionalWeaponGrip">
-												<option value="One-handed" selected>One-handed</option>
-												<option value="Two-handed">Two-handed</option>
-											</select>
-											Range <select class="full-width" name="attr_additionalWeaponRange">
-												<option value="Melee" selected>Melee</option>
-												<option value="Ranged">Ranged</option>
-											</select>
+										<div class="sheet-hidden-content" style="margin-left: 5px">
+											<hr />
+											<h6>Accuracy</h6>
+											<div class="inline-display">
+												<select class="third-width" name="attr_additionalWeaponFirstAttribute" value="@{hiddenCurrentMight}">
+													<option value="@{hiddenCurrentDexterity}" selected>DEX</option>
+													<option value="@{hiddenCurrentInsight}">INS</option>
+													<option value="@{hiddenCurrentMight}">MIG</option>
+													<option value="@{hiddenCurrentWillpower}">WLP</option>
+												</select>
+												+
+												<select class="third-width" name="attr_additionalWeaponSecondAttribute" value="@{hiddenCurrentDexterity}">
+													<option value="@{hiddenCurrentDexterity}">DEX</option>
+													<option value="@{hiddenCurrentInsight}">INS</option>
+													<option value="@{hiddenCurrentMight}" selected="selected">MIG</option>
+													<option value="@{hiddenCurrentWillpower}">WLP</option>
+												</select>
+												+
+												<input type="number" name="attr_additionalWeaponAccuracy" value="0" />
+											</div>
 										</div>
-										<div class="sheet-hidden-flex">
-											Description
+										<div class="sheet-hidden-content" style="margin-left: 5px">
+											<hr />
+											<h6>Damage</h6>
+											<div class="inline-display">
+												[ HR ] + <input type="number" name="attr_additionalWeaponDamage" value="0" />
+												<select style="width: 45%" name="attr_additionalWeaponDamageType">
+													<option value="Physical" selected="selected">Physical</option>
+													<option value="Air">Air</option>
+													<option value="Bolt">Bolt</option>
+													<option value="Dark">Dark</option>
+													<option value="Earth">Earth</option>
+													<option value="Fire">Fire</option>
+													<option value="Ice">Ice</option>
+													<option value="Light">Light</option>
+													<option value="Poison">Poison</option>
+													<option value="Typeless">Typeless</option>
+												</select>
+											</div>
 										</div>
-										<div class="sheet-hidden-flex">
+										<div class="sheet-hidden-content" style="margin-left: 5px">
+											<hr />
+											<h6>Description</h6>
 											<textarea name="attr_additionalWeaponDescription"></textarea>
 										</div>
 									</div>
@@ -2523,117 +2759,77 @@
 					<div class="gap-width"></div>
 					<div class="third-width">
 						<div class="charArmor frame">
-							<label>Gear</label>
-							<div class="inline-display">
-								<div class="armor frame half-width">
-									<div class="label-button-display">
-										<label class="button-label">Armor</label>
-										<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{armorDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}">Display Armor Info</button>
-									</div>
-									<div class="clearfloat"></div>
-									<div class="inline-display">
-										Name <input type="text" name="attr_armorName" value="" />
-										<select name="attr_armorMartial">
-											<option value="" selected="selected">Non-Martial</option>
-											<option value="[Martial]">Martial</option>
-										</select>
-										<span class="width150">Armor Initiative</span> <input type="number" name="attr_armorInitiative" value="0" />
-									</div>
-									<div class="inline-display">
-										<span class="width255">Bonus Defense</span> <input type="text" name="attr_armorDefense" value="+0" />
-										&nbsp;
-										<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_armorResist" value="+0" />
-									</div>
-									<br />
-									Description <textarea name="attr_armorDescription"></textarea>
-								</div>
-								<div class="shield frame half-width">
-									<div class="label-button-display">
-										<label class="button-label">Shield</label>
-										<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Shield}} {{name=@{shieldName}}} {{genericType=@{shieldMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{shieldDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{shieldResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{shieldInitiative}}} {{desc=@{shieldDescription}}}">Display Shield Info</button>
-									</div>
-									<div class="clearfloat"></div>
-									<div class="inline-display">
-										Name <input type="text" name="attr_shieldName" value="" />
-										<select name="attr_shieldMartial">
-											<option value="" selected="selected">Non-Martial</option>
-											<option value="[Martial]">Martial</option>
-										</select>
-										<span class="width150">Shield Initiative</span> <input type="number" name="attr_shieldInitiative" value="0" />
-									</div>
-									<div class="inline-display">
-										<span class="width255">Bonus Defense</span> <input type="text" name="attr_shieldDefense" value="+0" />
-										&nbsp;
-										<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_shieldResist" value="+0" />
-									</div>
-									<br />
-									Description <textarea name="attr_shieldDescription"></textarea>
-								</div>
-							</div>
-							<div class="charSpareArmor no-frame">
-								<div class="label-button-display">
-									<label class="button-label">Spare Armors/Shields</label>
-								</div>
-								<fieldset class="repeating_spareEquipments">
-									<br />
-									<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareEquipHide" checked /><span class="rightfloat"></span>
-									<div class="inline-display">
-										Name <input type="text" name="attr_spareEquipName" value="" />
-										<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare @{spareEquipType} @{spareEquipMartial}}} {{name=@{spareEquipName}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{spareEquipDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{spareEquipResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{spareEquipInitiative}}} {{desc=@{spareEquipDescription}}}"></button>
-									</div>
-									<div class="swap-btn-equip text-center">
-										<input class="swap-toggle" type="hidden" name="attr_spareEquipToggleSwapBtn" value="" />
-										<button class="swap-button swap-btn-armor" type="action" name="act_change-armor">Swap Armor</button>
-										<button class="swap-button swap-btn-shield" type="action" name="act_change-shield">Swap Shield</button>
-									</div>
-									<div class="inline-display sheet-hidden-flex">
-										<select name="attr_spareEquipType">
-											<option value="" selected="selected">---Select Type Before Swaping---</option>
-											<option value="Armor">Armor</option>
-											<option value="Shield">Shield</option>
-										</select>
-										<select name="attr_spareEquipMartial">
-											<option value="" selected="selected">Non-Martial</option>
-											<option value="[Martial]">Martial</option>
-										</select>
-										<span class="spare-equipments-initiative text-center">Equipment Initiative <input type="number" name="attr_spareEquipInitiative" value="0" /></span>
-									</div>
-									<div class="inline-display sheet-hidden-flex">
-										<span class="width255">Bonus Defense</span> <input type="text" name="attr_spareEquipDefense" value="+0" />
-										<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_spareEquipResist" value="+0" />
-									</div>
-									<div class="sheet-hidden-content">
-										Description <textarea name="attr_spareEquipDescription"></textarea>
+							<label>Armor</label>
+							<div>
+								<fieldset class="repeating_armor">
+									<!--Values generated from the properties-->
+									<input type="hidden" name="attr_armorMartial" value="" />
+
+									<!--Values generated from the modifiers-->
+									<input type="hidden" name="attr_armorDefense" value="+0">
+									<input type="hidden" name="attr_armorResist" value="+0">
+									<input type="hidden" name="attr_armorInitiative" value="+0">
+									<input type="hidden" name="attr_armorHP" value="+0">
+									<input type="hidden" name="attr_armorMP" value="+0">
+									<input type="hidden" name="attr_armorIP" value="+0">
+
+									<!--Equipped flag-->
+									<input type="hidden" class="equippedflag" name="attr_armorEquipped">
+									<div class="items">
+										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_armorHide" checked /><span class="rightfloat"></span>
+										<div class="inline-display">
+											<input class="equipped" type="checkbox" name="attr_armorEquipped" value="1" />
+											<span class="sheet-gray-text"> Eqp?</span>
+											<input class="name" style="margin-right: 15px" type="text" name="attr_armorName" placeholder="Name">
+											<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{armorDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}">Share</button>
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<select name="attr_armorOptions">
+												<option value="" selected="selected">---Select---</option>
+												<option value="Custom-Armor">&nbsp;Custom</option>
+											</select>
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">PROP: </span>
+											<input class="subfield" type="text" name="attr_armorProperties" placeholder="Non-Martial / Martial">
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">MODS: </span>
+											<input class="subfield" type="text" name="attr_armorModifiers" placeholder="DEF:   ; M.DEF:   ; Initiative:   ">
+										</div>
+										<div class="sheet-hidden-content" style="margin-left: 15px">
+											<textarea class="subtextarea" name="attr_armorDescription"></textarea>
+										</div>
 									</div>
 								</fieldset>
 							</div>
 						</div>
 						<div class="charAccessory frame">
-							<div class="label-button-display">
-								<label class="button-label">Accessory</label>
-								<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Accessory}} {{name=@{accessoryName}}} {{desc=@{accessoryDescription}}}"></button>
-							</div>
-							<div class="inline-display">
-								Name <input type="text" name="attr_accessoryName" value="" />
-							</div>
-							<br />
-							Description <textarea name="attr_accessoryDescription"></textarea>
-							<div class="charSpareAccessory no-frame">
-								<div class="label-button-display">
-									<label class="button-label">Spare Accessories</label>
-								</div>
-								<fieldset class="repeating_spareAccessories">
-									<br />
-									<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareAccessoryHide" checked /><span class="rightfloat"></span>
-									<div class="inline-display">
-										Name <input type="text" name="attr_spareAccessoryName" value="" />
-										<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare Accessory}} {{name=@{spareAccessoryName}}} {{desc=@{spareAccessoryDescription}}}"></button>
-									</div>
-									<div class="swap-btn-equip text-center">
-										<button class="swap-button" type="action" name="act_change-accessory">Swap Accessory</button>
-									</div>
-									<div class="sheet-hidden-content">
-										Description <textarea name="attr_spareAccessoryDescription"></textarea>
+							<label>Accessory</label>
+							<div>
+								<fieldset class="repeating_accessory">
+									<input type="hidden" name="attr_accessoryDefense" value="+0">
+									<input type="hidden" name="attr_accessoryResist" value="+0">
+									<input type="hidden" name="attr_accessoryInitiative" value="+0">
+									<input type="hidden" name="attr_accessoryHP" value="+0">
+									<input type="hidden" name="attr_accessoryMP" value="+0">
+									<input type="hidden" name="attr_accessoryIP" value="+0">
+									<input type="hidden" class="equippedflag" name="attr_accessoryEquipped">
+									<div class="items">
+										<input type="checkbox" class="sheet-arrow rightfloat" name="attr_accessoryHide" checked /><span class="rightfloat"></span>
+										<div class="inline-display">
+											<input class="equipped" type="checkbox" name="attr_accessoryEquipped" value="1" />
+											<span class="sheet-gray-text"> Eqp?</span>
+											<input class="name" style="margin-right: 15px" type="text" name="attr_accessoryName" placeholder="Name">
+											<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Accessory}} {{name=@{accessoryName}}} {{desc=@{accessoryDescription}}}">Share</button>
+										</div>
+										<div class="sheet-hidden-flex" style="margin-left: 15px">
+											<span class="sheet-gray-text">MODS: </span>
+											<input class="subfield" type="text" name="attr_accessoryModifiers" placeholder="DEF:   ; M.DEF:   ; Initiative:   ">
+										</div>
+										<div class="sheet-hidden-content" style="margin-left: 15px">
+											<textarea class="subtextarea" name="attr_accessoryDescription"></textarea>
+										</div>
 									</div>
 								</fieldset>
 							</div>
