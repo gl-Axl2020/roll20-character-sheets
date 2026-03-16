@@ -81,12 +81,74 @@
 		return stats;
 	}
 
+	var getArmorBonuses = function() {
+		var armorBonuses = [];
+		getSectionIDs("armor", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				var currArmor = `repeating_armor_${id}_`;
+
+				attributesToGet.push(currArmor + `armorEquipped`);
+				attributesToGet.push(currArmor + `armorMartial`);
+				attributesToGet.push(currArmor + `armorDefense`);
+				attributesToGet.push(currArmor + `armorResist`);
+				attributesToGet.push(currArmor + `armorInitiative`);
+				attributesToGet.push(currArmor + `armorHP`);
+				attributesToGet.push(currArmor + `armorMP`);
+				attributesToGet.push(currArmor + `armorIP`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				var attrs = Object.values(values);
+				for (let idx = 0; idx <= attrs.length; idx+=8) {
+					if (attrs[idx] == 1)
+					{
+						armorBonuses = armorBonuses.concat( attrs.slice(idx+1, idx + 8) );
+						break;
+					}
+				};
+
+				return armorBonuses;
+			});
+		});
+	};
+
+	var getPilotArmorBonuses = function() {
+		var pilotArmorBonuses = [];
+		getSectionIDs("parmor", function(idArray) {
+			var attributesToGet = [];
+			idArray.forEach(id => {
+				var currArmor = `repeating_parmor_${id}_`;
+
+				attributesToGet.push(currArmor + `parmorEquipped`);
+				attributesToGet.push(currArmor + `parmorMartial`);
+				attributesToGet.push(currArmor + `parmorDefense`);
+				attributesToGet.push(currArmor + `parmorResist`);
+				attributesToGet.push(currArmor + `parmorInitiative`);
+				attributesToGet.push(currArmor + `parmorHP`);
+				attributesToGet.push(currArmor + `parmorMP`);
+				attributesToGet.push(currArmor + `parmorIP`);
+			});
+			getAttrs(attributesToGet, function(values) {
+				var attrs = Object.values(values);
+				for (let idx = 0; idx < attrs.length; idx+=8) {
+					if (attrs[idx] == 1)
+					{
+						pilotArmorBonuses = pilotArmorBonuses.concat( attrs.slice(idx+1, idx + 8) );
+						break;
+					}
+				};
+
+				return pilotArmorBonuses;
+			});
+		});
+	};
+
 	const preDefinedBonuses = [
 		"quirkHPBonus", "quirkMPBonus", "quirkIPBonus", "quirkDefBonus",
-		"mainWeaponHP", "mainWeaponMP", "mainWeaponIP", "mainWeaponDefense", "mainWeaponResist",
-		"offWeaponHP", "offWeaponMP", "offWeaponIP", "offWeaponDefense", "offWeaponResist",
-		"pmainWeaponEquipped", "pmainWeaponHP", "pmainWeaponMP", "pmainWeaponIP", "pmainWeaponDefense", "pmainWeaponResist",
-		"poffWeaponEquipped", "poffWeaponHP", "poffWeaponMP", "poffWeaponIP", "poffWeaponDefense", "poffWeaponResist"
+		"mainWeaponName", "mainWeaponHP", "mainWeaponMP", "mainWeaponIP", "mainWeaponDefense", "mainWeaponResist",
+		"offWeaponName", "offWeaponHP", "offWeaponMP", "offWeaponIP", "offWeaponDefense", "offWeaponResist",
+		"pmainWeaponName", "pmainWeaponHP", "pmainWeaponMP", "pmainWeaponIP", "pmainWeaponDefense", "pmainWeaponResist",
+		"poffWeaponName", "poffWeaponHP", "poffWeaponMP", "poffWeaponIP", "poffWeaponDefense", "poffWeaponResist"
 	];
 	var setAllBonuses = function() {
 		getAttrs(preDefinedBonuses, function(c) {
@@ -181,13 +243,51 @@
 														magicDef: 0
 													 };
 
-													console.log("Predefined Bonuses:", Object.values(c));
-													console.log("Class Bonuses:", Object.values(classValues));
-													console.log("Armor Bonuses:", Object.values(armorValues));
-													console.log("Pilot Armor Bonuses:", Object.values(pilotArmorValues));
+													// We have all the bonuses, now we just need to filter them based on what is equipped and what class is active.
+													var pilotSupportBonuses = [];
+													var accessoryBonuses = [];
+													var pilotArmorBonuses = [];
+													var armorBonuses = [];
+
+													var pilotSupportAttrs = Object.values(pilotSupportValues);
+													var accessoryAttrs = Object.values(accessoryValues);
+													var pilotArmorAttrs = Object.values(pilotArmorValues);
+													var armorAttrs = Object.values(armorValues);
+
+													for (let idx = 0; idx <= pilotArmorAttrs.length; idx+=8) {
+														if (pilotArmorAttrs[idx] == 1)
+														{
+															pilotArmorBonuses = armorBonuses.concat( pilotArmorAttrs.slice(idx+1, idx + 8) );
+															break;
+														}
+													};
+
+													for (let idx = 0; idx <= armorAttrs.length; idx+=8) {
+														if (armorAttrs[idx] == 1)
+														{
+															armorBonuses = armorBonuses.concat( armorAttrs.slice(idx+1, idx + 8) );
+															break;
+														}
+													};
+
+													// Now we do the final filtering for equipment (weapons, shields, and/or armor).
+													var quirkBonus = Object.keys(c).filter(key => key.includes("quirk")).map(key => c[key]);
+													var equippedMainHand = c.pmainWeaponName.length == 0 ?
+														Object.keys(c).filter(key => key.includes("pmainWeapon")).map(key => c[key])
+														: Object.keys(c).filter(key => key.includes("mainWeapon")).map(key => c[key]);
+													var equippedOffHand = c.poffWeaponName.length == 0 ?
+														Object.keys(c).filter(key => key.includes("poffWeapon")).map(key => c[key])
+														: Object.keys(c).filter(key => key.includes("offWeapon")).map(key => c[key]);
+													var equippedArmor = pilotArmorBonuses.length > 0 ? pilotArmorBonuses : armorBonuses;
+
+													//console.log("Quirk Bonuses:", quirkBonus);
+													//console.log("Class Bonuses:", Object.values(classValues));
+													console.log("Mainhand Bonuses:", equippedMainHand);
+													console.log("Offhand Bonuses:", equippedOffHand);
+													//console.log("Armor Bonuses:", equippedArmor);
 
 													/*
-													var martialBool = (c.armorMartial == '[Martial]') || (c.shieldName != '');
+													var martialBool = (equippedArmor[0] == 'Martial') || (c.shieldName != '');
 
 													// Iterate over class bonuses first. Then bonuses from the character sheet (quirks, racials, etc.)
 													stats = getStatTotals(Object.values(classValues), stats, martialBool);
